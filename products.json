@@ -11,7 +11,7 @@
     "id": "sv-belt-01",
     "name": "SherenVogue Sovereign Crest Leather Belt",
     "category": "Belts",
-    "price": 3500,
+    "price": 2500,
     "image": "products/11.jpg",
     "description": "Handcrafted black genuine leather belt featuring a signature brushed gold-tone automatic buckle engraved with the SherenVogue royal crest."
   },
@@ -27,7 +27,7 @@
     "id": "sv-watch-01",
     "name": "SherenVogue Royal Chronograph Automatic",
     "category": "Watches",
-    "price": 12500,
+    "price": 3500,
     "image": "products/IMG_20260413_210215.png",
     "description": "Rose gold-tone automatic chronograph timepiece featuring a deep navy Roman numeral dial and baguette crystal-set bezel."
   },
@@ -51,7 +51,7 @@
     "id": "sv-watch-02",
     "name": "SherenVogue Aurelia Interlock Watch",
     "category": "Watches",
-    "price": 7800,
+    "price": 5800,
     "image": "products/IMG_20260728_135353.png",
     "description": "Elegant rose gold-tone ladies' dress watch featuring double interlocking ring lugs, an ivory Roman numeral dial, and a supple beige leather strap."
   },
@@ -59,7 +59,7 @@
     "id": "sv-set-01",
     "name": "SherenVogue Executive Watch & Wallet Gift Set",
     "category": "Gift Sets",
-    "price": 14500,
+    "price": 7500,
     "image": "products/1000065177.png",
     "description": "Curated luxury gift box pairing a dark espresso textured leather cardholder and wallet with a signature gold-and-black crest timepiece."
   },
@@ -75,7 +75,7 @@
     "id": "sv-set-02",
     "name": "SherenVogue Emerald Velvet Bag & Watch Ensemble",
     "category": "Gift Sets",
-    "price": 15500,
+    "price": 9500,
     "image": "products/IMG_20260625_001327.png",
     "description": "Exclusive emerald green velvet handbag accented with pearl charms and gold crest hardware, paired with a matching gold-tone green-dial timepiece."
   }
