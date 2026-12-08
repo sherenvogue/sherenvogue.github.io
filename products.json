@@ -1,29 +1,12 @@
 [
-
   {
     "id": "sv-couture-combo-01",
-    "name": "The Midnight Sovereign Couture Combo Pack",
-    "edition": "The SherenVogue Edition",
+    "name": "The Midnight Sovereign Couture Combo Pack (The SherenVogue Edition)",
     "category": "Couture Combo Pack",
     "price": 45000,
-    "currency": "BDT",
     "image": "products/midnight-royal-set.png.png",
-    "badge": "The SherenVogue Edition",
-    "inStock": true,
-    "description": "The SherenVogue Edition — Complete 5-piece Royal Midnight-Blue & Gold Couture Combo Pack. Inspired by the timeless grandeur of royal evening galas and classical 19th-century silhouettes blended with South Asian zardozi heritage, every gold floral vine on the deep midnight velvet mirrors starlight over the night sky—symbolizing power, grace, and modern royalty. Includes the one-shoulder draped velvet gown with gold-embroidered sheer cape, signature winged-crest handbag, gold-plated timepiece, sapphire drop earrings, and crystal-embellished stiletto heels.",
-    "details": [
-      "Edition: The SherenVogue Edition (Complete 5-in-1 Royal Luxury Combo Pack)",
-      "Heritage: Inspired by royal evening galas & South Asian zardozi craftsmanship",
-      "Gown: Hand-embellished gold floral vine zardozi work on deep navy velvet with sheer tulle cape",
-      "Handbag: Structured midnight-navy leather with signature gold winged crest & pearl bow charm",
-      "Watch & Jewelry: Gold-tone crystal bezel timepiece with matching sapphire-drop earrings",
-      "Footwear: Navy satin pointed-toe stilettos with floral crystal brooch"
-    ]
-  }
-
-
-
-
+    "description": "The SherenVogue Edition — Complete 5-piece Royal Midnight-Blue & Gold Couture Combo Pack. Inspired by the timeless grandeur of royal evening galas and classical 19th-century silhouettes blended with South Asian zardozi heritage, every gold floral vine on the deep midnight velvet mirrors starlight over the night sky—symbolizing power, grace, and modern royalty. Includes the one-shoulder draped velvet gown with gold-embroidered sheer cape, signature winged-crest handbag, gold-plated timepiece, sapphire drop earrings, and crystal-embellished stiletto heels."
+  },
   {
     "id": "sv-belt-01",
     "name": "SherenVogue Sovereign Crest Leather Belt",
@@ -69,7 +52,7 @@
     "name": "SherenVogue Aurelia Interlock Watch",
     "category": "Watches",
     "price": 7800,
-    "image": "products/IMG_20260728_135353.png", 
+    "image": "products/IMG_20260728_135353.png",
     "description": "Elegant rose gold-tone ladies' dress watch featuring double interlocking ring lugs, an ivory Roman numeral dial, and a supple beige leather strap."
   },
   {
