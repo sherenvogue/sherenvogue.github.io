@@ -2,28 +2,18 @@
   {
     "id": "sv-couture-combo-01",
     "name": "The Midnight Sovereign Couture Combo Pack (The SherenVogue Edition)",
-    "category": "Couture Combo Pack",
+    "category": "Combo Pack",
     "price": 45000,
     "image": "products/midnight-royal-set.png.png",
-    "images": [
-      "products/midnight-royal-set.png.png",
-      "products/lehanga45.png"
-    ],
-    "description": "The SherenVogue Edition — Complete 5-piece Royal Midnight-Blue & Gold Couture Combo Pack. Inspired by the timeless grandeur of royal evening galas and classical 19th-century silhouettes blended with South Asian zardozi heritage, every gold floral vine on the deep midnight velvet mirrors starlight over the night sky. Includes the draped velvet gown with sheer cape, winged-crest handbag, gold-plated timepiece, sapphire drop earrings, and crystal stiletto heels.",
-    "variants": [
-      {
-        "color": "Midnight Blue",
-        "image": "products/midnight-royal-set.png.png",
-        "price": 45000,
-        "description": "Midnight Blue Edition — Deep midnight-navy velvet one-shoulder gown with hand-embellished gold floral vine zardozi work and sheer tulle cape, paired with a navy winged-crest handbag, gold timepiece, sapphire drop earrings, and navy crystal-brooch stilettos."
-      },
-      {
-        "color": "Royal Bridal Edition",
-        "image": "products/lehanga45.png",
-        "price": 45000,
-        "description": "Royal Bridal Lehenga Edition — Opulent handcrafted bridal couture lehenga from The SherenVogue Edition featuring intricate heritage gold embroidery, matching royal handbag, luxury timepiece, fine jewelry, and bridal heels."
-      }
-    ]
+    "description": "The SherenVogue Edition — ৫ পিসের রাজকীয় মিডনাইট ব্লু ও গোল্ড কতুর কম্বো প্যাক। প্যাকেজে থাকছে: গোল্ড-এমব্রয়ডারি করা স্বচ্ছ কেপসহ ওয়ান-শোল্ডার নেভি ভেলভেট গাউন, সিগনেচার উইংড-ক্রেস্ট হ্যান্ডব্যাগ, গোল্ড-প্লেটেড ক্রিস্টাল ঘড়ি, স্যাফায়ার ড্রপ কানের দুল এবং ক্রিস্টাল ব্রোচযুক্ত নেভি স্যাটিন হিলস।\n\nইতিহাস (History): উনিশ শতকের রাজকীয় সান্ধ্যকালীন উৎসব এবং দক্ষিণ এশিয়ার ঐতিহ্যবাহী জারদৌসি কারুশিল্পের অনুপ্রেরণায় SherenVogue-এর নিজস্ব আতেলিয়ারে (Atelier) এই সংস্করণটি তৈরি করা হয়েছে। রাতের গভীর নীল আকাশে সোনালি নক্ষত্রের ঝিলিক ফুটিয়ে তুলতে মখমলের ওপর নিখুঁত সোনালি সুতার লতাপাতার কাজ করা হয়েছে, যা আধুনিক নারীর আভিজাত্য ও রাজকীয় ব্যক্তিত্বের প্রতীক।"
+  },
+  {
+    "id": "sv-couture-combo-02",
+    "name": "The Imperial Crimson Couture Combo Pack (The SherenVogue Edition)",
+    "category": "Combo Pack",
+    "price": 45000,
+    "image": "products/lehanga45.png",
+    "description": "The SherenVogue Edition — ৬ পিসের রাজকীয় ক্রিমসন ভেলভেট ও গোল্ড ব্রাইডাল কতুর কম্বো প্যাক। প্যাকেজে থাকছে: সোনালি ফ্লোরাল জারদৌসি কাজের বারগান্ডি ভেলভেট কেপ গাউন, কুইল্টেড ক্রিমসন উইংড-ক্রেস্ট হ্যান্ডব্যাগ, রুবি ও গোল্ড নেকলেস-কানের দুলের সেট, ক্রিস্টাল বেজেল ঘড়ি, SherenVogue সিগনেচার পারফিউম এবং ক্রিস্টাল ব্রোচযুক্ত ক্রিমসন ভেলভেট হিলস।\n\nইতিহাস (History): মুঘল ও নবাবী রাজদরবারের আভিজাত্য এবং রাজকীয় বিবাহের ঐতিহ্যকে আধুনিক কতুর ফ্যাশনের সাথে মিশিয়ে এই বিশেষ সংস্করণটি তৈরি করা হয়েছে। গভীর লাল মখমল রাজকীয় ভালোবাসা ও শক্তির প্রতীক, আর এর প্রতিটি সোনালি সুতার কারুকাজ ঐতিহ্যবাহী হস্তশিল্পের অমর গাথা বহন করে।"
   },
   {
     "id": "sv-belt-01",
