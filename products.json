@@ -1,4 +1,31 @@
 [
+{
+    "id": "sv-couture-combo-01",
+    "name": "The Midnight Sovereign Couture Combo Pack",
+    "edition": "The SherenVogue Edition",
+    "category": "Couture Combo Pack",
+    "price": 45000,
+    "currency": "BDT",
+    "image": "images/midnight-royal-set.png",
+    "badge": "The SherenVogue Edition",
+    "inStock": true,
+    "description": "The SherenVogue Edition — Complete 5-piece Royal Midnight-Blue & Gold Couture Combo Pack. Inspired by the timeless grandeur of royal evening galas and classical 19th-century silhouettes blended with South Asian zardozi heritage, every gold floral vine on the deep midnight velvet mirrors starlight over the night sky—symbolizing power, grace, and modern royalty. Includes the one-shoulder draped velvet gown with gold-embroidered sheer cape, signature winged-crest handbag, gold-plated timepiece, sapphire drop earrings, and crystal-embellished stiletto heels.",
+    "details": [
+      "Edition: The SherenVogue Edition (Complete 5-in-1 Royal Luxury Combo Pack)",
+      "Heritage: Inspired by royal evening galas & South Asian zardozi craftsmanship",
+      "Gown: Hand-embellished gold floral vine zardozi work on deep navy velvet with sheer tulle cape",
+      "Handbag: Structured midnight-navy leather with signature gold winged crest & pearl bow charm",
+      "Watch & Jewelry: Gold-tone crystal bezel timepiece with matching sapphire-drop earrings",
+      "Footwear: Navy satin pointed-toe stilettos with floral crystal brooch"
+    ]
+  }
+
+
+
+
+
+
+
   {
     "id": "sv-belt-01",
     "name": "SherenVogue Sovereign Crest Leather Belt",
