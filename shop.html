@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  
+
   <!-- Website Favicon from logo1.png -->
   <link rel="icon" type="image/png" href="logo1.png">
-  
+
   <!-- SEO & Brand Identification Meta Tags -->
   <title>SherenVogue | International Luxury Haute Couture & Bespoke Collection</title>
   <meta name="description" content="SherenVogue is an international luxury haute couture brand specializing in bespoke artisan leather bags, timepieces, and accessories. Founded by CEO Md. Rafiul Islam. Support: hello@sherenvogue.com">
   <meta name="author" content="Md. Rafiul Islam">
-  
+
   <!-- Open Graph Meta Tags -->
   <meta property="og:title" content="SherenVogue - International Luxury Haute Couture">
   <meta property="og:description" content="Official Maison of SherenVogue. Discover luxury bespoke leather bags and timepieces. Founded by CEO Md. Rafiul Islam.">
@@ -52,12 +52,12 @@
   <!-- Tailwind CSS & Lucide Icons -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
-  
+
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
     body { font-family: 'Plus Jakarta Sans', sans-serif; }
     .font-display { font-family: 'Cinzel', serif; }
-    .category-blur-box { background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.8) 100%); }
+    .category-blur-box { background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.85) 100%); }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
@@ -81,105 +81,26 @@
     Complimentary Worldwide Shipping on Orders Over ৳5000 | Support: hello@sherenvogue.com
   </div>
 
- 
-
-
-
-
-
-
-<!-- Main Navigation --!>
-
-
-
-
-
-<!-- Video Below Timeless Elegance (Same Banner Size) -->
-<div class="mt-4 md:mt-6 relative rounded-3xl overflow-hidden shadow-sm bg-black aspect-[16/10] md:aspect-[21/9]">
-  <video
-    src="Gemini_generated_video_bd584355.mp4"
-    poster="logo1.png"
-    class="w-full h-full object-cover object-center"
-    autoplay
-    muted
-    loop
-    playsinline
-    preload="metadata"
-  ></video>
-</div>
-
-
-<nav class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-gray-100 px-4 md:px-12 py-3 md:py-3.5">
-  <div class="max-w-7xl mx-auto flex items-center justify-between gap-4">
-    <!-- Desktop Left Links -->
-    <div class="hidden md:flex gap-8 items-center">
-      <a
-        href="javascript:void(0)"
-        onclick="showPage('shop'); filterCategory('all');"
-        class="text-[11px] uppercase tracking-widest font-medium hover:text-amber-600 transition-colors"
-      >
-        Collections
-      </a>
-      <a
-        href="javascript:void(0)"
-        onclick="showPage('shop'); filterCategory('bags');"
-        class="text-[11px] uppercase tracking-widest font-medium hover:text-amber-600 transition-colors"
-      >
-        Luxury Bags
-      </a>
-      <a
-        href="videos.html"
-        class="text-[11px] uppercase tracking-widest font-semibold text-amber-700 hover:text-amber-600 transition-colors"
-      >
-        Videos
-      </a>
-    </div>
-
-    <!-- Center / Brand Logo -->
-    <a href="index.html" class="flex items-center gap-2.5">
-      <img
-        src="logo1.png"
-        alt="SherenVogue"
-        onerror="this.style.display='none'"
-        class="h-8 md:h-9 w-auto object-contain"
-      />
-      <span class="text-sm md:text-lg font-bold tracking-[0.18em] uppercase text-gray-900">
-        SherenVogue
-      </span>
-    </a>
-
-    <!-- Right Actions -->
-    <div class="flex items-center gap-4">
-      <a
-        href="videos.html"
-        class="md:hidden px-3 py-1.5 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 transition-colors"
-      >
-        Videos
-      </a>
-      <button
-        type="button"
-        onclick="showPage('shop')"
-        class="px-3.5 py-1.5 rounded-full text-[11px] uppercase tracking-widest font-semibold bg-gray-900 text-white hover:bg-amber-700 transition-colors"
-      >
-        Shop
-      </button>
-    </div>
-  </div>
-</nav>
-
-
-
-
-
-
-
-
-
-
+  <!-- Main Clean Header / Navigation -->
+  <nav class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-gray-100 px-4 md:px-12 py-3">
+    <div class="max-w-7xl mx-auto flex items-center justify-between gap-4">
+      
+      <!-- Desktop Left Links -->
+      <div class="hidden md:flex gap-7 items-center">
+        <a href="javascript:void(0)" onclick="showPage('shop'); filterCategory('all');" class="text-[11px] uppercase tracking-widest font-medium hover:text-amber-600 transition-colors">
+          Collections
+        </a>
+        <a href="javascript:void(0)" onclick="showPage('shop'); filterCategory('bags');" class="text-[11px] uppercase tracking-widest font-medium hover:text-amber-600 transition-colors">
+          Luxury Bags
+        </a>
+        <a href="videos.html" class="text-[11px] uppercase tracking-widest font-semibold text-emerald-700 hover:text-emerald-600 transition-colors flex items-center gap-1.5">
+          <i data-lucide="play-circle" class="w-3.5 h-3.5 stroke-[1.5]"></i> Videos
+        </a>
+      </div>
 
       <!-- Brand Logo & Title -->
-      <a href="javascript:void(0)" onclick="showPage('home')" class="flex items-center gap-2.5 md:gap-3 group">
-        <img src="logo1.png" alt="SherenVogue Logo" class="w-8 h-8 md:w-9 md:h-9 object-contain rounded-full shadow-xs border border-amber-500/20" onerror="this.style.display='none'">
+      <a href="javascript:void(0)" onclick="showPage('home')" class="flex items-center gap-2.5 group">
+        <img src="logo1.png" alt="SherenVogue Logo" class="w-8 h-8 md:w-9 md:h-9 object-contain rounded-full border border-amber-500/30" onerror="this.style.display='none'">
         <div class="flex flex-col items-start md:items-center text-left md:text-center">
           <span class="font-display text-lg md:text-2xl font-bold tracking-tight leading-none text-neutral-900">
             SHEREN<span class="italic font-light text-amber-600">Vogue</span>
@@ -188,66 +109,71 @@
         </div>
       </a>
 
-      <div class="flex items-center gap-4 md:gap-5">
-        <button type="button" onclick="showPage('shop')" class="p-1 text-gray-700 hover:text-amber-600 transition-colors" title="Search"><i data-lucide="search" class="w-4 h-4 md:w-5 md:h-5 stroke-[1.5]"></i></button>
-        <button type="button" onclick="showPage('history')" class="p-1 text-gray-700 hover:text-amber-600 transition-colors" title="Order History"><i data-lucide="clock" class="w-4 h-4 md:w-5 md:h-5 stroke-[1.5]"></i></button>
+      <!-- Right Action Icons -->
+      <div class="flex items-center gap-3.5 md:gap-5">
+        <button type="button" onclick="showPage('shop')" class="p-1 text-gray-700 hover:text-amber-600 transition-colors" title="Search">
+          <i data-lucide="search" class="w-4 h-4 md:w-5 md:h-5 stroke-[1.5]"></i>
+        </button>
+        <button type="button" onclick="showPage('history')" class="p-1 text-gray-700 hover:text-amber-600 transition-colors" title="Order History">
+          <i data-lucide="clock" class="w-4 h-4 md:w-5 md:h-5 stroke-[1.5]"></i>
+        </button>
         <button type="button" onclick="showPage('cart')" class="relative p-1 text-gray-700 hover:text-amber-600 transition-colors" title="Cart">
           <i data-lucide="shopping-bag" class="w-4 h-4 md:w-5 md:h-5 stroke-[1.5]"></i>
           <span id="cart-count" class="absolute -top-1 -right-1 bg-amber-600 text-white text-[8px] w-4 h-4 rounded-full flex items-center justify-center font-bold">0</span>
         </button>
       </div>
+
     </div>
   </nav>
 
+  <!-- Sleek Video Strip with Different Background & Border System -->
+  <div class="bg-[#F3EFEA] border-b border-amber-900/15 py-2.5 px-4 shadow-2xs">
+    <div class="max-w-5xl mx-auto flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <span class="w-1.5 h-1.5 rounded-full bg-emerald-600 animate-pulse"></span>
+        <span class="text-[10px] uppercase tracking-[0.25em] font-semibold text-neutral-700">Maison Runway & Films</span>
+      </div>
+      
+      <!-- Thin Sleek Colored Video Icon Button -->
+      <a href="videos.html" class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white border border-emerald-700/30 text-emerald-800 hover:bg-emerald-800 hover:text-white transition-all shadow-2xs group">
+        <i data-lucide="play" class="w-3 h-3 stroke-[1.5] text-emerald-700 group-hover:text-white transition-colors"></i>
+        <span class="text-[10px] uppercase tracking-widest font-bold">Watch Videos</span>
+      </a>
+    </div>
+  </div>
+
   <!-- Pages Container -->
   <main id="pages-container" class="flex-grow">
-  
-
-
-
-
-<a href="videos.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; text-decoration: none; color: #b8860b; font-size: 13px; font-weight: 700; gap: 5px; margin-top: -18px;">
-  <div style="width: 48px; height: 48px; border-radius: 50%; background: linear-gradient(135deg, #f3d078 0%, #d4af37 50%, #aa8220 100%); color: #000000; display: flex; align-items: center; justify-content: center; font-size: 18px; box-shadow: 0 6px 18px rgba(212, 175, 55, 0.45); border: 3px solid #ffffff;">
-    <span style="margin-left: 3px;">▶</span>
-  </div>
-  <span style="letter-spacing: 0.5px;">Videos</span>
-</a>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
     <!-- HOME PAGE -->
     <div id="page-home" class="page-view">
       <div class="max-w-5xl mx-auto px-4 pt-4 md:pt-6">
-        
-        <!-- Hero Banner -->
-        <div class="relative rounded-3xl overflow-hidden shadow-sm bg-stone-200 aspect-[16/10] md:aspect-[21/9] flex items-center">
+
+        <!-- Hero Banner with Always-Playing Video Inside Timeless Elegance -->
+        <div class="relative rounded-3xl overflow-hidden shadow-md bg-neutral-900 aspect-[16/10] md:aspect-[21/9] flex items-center border border-amber-500/20">
+          <!-- Always Running Video Background -->
           <div class="absolute inset-0 z-0">
-            <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?q=80&w=1600&auto=format&fit=crop" class="w-full h-full object-cover object-center opacity-85 mix-blend-multiply filter contrast-105" alt="Banner">
-            <div class="absolute inset-0 bg-gradient-to-r from-black/50 via-black/20 to-transparent"></div>
+            <video
+              src="Gemini_generated_video_bd584355.mp4"
+              poster="logo1.png"
+              class="w-full h-full object-cover object-center"
+              autoplay
+              muted
+              loop
+              playsinline
+              preload="auto"
+            ></video>
+            <!-- Dark Gradient Overlay so text is clearly visible -->
+            <div class="absolute inset-0 bg-gradient-to-r from-black/75 via-black/40 to-transparent"></div>
           </div>
+
+          <!-- Timeless Elegance Text Overlay -->
           <div class="relative z-10 pl-5 md:pl-16 text-white max-w-xs md:max-w-md">
-            <p class="text-[8px] md:text-[11px] uppercase tracking-[0.4em] text-amber-200 mb-1 md:mb-2 font-semibold">New Collection 2026</p>
-            <h1 class="font-display text-2xl md:text-5xl font-bold leading-tight tracking-tight mb-3 md:mb-4 text-white">Timeless <br>Elegance</h1>
-            <button type="button" onclick="showPage('shop')" class="inline-flex items-center gap-2 text-[10px] md:text-xs uppercase tracking-widest font-semibold border-b-2 border-white pb-0.5 hover:text-amber-200 hover:border-amber-200 transition-all">
+            <p class="text-[8px] md:text-[11px] uppercase tracking-[0.4em] text-amber-300 mb-1 md:mb-2 font-semibold">New Collection 2026</p>
+            <h1 class="font-display text-2xl md:text-5xl font-bold leading-tight tracking-tight mb-3 md:mb-4 text-white drop-shadow-sm">
+              Timeless <br>Elegance
+            </h1>
+            <button type="button" onclick="showPage('shop')" class="inline-flex items-center gap-2 text-[10px] md:text-xs uppercase tracking-widest font-semibold border-b-2 border-amber-300 text-amber-100 pb-0.5 hover:text-white hover:border-white transition-all">
               Shop Now <i data-lucide="arrow-right" class="w-3 h-3"></i>
             </button>
           </div>
@@ -273,34 +199,38 @@
           </div>
         </div>
 
-        <!-- Categories Section -->
+        <!-- Categories Section (Dynamically loads your own product photos from products.json) -->
         <section class="my-8 md:my-10">
           <h2 class="text-[10px] md:text-xs uppercase tracking-[0.3em] font-bold text-neutral-900 mb-4">Shop by Category</h2>
           <div class="grid grid-cols-3 gap-3 md:gap-5">
+            
             <!-- Luxury Bags -->
-            <div onclick="showPage('shop'); filterCategory('bags');" class="relative rounded-2xl overflow-hidden aspect-[3/4] cursor-pointer group shadow-sm bg-stone-100">
-              <img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?q=80&w=800&auto=format&fit=crop" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" alt="Luxury Bags">
+            <div onclick="showPage('shop'); filterCategory('bags');" class="relative rounded-2xl overflow-hidden aspect-[3/4] cursor-pointer group shadow-sm bg-stone-200 border border-gray-200">
+              <img id="cat-img-bags" src="logo1.png" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" alt="Luxury Bags">
               <div class="absolute inset-0 category-blur-box flex flex-col justify-end p-3 md:p-6">
                 <h3 class="text-white font-display text-xs md:text-lg font-bold">Luxury Bags</h3>
-                <p class="text-[7px] md:text-[9px] text-neutral-300 uppercase tracking-wider mt-0.5">Bespoke</p>
+                <p class="text-[7px] md:text-[9px] text-amber-200 uppercase tracking-wider mt-0.5">Bespoke</p>
               </div>
             </div>
+
             <!-- Timepieces -->
-            <div class="relative rounded-2xl overflow-hidden aspect-[3/4] cursor-pointer group shadow-sm bg-stone-100" onclick="showPage('shop'); filterCategory('watches');">
-              <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?q=80&w=800&auto=format&fit=crop" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" alt="Timepieces">
+            <div onclick="showPage('shop'); filterCategory('watches');" class="relative rounded-2xl overflow-hidden aspect-[3/4] cursor-pointer group shadow-sm bg-stone-200 border border-gray-200">
+              <img id="cat-img-watches" src="logo1.png" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" alt="Timepieces">
               <div class="absolute inset-0 category-blur-box flex flex-col justify-end p-3 md:p-6">
                 <h3 class="text-white font-display text-xs md:text-lg font-bold">Timepieces</h3>
-                <p class="text-[7px] md:text-[9px] text-neutral-300 uppercase tracking-wider mt-0.5">Horology</p>
+                <p class="text-[7px] md:text-[9px] text-amber-200 uppercase tracking-wider mt-0.5">Horology</p>
               </div>
             </div>
+
             <!-- Accessories -->
-            <div class="relative rounded-2xl overflow-hidden aspect-[3/4] cursor-pointer group shadow-sm bg-stone-100" onclick="showPage('shop'); filterCategory('accessories');">
-              <img src="https://images.unsplash.com/photo-1624222247344-550fb60583dc?q=80&w=800&auto=format&fit=crop" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" alt="Accessories">
+            <div onclick="showPage('shop'); filterCategory('accessories');" class="relative rounded-2xl overflow-hidden aspect-[3/4] cursor-pointer group shadow-sm bg-stone-200 border border-gray-200">
+              <img id="cat-img-accessories" src="logo1.png" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" alt="Accessories">
               <div class="absolute inset-0 category-blur-box flex flex-col justify-end p-3 md:p-6">
                 <h3 class="text-white font-display text-xs md:text-lg font-bold">Accessories</h3>
-                <p class="text-[7px] md:text-[9px] text-neutral-300 uppercase tracking-wider mt-0.5">Essentials</p>
+                <p class="text-[7px] md:text-[9px] text-amber-200 uppercase tracking-wider mt-0.5">Essentials</p>
               </div>
             </div>
+
           </div>
         </section>
 
@@ -310,7 +240,7 @@
             <h2 class="text-[10px] md:text-xs uppercase tracking-[0.3em] font-bold text-neutral-900">Featured & Latest Arrivals (Swipe)</h2>
             <button type="button" onclick="showPage('shop')" class="text-[9px] md:text-[10px] uppercase tracking-widest font-bold text-amber-600 border-b border-amber-600 pb-0.5">See All</button>
           </div>
-          
+
           <!-- Horizontal Slider Container -->
           <div id="featured-products" class="flex gap-4 overflow-x-auto no-scrollbar pb-4 snap-x"></div>
         </section>
@@ -362,7 +292,7 @@
       <div class="max-w-xl mx-auto px-4 py-8 md:py-10">
         <h1 class="font-display text-2xl md:text-3xl mb-2 font-bold text-center text-neutral-900">Maison Shipping</h1>
         <p class="text-[9px] md:text-[10px] text-gray-400 uppercase tracking-widest text-center mb-6 md:mb-8">Complete your luxury procurement order</p>
-        
+
         <form id="checkout-form" onsubmit="processCheckout(event)" class="bg-white rounded-2xl border border-gray-100 p-5 md:p-6 space-y-4 md:space-y-5 shadow-sm">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
@@ -469,6 +399,7 @@
         <ul class="text-neutral-400 text-xs space-y-2">
           <li><a href="javascript:void(0)" onclick="showPage('home')" class="hover:text-white transition-colors">Atelier Front</a></li>
           <li><a href="javascript:void(0)" onclick="showPage('shop')" class="hover:text-white transition-colors">The Collections</a></li>
+          <li><a href="videos.html" class="hover:text-white transition-colors">Maison Videos</a></li>
           <li><a href="javascript:void(0)" onclick="showPage('cart')" class="hover:text-white transition-colors">Procured Bag</a></li>
           <li><a href="javascript:void(0)" onclick="showPage('history')" class="hover:text-white transition-colors">Order History</a></li>
         </ul>
@@ -490,7 +421,6 @@
   <script>
     const WEB3FORMS_ACCESS_KEY = "140b2d00-51ed-40d4-bc25-72bbcf4d92a9";
 
-    // Demo products removed; data will load exclusively from products.json
     let products = [];
     let cart = JSON.parse(localStorage.getItem('sheren_cart') || '[]');
 
@@ -518,7 +448,22 @@
       const statCount = document.getElementById('stat-count');
       if (statCount) statCount.innerText = products.length + '+';
 
-      // Render Featured Products Slider (Links directly to product.html?id=...)
+      // Set Category Thumbnails directly from your products.json
+      const bagItem = products.find(p => p.category && p.category.toLowerCase() === 'bags') || products[0];
+      const watchItem = products.find(p => p.category && p.category.toLowerCase() === 'watches') || products[1] || products[0];
+      const accItem = products.find(p => p.category && p.category.toLowerCase() === 'accessories') || products[2] || products[0];
+
+      if (bagItem && document.getElementById('cat-img-bags')) {
+        document.getElementById('cat-img-bags').src = bagItem.image;
+      }
+      if (watchItem && document.getElementById('cat-img-watches')) {
+        document.getElementById('cat-img-watches').src = watchItem.image;
+      }
+      if (accItem && document.getElementById('cat-img-accessories')) {
+        document.getElementById('cat-img-accessories').src = accItem.image;
+      }
+
+      // Render Featured Products Slider
       const featuredGrid = document.getElementById('featured-products');
       if (featuredGrid) {
         featuredGrid.innerHTML = products.map(p => `
@@ -539,10 +484,10 @@
           </div>
         `).join('');
       }
-      
+
       // Render Shop Grid
       renderShopProducts(products);
-      
+
       // Init Icons
       if (window.lucide) lucide.createIcons();
     }
@@ -578,7 +523,7 @@
       if (window.lucide) lucide.createIcons();
     }
 
-    // 5. PRODUCT RENDER & SEARCH (Links directly to product.html?id=...)
+    // 5. PRODUCT RENDER & SEARCH
     function renderShopProducts(items) {
       const shopContainer = document.getElementById('shop-products');
       if (!shopContainer) return;
@@ -587,7 +532,7 @@
         shopContainer.innerHTML = `<p class="col-span-full text-center text-gray-400 py-10 text-xs">No products match your search query.</p>`;
         return;
       }
-      
+
       shopContainer.innerHTML = items.map(p => `
         <div class="bg-white rounded-2xl border border-gray-100 p-3 shadow-sm group flex flex-col justify-between">
           <div>
@@ -632,7 +577,7 @@
       else renderShopProducts(products.filter(p => p.category === cat));
     }
 
-    // 6. CART MANAGEMENT (Saved in localStorage)
+    // 6. CART MANAGEMENT
     function saveCart() {
       localStorage.setItem('sheren_cart', JSON.stringify(cart));
       updateCartBadge();
@@ -874,7 +819,7 @@
         localStorage.setItem('sheren_orders', JSON.stringify(orders));
 
         const orderId = orders[index].orderId || 'SV-Unknown';
-        
+
         try {
           let response = await fetch('https://api.web3forms.com/submit', {
             method: 'POST',
