@@ -6,7 +6,14 @@
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <link rel="canonical" href="https://sherenvogue.com/shop.html">
 
-  <!-- Google Search Site Name & Large Brand Logo (Facebook-style Top Header) -->
+  <!-- Speed Optimization: Preconnect to External CDNs & Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.tailwindcss.com">
+  <link rel="preconnect" href="https://unpkg.com">
+  <link rel="preload" href="products.json" as="fetch" crossorigin>
+
+  <!-- Google Search Site Name & Large Brand Logo -->
   <meta property="og:site_name" content="SherenVogue">
   <meta name="application-name" content="SherenVogue">
   <link rel="icon" type="image/png" sizes="192x192" href="https://sherenvogue.com/logo1.png">
@@ -16,7 +23,7 @@
   <!-- Primary Google Search Headline & International Luxury Brand Snippet -->
   <title>SherenVogue — The Art Of Luxury</title>
   <meta name="description" content="International Luxury Brand & Haute Couture House. Discover SherenVogue — The Art Of Luxury bespoke bridal couture, artisan leather handbags, timepieces, and luxury accessories. Founded by CEO Md. Rafiul Islam.">
-  <meta name="keywords" content="SherenVogue, Sheren Vogue, The Art Of Luxury, International Luxury Brand, Haute Couture House, Bespoke Bridal Couture, Artisan Leather Handbags, Luxury Timepieces, Custom Couture Dress, Md. Rafiul Islam, sherenvogue.com">
+  <meta name="keywords" content="SherenVogue, Sheren Vogue, SherenVog, Sheren Voug, Shirin Vogue, Sherin Vogue, Sharin Vogue, The Art Of Luxury, International Luxury Brand, Rich Fashion, High Fashion, Haute Couture House, Bespoke Bridal Couture, Luxury Bridal Lehenga, Designer Saree, Artisan Leather Handbags, Luxury Timepieces, Luxury Perfumes, Custom Couture Dress, Royal Fashion, Luxury Lifestyle Brand, Md. Rafiul Islam, sherenvogue.com, শিরিন ভোগ, শিরিনভোগ, শেরেন ভোগ, শেরিন ভোগ, শিরিন, শেরেনভোগ, 奢侈品牌, 国际奢侈品牌, 高端时尚, 高级定制, 奢华礼服, 设计师手袋, 奢侈手表, 富豪时尚, 皇家定制, ماركة فاخرة, علامة تجارية فاخرة عالمية, أزياء راقية, هوت كوتور, أزياء فخمة, فساتين زفاف فاخرة, حقائب جلدية فاخرة, ساعات فاخرة, عطور فاخرة, عالیشان فیشن برانڈ, بین الاقوامی لگژری برانڈ, شاہی ملبوسات, برائیڈل لہنگا, ہاؤٹ کوچر, امیرانہ فیشن">
   <meta name="author" content="Md. Rafiul Islam">
 
   <!-- Open Graph / Social Media & AI Search Preview -->
@@ -32,7 +39,7 @@
   <meta name="twitter:description" content="International Luxury Brand & Haute Couture House. Bespoke bridal couture, artisan leather handbags, timepieces, and luxury accessories.">
   <meta name="twitter:image" content="https://sherenvogue.com/logo1.png">
 
-  <!-- Structured Data (JSON-LD) linking Website, Social Media, Runway Videos & Brand Authority -->
+  <!-- Structured Data (JSON-LD) linking Website, Multilingual Names, Social Media & Runway Videos -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -42,7 +49,22 @@
         "@id": "https://sherenvogue.com/#website",
         "url": "https://sherenvogue.com/",
         "name": "SherenVogue",
-        "alternateName": ["Sheren Vogue", "SherenVogue Haute Couture", "SherenVogue — The Art Of Luxury"],
+        "alternateName": [
+          "Sheren Vogue",
+          "SherenVog",
+          "Shirin Vogue",
+          "Sherin Vogue",
+          "SherenVogue Haute Couture",
+          "SherenVogue — The Art Of Luxury",
+          "শিরিন ভোগ",
+          "শিরিনভোগ",
+          "শেরেন ভোগ",
+          "শেরিন ভোগ",
+          "শিরিন",
+          "SherenVogue 奢侈品牌",
+          "شيرين فوغ",
+          "شیرین ووگ"
+        ],
         "publisher": { "@id": "https://sherenvogue.com/#organization" }
       },
       {
@@ -69,7 +91,16 @@
           "@type": "ContactPoint",
           "email": "hello@sherenvogue.com",
           "contactType": "customer service",
-          "areaServed": "Worldwide"
+          "areaServed": [
+            "Worldwide",
+            "Bangladesh",
+            "United Arab Emirates",
+            "Saudi Arabia",
+            "China",
+            "Pakistan",
+            "United Kingdom",
+            "United States"
+          ]
         },
         "sameAs": [
           "https://www.facebook.com/sherenvogue",
@@ -92,11 +123,11 @@
   }
   </script>
 
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://unpkg.com/lucide@latest" defer></script>
 
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
     body { font-family: 'Plus Jakarta Sans', sans-serif; }
     .font-display { font-family: 'Cinzel', serif; }
     .category-blur-box { background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.85) 100%); }
@@ -158,7 +189,7 @@
       </div>
 
       <a href="javascript:void(0)" onclick="showPage('home')" class="flex items-center gap-2.5 group">
-        <img src="logo1.png" alt="SherenVogue Logo" class="w-8 h-8 md:w-9 md:h-9 object-contain rounded-full border border-amber-500/30" onerror="this.style.display='none'">
+        <img src="logo1.png" alt="SherenVogue Logo" width="36" height="36" class="w-8 h-8 md:w-9 md:h-9 object-contain rounded-full border border-amber-500/30" onerror="this.style.display='none'">
         <div class="flex flex-col items-start md:items-center text-left md:text-center">
           <span class="font-display text-lg md:text-2xl font-bold tracking-tight leading-none text-neutral-900">
             SHEREN<span class="italic font-light text-amber-600">Vogue</span>
@@ -211,7 +242,7 @@
 
         <div class="relative rounded-3xl overflow-hidden shadow-md bg-neutral-900 aspect-[16/10] md:aspect-[21/9] flex items-center border border-amber-500/20">
           <div class="absolute inset-0 z-0">
-            <video id="hero-video" class="w-full h-full object-cover object-center" autoplay muted loop playsinline preload="auto">
+            <video id="hero-video" class="w-full h-full object-cover object-center" autoplay muted loop playsinline preload="metadata" poster="logo1.png">
               <source src="art%20of%20luxury.mp4" type="video/mp4">
               <source src="art of luxury.mp4" type="video/mp4">
             </video>
@@ -251,7 +282,7 @@
           <h2 class="text-[10px] md:text-xs uppercase tracking-[0.3em] font-bold text-neutral-900 mb-4">Shop by Category</h2>
           <div class="grid grid-cols-3 gap-3 md:gap-5">
             <div onclick="showPage('shop'); filterCategory('bags');" class="relative rounded-2xl overflow-hidden aspect-[3/4] cursor-pointer group shadow-sm bg-stone-200 border border-gray-200">
-              <img id="cat-img-bags" src="logo1.png" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" alt="Luxury Bags">
+              <img id="cat-img-bags" src="logo1.png" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" alt="Luxury Bags">
               <div class="absolute inset-0 category-blur-box flex flex-col justify-end p-3 md:p-6">
                 <h3 class="text-white font-display text-xs md:text-lg font-bold">Luxury Bags</h3>
                 <p class="text-[7px] md:text-[9px] text-amber-200 uppercase tracking-wider mt-0.5">Bespoke</p>
@@ -259,7 +290,7 @@
             </div>
 
             <div onclick="showPage('shop'); filterCategory('watches');" class="relative rounded-2xl overflow-hidden aspect-[3/4] cursor-pointer group shadow-sm bg-stone-200 border border-gray-200">
-              <img id="cat-img-watches" src="logo1.png" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" alt="Timepieces">
+              <img id="cat-img-watches" src="logo1.png" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" alt="Timepieces">
               <div class="absolute inset-0 category-blur-box flex flex-col justify-end p-3 md:p-6">
                 <h3 class="text-white font-display text-xs md:text-lg font-bold">Timepieces</h3>
                 <p class="text-[7px] md:text-[9px] text-amber-200 uppercase tracking-wider mt-0.5">Horology</p>
@@ -267,7 +298,7 @@
             </div>
 
             <div onclick="showPage('shop'); filterCategory('accessories');" class="relative rounded-2xl overflow-hidden aspect-[3/4] cursor-pointer group shadow-sm bg-stone-200 border border-gray-200">
-              <img id="cat-img-accessories" src="logo1.png" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" alt="Accessories">
+              <img id="cat-img-accessories" src="logo1.png" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" alt="Accessories">
               <div class="absolute inset-0 category-blur-box flex flex-col justify-end p-3 md:p-6">
                 <h3 class="text-white font-display text-xs md:text-lg font-bold">Accessories</h3>
                 <p class="text-[7px] md:text-[9px] text-amber-200 uppercase tracking-wider mt-0.5">Essentials</p>
@@ -431,7 +462,7 @@
     <div class="max-w-7xl mx-auto px-6 grid grid-cols-4 gap-12 border-b border-white/5 pb-10">
       <div class="col-span-2">
         <div class="flex items-center gap-3 mb-3">
-          <img src="logo1.png" alt="SherenVogue Logo" class="w-8 h-8 object-contain rounded-full border border-amber-500/30" onerror="this.style.display='none'">
+          <img src="logo1.png" alt="SherenVogue Logo" loading="lazy" width="32" height="32" class="w-8 h-8 object-contain rounded-full border border-amber-500/30" onerror="this.style.display='none'">
           <h3 class="font-display text-xl tracking-widest text-amber-200 font-bold">SHERENVOGUE</h3>
         </div>
         <p class="text-neutral-400 max-w-sm text-xs leading-relaxed mb-3">
@@ -498,7 +529,7 @@
           <p style="font-size: 10px; color: #9ca3af; margin-top: 6px;">* Selecting a custom color opens bespoke dress tailoring measurements below.</p>
         </div>
 
-        <!-- Step B: Full Bespoke Dress Customization & Body Measurements Panel (Opens right below Color Selection) -->
+        <!-- Step B: Full Bespoke Dress Customization & Body Measurements Panel -->
         <div id="sv-body-measurement-panel" class="sv-measurement-panel" style="display: none;">
           <div class="sv-measure-header">
             <span>BESPOKE DRESS TAILORING & MEASUREMENTS</span>
@@ -769,7 +800,7 @@
 
     async function loadProducts() {
       try {
-        const response = await fetch('products.json');
+        const response = await fetch('products.json', { cache: 'default' });
         if (!response.ok) throw new Error('products.json file not found');
         products = await response.json();
         initUI();
@@ -798,7 +829,7 @@
             <div class="product-card bg-white rounded-2xl border border-gray-100 p-3 shadow-sm min-w-[200px] md:min-w-[240px] w-[220px] md:w-[260px] flex-shrink-0 snap-start flex flex-col justify-between group">
               <div>
                 <a href="product.html?id=${encodeURIComponent(p.id)}" class="block w-full h-48 rounded-xl overflow-hidden bg-stone-100 mb-3">
-                  <img src="${p.image}" alt="${p.name}" class="product-thumb w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500" />
+                  <img src="${p.image}" alt="${p.name}" loading="lazy" decoding="async" class="product-thumb w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500" />
                 </a>
                 <p class="text-[8px] uppercase tracking-[0.2em] text-amber-600 font-bold mb-0.5">${p.category || 'Luxury'}</p>
                 <a href="product.html?id=${encodeURIComponent(p.id)}" class="block">
@@ -862,7 +893,7 @@
           <div class="product-card bg-white rounded-2xl border border-gray-100 p-3 shadow-sm group flex flex-col justify-between">
             <div>
               <a href="product.html?id=${encodeURIComponent(p.id)}" class="block w-full h-48 rounded-xl overflow-hidden bg-stone-100 mb-3">
-                  <img src="${p.image}" alt="${p.name}" class="product-thumb w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500" />
+                  <img src="${p.image}" alt="${p.name}" loading="lazy" decoding="async" class="product-thumb w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500" />
               </a>
               <p class="text-[8px] uppercase tracking-[0.2em] text-amber-600 font-bold mb-0.5">${p.category || 'Luxury'}</p>
               <a href="product.html?id=${encodeURIComponent(p.id)}" class="block">
@@ -1030,7 +1061,7 @@
         return `
           <div class="flex items-center justify-between border-b border-gray-100 py-3 gap-3">
             <div class="flex items-center gap-3">
-              <img src="${item.image}" class="w-12 h-12 rounded-lg object-cover bg-stone-50" alt="${item.name}">
+              <img src="${item.image}" loading="lazy" class="w-12 h-12 rounded-lg object-cover bg-stone-50" alt="${item.name}">
               <div>
                 <h4 class="font-display text-xs font-bold text-neutral-900">${item.name}</h4>
                 <p class="text-[10px] text-gray-500">${getDisplayPrice(item)} × ${qty}</p>
