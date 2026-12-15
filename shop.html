@@ -3,11 +3,94 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="icon" type="image/png" href="logo1.png">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <link rel="canonical" href="https://sherenvogue.com/shop.html">
 
-  <title>SherenVogue | International Luxury Haute Couture & Bespoke Collection</title>
-  <meta name="description" content="SherenVogue is an international luxury haute couture brand specializing in bespoke artisan leather bags, timepieces, and accessories. Founded by CEO Md. Rafiul Islam. Support: hello@sherenvogue.com">
+  <!-- Google Search Site Name & Large Brand Logo (Facebook-style Top Header) -->
+  <meta property="og:site_name" content="SherenVogue">
+  <meta name="application-name" content="SherenVogue">
+  <link rel="icon" type="image/png" sizes="192x192" href="https://sherenvogue.com/logo1.png">
+  <link rel="icon" type="image/png" href="logo1.png">
+  <link rel="apple-touch-icon" href="https://sherenvogue.com/logo1.png">
+
+  <!-- Primary Google Search Headline & International Luxury Brand Snippet -->
+  <title>SherenVogue — The Art Of Luxury</title>
+  <meta name="description" content="International Luxury Brand & Haute Couture House. Discover SherenVogue — The Art Of Luxury bespoke bridal couture, artisan leather handbags, timepieces, and luxury accessories. Founded by CEO Md. Rafiul Islam.">
+  <meta name="keywords" content="SherenVogue, Sheren Vogue, The Art Of Luxury, International Luxury Brand, Haute Couture, Luxury Fashion House, Bridal Couture, Artisan Leather Bags, Luxury Timepieces, Bespoke Accessories, Md. Rafiul Islam, sherenvogue.com">
   <meta name="author" content="Md. Rafiul Islam">
+
+  <!-- Open Graph / Social Media & AI Search Preview -->
+  <meta property="og:title" content="SherenVogue — The Art Of Luxury">
+  <meta property="og:description" content="International Luxury Brand & Haute Couture House. Bespoke bridal couture, artisan leather handbags, timepieces, and luxury accessories.">
+  <meta property="og:image" content="https://sherenvogue.com/logo1.png">
+  <meta property="og:url" content="https://sherenvogue.com/shop.html">
+  <meta property="og:type" content="website">
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="SherenVogue — The Art Of Luxury">
+  <meta name="twitter:description" content="International Luxury Brand & Haute Couture House. Bespoke bridal couture, artisan leather handbags, timepieces, and luxury accessories.">
+  <meta name="twitter:image" content="https://sherenvogue.com/logo1.png">
+
+  <!-- Structured Data (JSON-LD) for Google Rich Results, Site Logo & AI Chatbots -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://sherenvogue.com/#website",
+        "url": "https://sherenvogue.com/",
+        "name": "SherenVogue",
+        "alternateName": ["Sheren Vogue", "SherenVogue Haute Couture", "SherenVogue — The Art Of Luxury"],
+        "publisher": {
+          "@id": "https://sherenvogue.com/#organization"
+        }
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://sherenvogue.com/#organization",
+        "name": "SherenVogue",
+        "legalName": "SherenVogue Haute Couture",
+        "url": "https://sherenvogue.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://sherenvogue.com/logo1.png",
+          "width": 512,
+          "height": 512
+        },
+        "image": "https://sherenvogue.com/logo1.png",
+        "slogan": "The Art Of Luxury",
+        "description": "International Luxury Brand & Haute Couture House specializing in bespoke bridal couture, artisan leather handbags, timepieces, and luxury accessories.",
+        "founder": {
+          "@type": "Person",
+          "name": "Md. Rafiul Islam",
+          "jobTitle": "Founder & CEO"
+        },
+        "chiefExecutiveOfficer": {
+          "@type": "Person",
+          "name": "Md. Rafiul Islam",
+          "jobTitle": "Chief Executive Officer"
+        },
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "email": "hello@sherenvogue.com",
+          "contactType": "customer service",
+          "areaServed": "Worldwide"
+        }
+      },
+      {
+        "@type": "Brand",
+        "name": "SherenVogue",
+        "alternateName": "Sheren Vogue",
+        "url": "https://sherenvogue.com/",
+        "logo": "https://sherenvogue.com/logo1.png",
+        "slogan": "The Art Of Luxury",
+        "description": "International Luxury Brand & Haute Couture House"
+      }
+    ]
+  }
+  </script>
 
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
@@ -19,6 +102,17 @@
     .category-blur-box { background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.85) 100%); }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Bag Pulse Animation on Receive */
+    @keyframes bagPulse {
+      0% { transform: scale(1); }
+      40% { transform: scale(1.3); color: #d97706; }
+      70% { transform: scale(0.92); }
+      100% { transform: scale(1); }
+    }
+    .bag-bounce {
+      animation: bagPulse 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
   </style>
 </head>
 
@@ -74,17 +168,23 @@
         </div>
       </a>
 
-      <!-- Right Action Icons with Real Red Cart Badge -->
-      <div class="flex items-center gap-3.5 md:gap-5">
-        <button type="button" onclick="showPage('shop')" class="p-1 text-gray-700 hover:text-amber-600 transition-colors" title="Search">
+      <!-- Right Action Icons: Search, Clear Order History Button, and Flying Target Cart Bag -->
+      <div class="flex items-center gap-2.5 md:gap-4">
+        <button type="button" onclick="showPage('shop')" class="p-1.5 text-gray-700 hover:text-amber-600 transition-colors" title="Search">
           <i data-lucide="search" class="w-4 h-4 md:w-5 md:h-5 stroke-[1.5]"></i>
         </button>
-        <button type="button" onclick="showPage('history')" class="p-1 text-gray-700 hover:text-amber-600 transition-colors" title="Order History">
-          <i data-lucide="clock" class="w-4 h-4 md:w-5 md:h-5 stroke-[1.5]"></i>
+
+        <!-- Visible Order History Button -->
+        <button type="button" onclick="showPage('history')" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-stone-100 hover:bg-neutral-900 text-neutral-800 hover:text-amber-300 border border-gray-200 transition-all text-[9px] md:text-[10px] uppercase tracking-wider font-bold" title="Order History">
+          <i data-lucide="clock" class="w-3.5 h-3.5 stroke-[2]"></i>
+          <span class="hidden sm:inline">Order History</span>
+          <span class="sm:hidden">Orders</span>
         </button>
-        <button type="button" onclick="showPage('cart')" class="relative p-1.5 text-gray-800 hover:text-amber-600 transition-colors" title="Cart">
+
+        <!-- Shopping Bag Target with Live Red Counter Badge -->
+        <button type="button" id="desktop-cart-btn" onclick="showPage('cart')" class="relative p-1.5 text-gray-800 hover:text-amber-600 transition-colors" title="Your Atelier Bag">
           <i data-lucide="shopping-bag" class="w-5 h-5 md:w-6 md:h-6 stroke-[1.75]"></i>
-          <span id="cart-count" class="absolute -top-1 -right-1 bg-red-600 text-white text-[10px] min-w-[20px] h-5 px-1 rounded-full flex items-center justify-center font-bold shadow-sm">0</span>
+          <span id="cart-count" class="absolute -top-1 -right-1 bg-red-600 text-white text-[10px] min-w-[20px] h-5 px-1 rounded-full flex items-center justify-center font-bold shadow-sm transition-transform">0</span>
         </button>
       </div>
 
@@ -215,16 +315,21 @@
     <!-- CART PAGE -->
     <div id="page-cart" class="page-view hidden">
       <div class="max-w-2xl mx-auto px-4 py-8 md:py-10">
-        <h1 class="font-display text-2xl md:text-3xl mb-6 md:mb-8 font-bold text-center text-neutral-900">Your Atelier Bag</h1>
+        <div class="flex items-center justify-between mb-6 md:mb-8">
+          <h1 class="font-display text-2xl md:text-3xl font-bold text-neutral-900">Your Atelier Bag</h1>
+          <button type="button" onclick="showPage('history')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-stone-100 hover:bg-neutral-900 text-neutral-800 hover:text-amber-300 border border-gray-200 transition-all text-[10px] uppercase tracking-wider font-bold">
+            <i data-lucide="clock" class="w-3.5 h-3.5"></i> Order History
+          </button>
+        </div>
         <div id="cart-container" class="bg-white rounded-2xl border border-gray-100 p-5 md:p-6 shadow-sm"></div>
       </div>
     </div>
 
-    <!-- ORDER HISTORY PAGE (Includes Cancel Button + Email Notification + Delete Button) -->
+    <!-- ORDER HISTORY PAGE (Includes Cancel Order Button + Zoho Mail Notification + Delete Button) -->
     <div id="page-history" class="page-view hidden">
       <div class="max-w-2xl mx-auto px-4 py-8 md:py-10">
         <h1 class="font-display text-2xl md:text-3xl mb-2 font-bold text-center text-neutral-900">Order History</h1>
-        <p class="text-[9px] md:text-[10px] text-gray-400 uppercase tracking-widest text-center mb-6 md:mb-8">Your saved procurements</p>
+        <p class="text-[9px] md:text-[10px] text-gray-400 uppercase tracking-widest text-center mb-6 md:mb-8">Track, manage or cancel your procurements</p>
         <div id="history-container" class="space-y-4"></div>
       </div>
     </div>
@@ -313,14 +418,14 @@
       <i data-lucide="grid" class="w-5 h-5 stroke-[1.5]"></i>
       <span class="text-[8px] font-bold tracking-wider">Shop</span>
     </button>
-    <button type="button" onclick="showPage('cart')" class="relative flex flex-col items-center gap-1 text-gray-400 hover:text-amber-600 transition-colors">
+    <button type="button" id="mobile-cart-btn" onclick="showPage('cart')" class="relative flex flex-col items-center gap-1 text-gray-400 hover:text-amber-600 transition-colors">
       <i data-lucide="shopping-cart" class="w-5 h-5 stroke-[1.5]"></i>
       <span id="mobile-cart-count" class="absolute -top-1.5 right-0 bg-red-600 text-white text-[9px] min-w-[16px] h-4 px-1 rounded-full flex items-center justify-center font-bold">0</span>
       <span class="text-[8px] font-bold tracking-wider">Cart</span>
     </button>
     <button type="button" onclick="showPage('history')" class="flex flex-col items-center gap-1 text-gray-400 hover:text-amber-600 transition-colors">
       <i data-lucide="clock" class="w-5 h-5 stroke-[1.5]"></i>
-      <span class="text-[8px] font-bold tracking-wider">History</span>
+      <span class="text-[8px] font-bold tracking-wider">Order History</span>
     </button>
   </div>
 
@@ -669,10 +774,10 @@
       const featuredGrid = document.getElementById('featured-products');
       if (featuredGrid) {
         featuredGrid.innerHTML = products.map(p => `
-          <div class="bg-white rounded-2xl border border-gray-100 p-3 shadow-sm min-w-[200px] md:min-w-[240px] w-[220px] md:w-[260px] flex-shrink-0 snap-start flex flex-col justify-between group">
+          <div class="product-card bg-white rounded-2xl border border-gray-100 p-3 shadow-sm min-w-[200px] md:min-w-[240px] w-[220px] md:w-[260px] flex-shrink-0 snap-start flex flex-col justify-between group">
             <div>
               <a href="product.html?id=${p.id}" class="block w-full h-48 rounded-xl overflow-hidden bg-stone-100 mb-3">
-                <img src="${p.image}" alt="${p.name}" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500" />
+                <img src="${p.image}" alt="${p.name}" class="product-thumb w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500" />
               </a>
               <p class="text-[8px] uppercase tracking-[0.2em] text-amber-600 font-bold mb-0.5">${p.category || 'Luxury'}</p>
               <a href="product.html?id=${p.id}" class="block">
@@ -684,7 +789,7 @@
               <button type="button" onclick="openOrderModalById(${p.id})" class="flex-1 bg-amber-600 text-white py-2 text-[9px] uppercase tracking-widest font-bold rounded-lg hover:bg-neutral-900 transition-all">
                 Order Now
               </button>
-              <button type="button" onclick="addToCart(${p.id})" class="px-2.5 bg-neutral-900 text-white py-2 text-[9px] uppercase tracking-widest font-bold rounded-lg hover:bg-amber-600 transition-all" title="Add To Bag">
+              <button type="button" onclick="addToCart(${p.id}, this)" class="px-2.5 bg-neutral-900 text-white py-2 text-[9px] uppercase tracking-widest font-bold rounded-lg hover:bg-amber-600 transition-all" title="Add To Bag">
                 + Bag
               </button>
             </div>
@@ -730,10 +835,10 @@
         return;
       }
       shopContainer.innerHTML = items.map(p => `
-        <div class="bg-white rounded-2xl border border-gray-100 p-3 shadow-sm group flex flex-col justify-between">
+        <div class="product-card bg-white rounded-2xl border border-gray-100 p-3 shadow-sm group flex flex-col justify-between">
           <div>
             <a href="product.html?id=${p.id}" class="block w-full h-48 rounded-xl overflow-hidden bg-stone-100 mb-3">
-                <img src="${p.image}" alt="${p.name}" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500" />
+                <img src="${p.image}" alt="${p.name}" class="product-thumb w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500" />
             </a>
             <p class="text-[8px] uppercase tracking-[0.2em] text-amber-600 font-bold mb-0.5">${p.category || 'Luxury'}</p>
             <a href="product.html?id=${p.id}" class="block">
@@ -745,7 +850,7 @@
             <button type="button" onclick="openOrderModalById(${p.id})" class="flex-1 bg-amber-600 text-white py-2 text-[9px] uppercase tracking-widest font-bold rounded-lg hover:bg-neutral-900 transition-all">
               Order Now
             </button>
-            <button type="button" onclick="addToCart(${p.id})" class="px-2.5 bg-neutral-900 text-white py-2 text-[9px] uppercase tracking-widest font-bold rounded-lg hover:bg-amber-600 transition-all" title="Add To Bag">
+            <button type="button" onclick="addToCart(${p.id}, this)" class="px-2.5 bg-neutral-900 text-white py-2 text-[9px] uppercase tracking-widest font-bold rounded-lg hover:bg-amber-600 transition-all" title="Add To Bag">
               + Bag
             </button>
           </div>
@@ -777,24 +882,88 @@
       else renderShopProducts(products.filter(p => p.category === cat));
     }
 
+    // SMOOTH FLY-TO-CART SIGNAL ANIMATION
+    function animateProductFlyToBag(triggerBtn, imageSrc, onComplete) {
+      const targetBag = document.getElementById('desktop-cart-btn');
+      if (!targetBag) {
+        if (onComplete) onComplete();
+        return;
+      }
+
+      let startRect;
+      const card = triggerBtn ? triggerBtn.closest('.product-card') : null;
+      const thumb = card ? card.querySelector('.product-thumb') : null;
+
+      if (thumb) {
+        startRect = thumb.getBoundingClientRect();
+      } else if (triggerBtn) {
+        startRect = triggerBtn.getBoundingClientRect();
+      } else {
+        if (onComplete) onComplete();
+        return;
+      }
+
+      const endRect = targetBag.getBoundingClientRect();
+
+      const flyer = document.createElement('img');
+      flyer.src = imageSrc;
+      flyer.style.position = 'fixed';
+      flyer.style.left = (startRect.left + startRect.width / 2 - 26) + 'px';
+      flyer.style.top = (startRect.top + startRect.height / 2 - 26) + 'px';
+      flyer.style.width = '52px';
+      flyer.style.height = '52px';
+      flyer.style.objectFit = 'cover';
+      flyer.style.borderRadius = '50%';
+      flyer.style.border = '2px solid #d4af37';
+      flyer.style.boxShadow = '0 10px 25px rgba(212, 175, 55, 0.55)';
+      flyer.style.zIndex = '99999';
+      flyer.style.pointerEvents = 'none';
+      flyer.style.opacity = '0.95';
+      flyer.style.transition = 'all 0.72s cubic-bezier(0.22, 1, 0.36, 1)';
+
+      document.body.appendChild(flyer);
+
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          flyer.style.left = (endRect.left + endRect.width / 2 - 10) + 'px';
+          flyer.style.top = (endRect.top + endRect.height / 2 - 10) + 'px';
+          flyer.style.width = '20px';
+          flyer.style.height = '20px';
+          flyer.style.opacity = '0.2';
+          flyer.style.transform = 'scale(0.5)';
+        });
+      });
+
+      setTimeout(() => {
+        if (flyer.parentNode) flyer.parentNode.removeChild(flyer);
+        targetBag.classList.remove('bag-bounce');
+        void targetBag.offsetWidth;
+        targetBag.classList.add('bag-bounce');
+        if (onComplete) onComplete();
+      }, 720);
+    }
+
     // CART MANAGEMENT (Synced across product.html & shop.html with Real Red Badge)
     function saveCart() {
       localStorage.setItem('sheren_cart', JSON.stringify(cart));
       updateCartBadge();
     }
 
-    function addToCart(id) {
+    function addToCart(id, btnElement) {
       const p = products.find(item => item.id === id);
       if (!p) return;
-      cart = JSON.parse(localStorage.getItem('sheren_cart') || '[]');
-      const existing = cart.find(item => item.id === id && item.name === p.name);
-      if (existing) {
-        existing.qty = (Number(existing.qty) || 1) + 1;
-      } else {
-        cart.push({ ...p, rawPrice: getNumericPrice(p), qty: 1 });
-      }
-      saveCart();
-      showLuxuryToast(`"${p.name}" added to your bag.`);
+
+      animateProductFlyToBag(btnElement, p.image, () => {
+        cart = JSON.parse(localStorage.getItem('sheren_cart') || '[]');
+        const existing = cart.find(item => item.id === id && item.name === p.name);
+        if (existing) {
+          existing.qty = (Number(existing.qty) || 1) + 1;
+        } else {
+          cart.push({ ...p, rawPrice: getNumericPrice(p), qty: 1 });
+        }
+        saveCart();
+        showLuxuryToast(`"${p.name}" added to your bag.`);
+      });
     }
 
     function updateCartBadge() {
@@ -928,7 +1097,7 @@
       showPage('success');
     }
 
-    // ORDER HISTORY SYSTEM WITH CANCEL BUTTON + ZOHO MAIL NOTIFICATION
+    // ORDER HISTORY SYSTEM WITH CANCEL ORDER BUTTON + ZOHO MAIL NOTIFICATION
     function renderHistory() {
       const container = document.getElementById('history-container');
       if (!container) return;
@@ -959,20 +1128,20 @@
 
         const isCancelled = order.status === 'Cancelled';
         const statusBadge = isCancelled 
-          ? `<span class="bg-red-50 text-red-600 text-[8px] font-bold uppercase tracking-wider px-2 py-1 rounded-full">Cancelled</span>`
-          : `<span class="bg-green-50 text-green-700 text-[8px] font-bold uppercase tracking-wider px-2 py-1 rounded-full">Processing</span>`;
+          ? `<span class="bg-red-50 text-red-600 text-[8px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full border border-red-200">Cancelled</span>`
+          : `<span class="bg-green-50 text-green-700 text-[8px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full border border-green-200">Processing</span>`;
 
         const cancelButtonHTML = isCancelled ? '' : `
-          <button type="button" onclick="cancelOrderByIndex(${index})" class="text-[9px] uppercase tracking-widest text-red-500 hover:text-red-700 font-bold border border-red-200 px-2.5 py-1 rounded-lg hover:bg-red-50 transition-all">
-            Cancel
+          <button type="button" onclick="cancelOrderByIndex(${index})" class="text-[9px] uppercase tracking-widest text-red-600 hover:text-white font-bold border border-red-300 px-3 py-1 rounded-lg bg-red-50/60 hover:bg-red-600 transition-all">
+            Cancel Order
           </button>
         `;
 
         return `
           <div class="bg-white rounded-2xl border border-gray-100 p-5 shadow-sm space-y-3">
-            <div class="flex justify-between items-center border-b border-gray-100 pb-2">
+            <div class="flex flex-wrap justify-between items-center gap-2 border-b border-gray-100 pb-2.5">
               <div>
-                <span class="text-[10px] uppercase font-bold text-amber-600 tracking-widest">${orderId}</span>
+                <span class="text-[11px] uppercase font-bold text-amber-600 tracking-widest">${orderId}</span>
                 <p class="text-[9px] text-gray-400">${orderDate}</p>
               </div>
               <div class="flex items-center gap-2">
@@ -1019,7 +1188,7 @@
                               `Cancelled Items:\n${itemsText}`;
 
         renderHistory();
-        showLuxuryToast('Cancelling order & notifying Maison...');
+        showLuxuryToast('Cancelling order & notifying SherenVogue...');
 
         const res = await sendToVerifiedZohoMail(`SherenVogue Order Cancelled: ${orderId}`, cust.email || '', cancelMessage);
         if (res && res.success) {
