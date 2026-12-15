@@ -4,13 +4,38 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SherenVogue Studio | The Art of Luxury</title>
+  <link rel="canonical" href="https://sherenvogue.com/videos.html" />
 
-  <!-- Open Graph Meta Tags for Direct Social Media Video Preview -->
+  <!-- Open Graph Meta Tags for Direct Social Media Video Preview (Messenger, WhatsApp & Facebook) -->
   <meta property="og:site_name" content="SherenVogue Studio" />
   <meta property="og:title" content="SherenVogue Studio | The Art of Luxury" />
   <meta property="og:description" content="Watch exclusive luxury couture films & runway showcases by SherenVogue." />
   <meta property="og:type" content="video.other" />
+  <meta property="og:url" content="https://sherenvogue.com/videos.html" />
+
+  <!-- Thumbnail Image (Required for Preview Card) -->
   <meta property="og:image" content="https://sherenvogue.com/logo1.png" />
+  <meta property="og:image:secure_url" content="https://sherenvogue.com/logo1.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+
+  <!-- Direct MP4 Video Tags for Inline Chat Playback -->
+  <meta property="og:video" content="https://sherenvogue.com/videos/sherenvogue.mp4" />
+  <meta property="og:video:url" content="https://sherenvogue.com/videos/sherenvogue.mp4" />
+  <meta property="og:video:secure_url" content="https://sherenvogue.com/videos/sherenvogue.mp4" />
+  <meta property="og:video:type" content="video/mp4" />
+  <meta property="og:video:width" content="1280" />
+  <meta property="og:video:height" content="720" />
+
+  <!-- Twitter / X & Universal Player Card -->
+  <meta name="twitter:card" content="player" />
+  <meta name="twitter:title" content="SherenVogue Studio | The Art of Luxury" />
+  <meta name="twitter:description" content="Watch exclusive luxury couture films & runway showcases by SherenVogue." />
+  <meta name="twitter:image" content="https://sherenvogue.com/logo1.png" />
+  <meta name="twitter:player" content="https://sherenvogue.com/videos/sherenvogue.mp4" />
+  <meta name="twitter:player:width" content="1280" />
+  <meta name="twitter:player:height" content="720" />
 
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -499,7 +524,7 @@
     });
 
     function getDirectShareUrl() {
-      const url = new URL(window.location.href);
+      const url = new URL("https://sherenvogue.com/videos.html");
       url.searchParams.set("v", activeId);
       return url.toString();
     }
@@ -540,7 +565,7 @@
       } else if (platform === "messenger") {
         copyShareLink();
         window.open(`https://www.messenger.com/t/?link=${encodedUrl}`, "_blank", "noopener,noreferrer");
-        showToast("Link copied! Paste in Messenger to send.");
+        showToast("Link copied! Paste in Messenger to see video preview.");
       } else if (platform === "instagram") {
         copyShareLink();
         window.open("https://www.instagram.com/direct/inbox/", "_blank", "noopener,noreferrer");
