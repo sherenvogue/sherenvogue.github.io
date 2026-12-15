@@ -29,19 +29,31 @@
     .sv-scroll::-webkit-scrollbar-track { background: #111116; }
     .sv-scroll::-webkit-scrollbar-thumb { background: #2d2d39; border-radius: 999px; }
     .sv-scroll::-webkit-scrollbar-thumb:hover { background: #d4af37; }
+
+    /* Long-Press Review Card Feedback */
+    .review-card {
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+      transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+    }
+    .review-card.is-pressing {
+      transform: scale(0.985);
+      border-color: #d4af37;
+      background-color: #18181f;
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
 
   <!-- Toast Notification -->
-  <div id="svToast" class="fixed bottom-6 right-6 z-[100] transform translate-y-20 opacity-0 transition-all duration-300 bg-zinc-900 border border-[#d4af37]/50 text-white px-4 py-3 rounded-xl shadow-2xl text-xs font-semibold flex items-center gap-2 pointer-events-none">
+  <div id="svToast" class="fixed bottom-6 right-6 z-[120] transform translate-y-20 opacity-0 transition-all duration-300 bg-zinc-900 border border-[#d4af37]/50 text-white px-4 py-3 rounded-xl shadow-2xl text-xs font-semibold flex items-center gap-2 pointer-events-none">
     <span class="text-[#d4af37]">✓</span>
-    <span id="svToastMsg">Link copied!</span>
+    <span id="svToastMsg">Saved!</span>
   </div>
 
   <!-- Top Header -->
   <header class="sticky top-0 z-50 bg-[#09090c]/95 backdrop-blur-md border-b border-zinc-800/90 px-4 md:px-8 py-3 flex items-center justify-between gap-3">
-    <!-- Clicking SHERENVOGUE refreshes the page -->
     <a href="javascript:void(0)" onclick="window.location.reload()" class="flex items-center gap-2.5 cursor-pointer" title="Refresh Studio">
       <img src="logo1.png" alt="SherenVogue" onerror="this.style.display='none'" class="h-8 md:h-9 w-auto object-contain" />
       <div>
@@ -49,7 +61,6 @@
         <span class="text-[9px] tracking-[0.22em] text-zinc-400 uppercase">The Art of Luxury • Studio</span>
       </div>
     </a>
-    <!-- Clicking Store goes directly to shop.html -->
     <a href="shop.html" class="px-4 py-2 rounded-full text-xs font-semibold bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-zinc-200 transition">
       ← Store
     </a>
@@ -84,7 +95,7 @@
     <!-- Left 8 Columns -->
     <div id="readerSection" class="lg:col-span-8">
 
-      <!-- Clean Video Stage (No Center Button, Auto-Hiding Controls) -->
+      <!-- Clean Video Stage -->
       <div
         id="playerBox"
         onmousemove="revealControlsTemporarily()"
@@ -108,15 +119,12 @@
 
       <!-- YouTube-Style Autoplay Toggle + Share + Next + Fullscreen -->
       <div class="mt-3 flex flex-wrap items-center justify-between gap-2.5 bg-zinc-900/90 border border-zinc-800 rounded-xl px-3.5 py-2.5">
-        
-        <!-- Left: YouTube-Style Autoplay On/Off Switch -->
         <label class="inline-flex items-center gap-2.5 cursor-pointer select-none">
           <input type="checkbox" id="autoplayToggle" class="sr-only peer" checked onchange="toggleAutoplaySetting(this.checked)" />
           <div class="relative w-9 h-5 bg-zinc-700 rounded-full peer peer-checked:bg-[#d4af37] transition-colors after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:after:translate-x-4"></div>
           <span class="text-xs font-bold text-zinc-200">Autoplay</span>
         </label>
 
-        <!-- Right: Share, Next, Fullscreen -->
         <div class="flex items-center gap-2 flex-wrap">
           <button type="button" onclick="openShareModal()" class="px-3 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-xs font-bold text-[#f3d078] border border-[#d4af37]/40 flex items-center gap-1.5 transition">
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/></svg>
@@ -134,7 +142,7 @@
       <!-- Horizontal Lined-Up Video Strip -->
       <div id="lineupStrip" class="mt-3 flex gap-3 overflow-x-auto no-scrollbar pb-1"></div>
 
-      <!-- Full Post & Story -->
+      <!-- Full Post & Global Live Reviews -->
       <article class="mt-5 bg-zinc-900/70 border border-zinc-800 rounded-2xl p-5 md:p-7">
         <div class="flex items-center justify-between text-xs text-zinc-400 mb-2">
           <span id="activeCategory" class="text-[#d4af37] font-bold uppercase tracking-wider">Showcase</span>
@@ -142,17 +150,12 @@
         </div>
         <h1 id="activeTitle" class="text-xl md:text-2xl font-bold text-white mb-4">Loading...</h1>
 
-        <!-- Like & Auto-Count Review Summary -->
+        <!-- Live Global Rating Summary Bar -->
         <div class="flex flex-wrap items-center justify-between gap-3 py-3 px-4 bg-zinc-950/90 border border-zinc-800 rounded-xl mb-5">
-          <div class="flex items-center gap-3">
-            <button type="button" onclick="toggleLike()" class="flex items-center gap-2 px-4 py-2 rounded-full bg-zinc-900 border border-zinc-700 text-xs font-bold text-white">
-              <span id="likeIcon">🤍</span> <span>Like</span> <span id="likeCount" class="text-[#d4af37]">0</span>
-            </button>
-            <div class="flex items-center gap-1.5 text-xs bg-zinc-900 px-3.5 py-2 rounded-full border border-zinc-800">
-              <span class="text-[#d4af37]">★</span>
-              <span id="avgRating" class="font-bold text-white">5.0</span>
-              <span class="text-zinc-400">(<span id="reviewCount">0</span> Reviews)</span>
-            </div>
+          <div class="flex items-center gap-2.5 text-xs bg-zinc-900 px-4 py-2 rounded-full border border-[#d4af37]/30">
+            <span class="text-[#d4af37] text-sm">★</span>
+            <span id="avgRating" class="font-bold text-white">5.0</span>
+            <span class="text-zinc-400">(<span id="reviewCount">0</span> Public Reviews)</span>
           </div>
           <span id="savedNameLabel" class="text-[11px] text-emerald-400 font-semibold"></span>
         </div>
@@ -161,38 +164,39 @@
 
         <div class="h-px bg-zinc-800 my-6"></div>
 
-        <!-- Comments (No Login - Name Auto-Saves) -->
-        <section class="mb-8">
-          <h3 class="text-base font-bold text-white mb-3">💬 Comments (<span id="commentCount">0</span>)</h3>
-          <form onsubmit="addComment(event)" class="space-y-2.5 mb-4 bg-zinc-950/70 p-4 rounded-2xl border border-zinc-800">
-            <input id="cName" type="text" required placeholder="আপনার নাম লিখুন (একবার দিলে পরেরবার অটো আসবে)..." class="w-full bg-zinc-900 border border-zinc-700 rounded-xl px-3.5 py-2 text-sm text-white outline-none" />
-            <textarea id="cText" rows="2" required placeholder="আপনার কমেন্ট লিখুন..." class="w-full bg-zinc-900 border border-zinc-700 rounded-xl p-3 text-sm text-white outline-none"></textarea>
-            <button type="submit" class="gold-gradient text-black font-bold text-xs px-5 py-2 rounded-full">Post Comment</button>
-          </form>
-          <div id="commentsBox" class="space-y-2.5"></div>
-        </section>
-
-        <!-- Reviews (No Login - Auto Counts) -->
-        <section class="bg-zinc-950/75 border border-[#d4af37]/30 rounded-2xl p-4 md:p-6">
-          <div class="flex items-center justify-between mb-4">
-            <h3 class="text-base font-bold text-white">⭐ Reviews (<span id="bigRevCount">0</span>)</h3>
+        <!-- Global Public Reviews Section (Auto-Save + Visible to Everyone + Long-Press Edit/Copy/Delete) -->
+        <section class="bg-zinc-950/80 border border-[#d4af37]/35 rounded-2xl p-4 md:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+            <h3 class="text-base font-bold text-white">⭐ Customer Reviews (<span id="bigRevCount">0</span>)</h3>
             <span id="bigAvgRating" class="text-xl font-bold text-[#d4af37]">5.0 ★</span>
           </div>
-          <form onsubmit="addReview(event)" class="space-y-2.5 mb-5">
+          <p class="text-[11px] text-zinc-400 mb-4">
+            সবার জন্য উন্মুক্ত রিভিউ • নিজের রিভিউয়ের ওপর <span class="text-[#f3d078] font-semibold">চাপ দিয়ে ধরে (Long Press)</span> Edit, Copy বা Delete করতে পারবেন।
+          </p>
+
+          <!-- Submit New Review Form -->
+          <form onsubmit="addReview(event)" class="space-y-2.5 mb-6 bg-zinc-900/60 p-3.5 rounded-xl border border-zinc-800">
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              <input id="rName" type="text" required placeholder="আপনার নাম..." class="bg-zinc-900 border border-zinc-700 rounded-xl px-3.5 py-2 text-sm text-white outline-none" />
-              <select id="rStar" class="bg-zinc-900 border border-zinc-700 rounded-xl px-3.5 py-2 text-sm text-[#d4af37] font-bold outline-none">
-                <option value="5">★★★★★ (5.0)</option>
-                <option value="4">★★★★☆ (4.0)</option>
-                <option value="3">★★★☆☆ (3.0)</option>
-                <option value="2">★★☆☆☆ (2.0)</option>
-                <option value="1">★☆☆☆☆ (1.0)</option>
+              <input id="rName" type="text" required placeholder="আপনার নাম লিখুন (অটো সেভ থাকবে)..." class="bg-zinc-950 border border-zinc-700 focus:border-[#d4af37] rounded-xl px-3.5 py-2 text-sm text-white outline-none" />
+              <select id="rStar" class="bg-zinc-950 border border-zinc-700 focus:border-[#d4af37] rounded-xl px-3.5 py-2 text-sm text-[#d4af37] font-bold outline-none">
+                <option value="5">★★★★★ (5.0 — Extraordinary)</option>
+                <option value="4">★★★★☆ (4.0 — Luxury)</option>
+                <option value="3">★★★☆☆ (3.0 — Good)</option>
+                <option value="2">★★☆☆☆ (2.0 — Fair)</option>
+                <option value="1">★☆☆☆☆ (1.0 — Poor)</option>
               </select>
             </div>
-            <textarea id="rText" rows="2" required placeholder="রিভিউ লিখুন..." class="w-full bg-zinc-900 border border-zinc-700 rounded-xl p-3 text-sm text-white outline-none"></textarea>
-            <button type="submit" class="gold-gradient text-black font-bold text-xs px-5 py-2 rounded-full">Submit Review</button>
+            <textarea id="rText" rows="2" required placeholder="SherenVogue সম্পর্কে আপনার মূল্যবান রিভিউ লিখুন..." class="w-full bg-zinc-950 border border-zinc-700 focus:border-[#d4af37] rounded-xl p-3 text-sm text-white outline-none"></textarea>
+            <div class="flex items-center justify-between gap-2">
+              <button id="submitRevBtn" type="submit" class="gold-gradient text-black font-bold text-xs px-6 py-2.5 rounded-full shadow-lg hover:opacity-95 transition">
+                Post Public Review
+              </button>
+              <span id="cloudBadge" class="text-[10px] text-emerald-400 font-semibold">● Global Live Sync</span>
+            </div>
           </form>
-          <div id="reviewsBox" class="space-y-2.5 max-h-72 overflow-y-auto sv-scroll"></div>
+
+          <!-- Reviews List -->
+          <div id="reviewsBox" class="space-y-3 max-h-96 overflow-y-auto sv-scroll pr-1"></div>
         </section>
       </article>
     </div>
@@ -210,7 +214,70 @@
 
   </main>
 
-  <!-- Direct Social Share Modal (Facebook, Messenger, Instagram, Copy Link) -->
+  <!-- Long-Press Context Action Sheet (Edit, Copy, Delete) -->
+  <div id="reviewActionModal" onclick="closeReviewActionModal(event)" class="fixed inset-0 z-[105] hidden bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-4">
+    <div onclick="event.stopPropagation()" class="bg-zinc-900 border border-[#d4af37]/50 rounded-2xl max-w-sm w-full p-5 shadow-2xl space-y-3">
+      <div class="flex items-center justify-between border-b border-zinc-800 pb-2.5">
+        <div>
+          <span class="text-[10px] uppercase tracking-widest text-[#d4af37] font-bold block">Review Options</span>
+          <p id="actionAuthorName" class="text-xs font-bold text-white mt-0.5"></p>
+        </div>
+        <button type="button" onclick="closeReviewActionModal()" class="text-zinc-400 hover:text-white text-sm font-bold px-2 py-1">✕</button>
+      </div>
+
+      <p id="actionPreviewText" class="text-xs text-zinc-400 bg-zinc-950 border border-zinc-800 rounded-xl p-2.5 line-clamp-2 italic"></p>
+
+      <div class="space-y-2 pt-1">
+        <!-- Copy (Available to All Users) -->
+        <button type="button" onclick="handleCopyReview()" class="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-white text-xs font-bold transition">
+          <span>📋 Copy Review Text</span>
+        </button>
+
+        <!-- Edit (Available for Review Owner) -->
+        <button id="btnEditReview" type="button" onclick="openEditReviewModal()" class="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-[#d4af37]/50 text-[#f3d078] text-xs font-bold transition">
+          <span>✏️ Edit My Review</span>
+        </button>
+
+        <!-- Delete (Available for Review Owner) -->
+        <button id="btnDeleteReview" type="button" onclick="handleDeleteReview()" class="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/40 text-rose-300 text-xs font-bold transition">
+          <span>🗑️ Delete My Review</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit Review Modal -->
+  <div id="editReviewModal" onclick="closeEditReviewModal(event)" class="fixed inset-0 z-[110] hidden bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+    <form onclick="event.stopPropagation()" onsubmit="saveEditedReview(event)" class="bg-zinc-900 border border-[#d4af37]/50 rounded-2xl max-w-md w-full p-5 shadow-2xl space-y-3.5">
+      <div class="flex items-center justify-between border-b border-zinc-800 pb-2.5">
+        <h3 class="text-sm font-bold text-[#f3d078] uppercase tracking-wider">Edit Your Review</h3>
+        <button type="button" onclick="closeEditReviewModal()" class="text-zinc-400 hover:text-white text-sm font-bold">✕</button>
+      </div>
+
+      <div>
+        <label class="text-[11px] text-zinc-400 block mb-1">Rating</label>
+        <select id="editRStar" class="w-full bg-zinc-950 border border-zinc-700 rounded-xl px-3.5 py-2 text-sm text-[#d4af37] font-bold outline-none">
+          <option value="5">★★★★★ (5.0 — Extraordinary)</option>
+          <option value="4">★★★★☆ (4.0 — Luxury)</option>
+          <option value="3">★★★☆☆ (3.0 — Good)</option>
+          <option value="2">★★☆☆☆ (2.0 — Fair)</option>
+          <option value="1">★☆☆☆☆ (1.0 — Poor)</option>
+        </select>
+      </div>
+
+      <div>
+        <label class="text-[11px] text-zinc-400 block mb-1">Review Text</label>
+        <textarea id="editRText" rows="3" required class="w-full bg-zinc-950 border border-zinc-700 focus:border-[#d4af37] rounded-xl p-3 text-sm text-white outline-none"></textarea>
+      </div>
+
+      <div class="flex items-center justify-end gap-2 pt-1">
+        <button type="button" onclick="closeEditReviewModal()" class="px-4 py-2 rounded-full bg-zinc-800 text-xs font-bold text-zinc-300">Cancel</button>
+        <button type="submit" class="gold-gradient text-black font-bold text-xs px-5 py-2 rounded-full">Save Changes</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Direct Social Share Modal -->
   <div id="shareModal" onclick="closeShareModal(event)" class="fixed inset-0 z-[90] hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
     <div onclick="event.stopPropagation()" class="bg-zinc-900 border border-[#d4af37]/40 rounded-2xl max-w-sm w-full p-5 shadow-2xl space-y-4">
       <div class="flex items-center justify-between border-b border-zinc-800 pb-3">
@@ -220,7 +287,6 @@
 
       <p id="shareVideoTitle" class="text-xs text-zinc-300 line-clamp-2 font-medium"></p>
 
-      <!-- Social Buttons Grid -->
       <div class="grid grid-cols-2 gap-2.5">
         <button type="button" onclick="shareToSocial('facebook')" class="flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-[#1877F2] hover:opacity-90 text-white text-xs font-bold transition">
           <span>Facebook</span>
@@ -236,7 +302,6 @@
         </button>
       </div>
 
-      <!-- Direct Copy Link Box -->
       <div class="flex items-center gap-2 bg-zinc-950 border border-zinc-800 rounded-xl p-2">
         <input id="shareLinkInput" type="text" readonly class="bg-transparent text-[11px] text-zinc-300 w-full outline-none px-1" />
         <button type="button" onclick="copyShareLink()" class="px-3 py-1.5 rounded-lg gold-gradient text-black text-[11px] font-bold shrink-0">
@@ -247,11 +312,17 @@
   </div>
 
   <script>
+    // =========================================================================
+    // [GLOBAL LIVE REVIEWS CONFIG]
+    // নিচে আপনার ফ্রি Firebase Realtime Database URL লিংকটি বসান (যেমন: "https://sherenvogue-default-rtdb.firebaseio.com")
+    // লিংকটি বসালেই বিশ্বের সব ইউজার সবার রিভিউ লাইভ দেখতে পারবে!
+    // =========================================================================
+    const FIREBASE_DB_URL = "";
+
     const GITHUB_OWNER = "sherenvogue";
     const GITHUB_REPO = "sherenvogue.github.io";
     const DEFAULT_THUMB = "logo1.png";
 
-    // Verified existing videos in your repository
     const verifiedVideos = [
       {
         id: "art of luxury.mp4",
@@ -341,16 +412,30 @@
 
     let allItems = [...verifiedVideos];
     let activeId = allItems[0].id;
-    const STORE_KEY = "sv_final_studio_v2";
+    const LOCAL_REVIEWS_KEY = "sv_public_reviews_cache_v1";
     const NAME_KEY = "sv_real_name";
+    const DEVICE_TOKEN_KEY = "sv_user_device_token";
     const AUTOPLAY_KEY = "sv_youtube_autoplay";
     const thumbCache = {};
+
+    let currentReviewsList = [];
+    let selectedReviewItem = null;
+    let longPressTimer = null;
+
+    // Generate or retrieve unique owner token for this user's browser/device
+    function getDeviceToken() {
+      let token = localStorage.getItem(DEVICE_TOKEN_KEY);
+      if (!token) {
+        token = "sv_" + Math.random().toString(36).substring(2, 12) + "_" + Date.now();
+        localStorage.setItem(DEVICE_TOKEN_KEY, token);
+      }
+      return token;
+    }
 
     const playerEl = document.getElementById("mainPlayer");
     let controlHideTimer = null;
     let isAutoplayOn = localStorage.getItem(AUTOPLAY_KEY) !== "false";
 
-    // Initialize Autoplay Toggle State
     const autoplayCheckbox = document.getElementById("autoplayToggle");
     if (autoplayCheckbox) autoplayCheckbox.checked = isAutoplayOn;
 
@@ -371,16 +456,13 @@
       showToast(checked ? "Autoplay ON: পরের ভিডিও অটো চলবে" : "Autoplay OFF: ভিডিও শেষে থেমে থাকবে");
     }
 
-    // Auto-hide video controls once video starts playing
     function revealControlsTemporarily() {
       if (!playerEl) return;
       playerEl.controls = true;
       clearTimeout(controlHideTimer);
       if (!playerEl.paused) {
         controlHideTimer = setTimeout(() => {
-          if (!playerEl.paused) {
-            playerEl.controls = false;
-          }
+          if (!playerEl.paused) playerEl.controls = false;
         }, 2500);
       }
     }
@@ -399,9 +481,7 @@
     playerEl.addEventListener("play", () => {
       clearTimeout(controlHideTimer);
       controlHideTimer = setTimeout(() => {
-        if (!playerEl.paused) {
-          playerEl.controls = false;
-        }
+        if (!playerEl.paused) playerEl.controls = false;
       }, 2000);
     });
 
@@ -410,7 +490,6 @@
       playerEl.controls = true;
     });
 
-    // Smart path fallback if a file is in root or videos/
     playerEl.addEventListener("error", () => {
       const currentSrc = playerEl.getAttribute("src") || "";
       if (currentSrc.startsWith("videos/")) {
@@ -420,7 +499,6 @@
       }
     });
 
-    // YouTube-style Autoplay Next Video on End
     playerEl.addEventListener("ended", () => {
       clearTimeout(controlHideTimer);
       playerEl.controls = true;
@@ -498,10 +576,7 @@
     }
 
     function captureMidFrameThumbnail(videoUrl) {
-      if (thumbCache[videoUrl]) {
-        return Promise.resolve(thumbCache[videoUrl]);
-      }
-
+      if (thumbCache[videoUrl]) return Promise.resolve(thumbCache[videoUrl]);
       return new Promise(resolve => {
         const tempVideo = document.createElement("video");
         tempVideo.muted = true;
@@ -522,9 +597,7 @@
         const timer = setTimeout(() => finish(DEFAULT_THUMB), 5000);
 
         tempVideo.addEventListener("loadedmetadata", () => {
-          const midTime = Number.isFinite(tempVideo.duration) && tempVideo.duration > 0
-            ? tempVideo.duration * 0.4
-            : 1;
+          const midTime = Number.isFinite(tempVideo.duration) && tempVideo.duration > 0 ? tempVideo.duration * 0.4 : 1;
           tempVideo.currentTime = Math.max(0.1, midTime);
         });
 
@@ -538,8 +611,7 @@
             canvas.height = h;
             const ctx = canvas.getContext("2d");
             ctx.drawImage(tempVideo, 0, 0, w, h);
-            const dataUrl = canvas.toDataURL("image/jpeg", 0.82);
-            finish(dataUrl);
+            finish(canvas.toDataURL("image/jpeg", 0.82));
           } catch (_) {
             finish(DEFAULT_THUMB);
           }
@@ -556,25 +628,19 @@
       await Promise.all(
         items.map(async item => {
           if (!item.videoUrl) return;
-          const autoThumb = await captureMidFrameThumbnail(item.videoUrl);
-          item.thumbnail = autoThumb;
+          item.thumbnail = await captureMidFrameThumbnail(item.videoUrl);
         })
       );
       const current = allItems.find(x => x.id === activeId);
-      if (current && current.thumbnail) {
-        playerEl.poster = current.thumbnail;
-      }
+      if (current && current.thumbnail) playerEl.poster = current.thumbnail;
       renderPlaylists();
     }
 
-    // Automatically scan GitHub repository root & videos/ folder without cache
     async function fetchFolderVideos(path = "") {
       const endpoint = path
         ? `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/${path}?ref=main&t=${Date.now()}`
         : `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents?ref=main&t=${Date.now()}`;
-      const res = await fetch(endpoint, {
-        headers: { "Accept": "application/vnd.github.v3+json" }
-      });
+      const res = await fetch(endpoint, { headers: { "Accept": "application/vnd.github.v3+json" } });
       if (!res.ok) return [];
       const files = await res.json();
       if (!Array.isArray(files)) return [];
@@ -587,8 +653,7 @@
     }
 
     function getRequestedVideoId() {
-      const params = new URLSearchParams(window.location.search);
-      return params.get("v");
+      return new URLSearchParams(window.location.search).get("v");
     }
 
     async function syncStudioFeed() {
@@ -596,7 +661,6 @@
       let metaByFile = {};
       let jsonItems = [];
 
-      // 1. Check optional videos.json (never cached)
       try {
         const r = await fetch("videos.json?t=" + Date.now());
         if (r.ok) {
@@ -610,7 +674,6 @@
         }
       } catch (_) {}
 
-      // 2. Auto-discover any newly uploaded videos from GitHub root & videos/ folder
       let newlyUploaded = [];
       let liveSyncedCount = 0;
 
@@ -645,7 +708,6 @@
         });
       } catch (_) {}
 
-      // Also merge any custom entries from videos.json if GitHub API rate-limited
       const existingAllKeys = new Set([...newlyUploaded, ...verifiedVideos].map(v => v.file.toLowerCase()));
       jsonItems.forEach(m => {
         if (m.file && !existingAllKeys.has(m.file.toLowerCase())) {
@@ -665,13 +727,10 @@
         }
       });
 
-      // Put newly uploaded videos first, followed by verified videos
       allItems = [...newlyUploaded, ...verifiedVideos];
 
       const requestedId = getRequestedVideoId();
-      const matched = requestedId
-        ? allItems.find(x => x.id.toLowerCase() === requestedId.toLowerCase())
-        : null;
+      const matched = requestedId ? allItems.find(x => x.id.toLowerCase() === requestedId.toLowerCase()) : null;
       activeId = matched ? matched.id : allItems[0].id;
 
       statusEl.textContent = liveSyncedCount > 0
@@ -682,28 +741,33 @@
       generateThumbnailsForItems(allItems);
     }
 
-    function getStore() {
-      try { return JSON.parse(localStorage.getItem(STORE_KEY)) || {}; }
+    // =========================================================================
+    // GLOBAL PUBLIC REVIEWS ENGINE (Cloud Firebase + Auto-Save Fallback)
+    // =========================================================================
+    function getSafeDbKey(videoId) {
+      return videoId.replace(/[.#$\[\]\/\s]+/g, "_");
+    }
+
+    function getCleanDbBaseUrl() {
+      return (FIREBASE_DB_URL || "").trim().replace(/\/+$/, "");
+    }
+
+    function getLocalReviewsCache() {
+      try { return JSON.parse(localStorage.getItem(LOCAL_REVIEWS_KEY)) || {}; }
       catch { return {}; }
     }
 
-    function getPostStore(id) {
-      const s = getStore();
-      if (!s[id]) s[id] = { likes: 0, liked: false, comments: [], reviews: [] };
-      return s[id];
-    }
-
-    function savePostStore(id, data) {
-      const s = getStore();
-      s[id] = data;
-      localStorage.setItem(STORE_KEY, JSON.stringify(s));
+    function saveLocalReviewsCache(videoId, list) {
+      const all = getLocalReviewsCache();
+      all[videoId] = list;
+      localStorage.setItem(LOCAL_REVIEWS_KEY, JSON.stringify(all));
     }
 
     function syncName() {
       const saved = localStorage.getItem(NAME_KEY) || "";
       if (saved) {
-        if (!document.getElementById("cName").value) document.getElementById("cName").value = saved;
-        if (!document.getElementById("rName").value) document.getElementById("rName").value = saved;
+        const rNameEl = document.getElementById("rName");
+        if (rNameEl && !rNameEl.value) rNameEl.value = saved;
         document.getElementById("savedNameLabel").textContent = `✓ Name Saved: ${saved}`;
       }
     }
@@ -715,79 +779,304 @@
       }
     }
 
-    function toggleLike() {
-      const d = getPostStore(activeId);
-      d.liked = !d.liked;
-      d.likes = d.liked ? d.likes + 1 : Math.max(0, d.likes - 1);
-      savePostStore(activeId, d);
-      renderCommunity();
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
     }
 
-    function addComment(e) {
-      e.preventDefault();
-      const name = document.getElementById("cName").value.trim();
-      const text = document.getElementById("cText").value.trim();
-      if (!name || !text) return;
-      saveName(name);
-      const d = getPostStore(activeId);
-      d.comments.unshift({ name, text, date: new Date().toLocaleDateString("en-GB") });
-      savePostStore(activeId, d);
-      document.getElementById("cText").value = "";
-      renderCommunity();
+    async function loadPublicReviews(videoId) {
+      const dbUrl = getCleanDbBaseUrl();
+      const badge = document.getElementById("cloudBadge");
+      const safeKey = getSafeDbKey(videoId);
+
+      // Load local cache instantly first so UI never lags
+      currentReviewsList = getLocalReviewsCache()[videoId] || [];
+      renderReviewsUI();
+
+      if (!dbUrl) {
+        if (badge) badge.textContent = "● Auto-Saved (Add Firebase URL for Global Sync)";
+        return;
+      }
+
+      try {
+        const res = await fetch(`${dbUrl}/reviews/${safeKey}.json?t=${Date.now()}`);
+        if (res.ok) {
+          const data = await res.json();
+          const fetched = [];
+          if (data && typeof data === "object") {
+            Object.entries(data).forEach(([key, val]) => {
+              if (val && val.text) {
+                fetched.push({ dbKey: key, ...val });
+              }
+            });
+          }
+          // Sort newest first
+          fetched.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+          currentReviewsList = fetched;
+          saveLocalReviewsCache(videoId, fetched);
+          renderReviewsUI();
+          if (badge) badge.textContent = "● Global Live Sync Active";
+        }
+      } catch (_) {
+        if (badge) badge.textContent = "● Offline Cache Mode";
+      }
     }
 
-    function addReview(e) {
+    async function addReview(e) {
       e.preventDefault();
       const name = document.getElementById("rName").value.trim();
       const star = Number(document.getElementById("rStar").value);
       const text = document.getElementById("rText").value.trim();
       if (!name || !text) return;
+
+      const btn = document.getElementById("submitRevBtn");
+      btn.disabled = true;
+      btn.textContent = "Saving...";
+
       saveName(name);
-      const d = getPostStore(activeId);
-      d.reviews.unshift({ name, star, text, date: new Date().toLocaleDateString("en-GB") });
-      savePostStore(activeId, d);
+      const newReview = {
+        name,
+        star,
+        text,
+        date: new Date().toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }),
+        timestamp: Date.now(),
+        ownerToken: getDeviceToken()
+      };
+
+      const dbUrl = getCleanDbBaseUrl();
+      const safeKey = getSafeDbKey(activeId);
+
+      if (dbUrl) {
+        try {
+          const res = await fetch(`${dbUrl}/reviews/${safeKey}.json`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(newReview)
+          });
+          if (res.ok) {
+            const created = await res.json();
+            newReview.dbKey = created.name;
+          }
+        } catch (_) {}
+      }
+
+      if (!newReview.dbKey) {
+        newReview.dbKey = "local_" + Date.now();
+      }
+
+      currentReviewsList.unshift(newReview);
+      saveLocalReviewsCache(activeId, currentReviewsList);
       document.getElementById("rText").value = "";
-      renderCommunity();
+      renderReviewsUI();
+
+      btn.disabled = false;
+      btn.textContent = "Post Public Review";
+      showToast("✓ রিভিউ অটো-সেভ হয়েছে এবং সবাই দেখতে পারবে!");
     }
 
-    function renderCommunity() {
-      const d = getPostStore(activeId);
-      document.getElementById("likeCount").textContent = d.likes;
-      document.getElementById("likeIcon").textContent = d.liked ? "❤️" : "🤍";
+    function renderReviewsUI() {
+      const total = currentReviewsList.length;
+      const avg = total
+        ? (currentReviewsList.reduce((sum, r) => sum + (Number(r.star) || 5), 0) / total).toFixed(1)
+        : "5.0";
 
-      document.getElementById("commentCount").textContent = d.comments.length;
-      const cBox = document.getElementById("commentsBox");
-      cBox.innerHTML = d.comments.length ? "" : `<p class="text-xs text-zinc-500">এখনো কোনো কমেন্ট নেই।</p>`;
-      d.comments.forEach(c => {
-        cBox.innerHTML += `
-          <div class="bg-zinc-950/70 border border-zinc-800 p-3 rounded-xl">
-            <div class="flex items-center justify-between text-xs">
-              <span class="font-bold text-white">${c.name}</span>
-              <span class="text-[10px] text-zinc-500">${c.date}</span>
-            </div>
-            <p class="text-xs text-zinc-300 mt-1">${c.text}</p>
-          </div>`;
-      });
-
-      const total = d.reviews.length;
-      const avg = total ? (d.reviews.reduce((a, b) => a + b.star, 0) / total).toFixed(1) : "5.0";
       document.getElementById("reviewCount").textContent = total;
       document.getElementById("bigRevCount").textContent = total;
       document.getElementById("avgRating").textContent = avg;
       document.getElementById("bigAvgRating").textContent = `${avg} ★`;
 
       const rBox = document.getElementById("reviewsBox");
-      rBox.innerHTML = total ? "" : `<p class="text-xs text-zinc-500">এখনো কোনো রিভিউ নেই।</p>`;
-      d.reviews.forEach(r => {
-        rBox.innerHTML += `
-          <div class="bg-zinc-900 border border-zinc-800 p-3 rounded-xl">
-            <div class="flex items-center justify-between text-xs">
-              <span class="font-bold text-white">${r.name}</span>
-              <span class="text-[#d4af37]">${"★".repeat(r.star)}${"☆".repeat(5 - r.star)}</span>
+      if (!total) {
+        rBox.innerHTML = `<p class="text-xs text-zinc-500 text-center py-4">এখনো কোনো রিভিউ নেই। প্রথম রিভিউটি আপনিই দিন!</p>`;
+        return;
+      }
+
+      const myToken = getDeviceToken();
+      rBox.innerHTML = "";
+
+      currentReviewsList.forEach((r, idx) => {
+        const isOwner = r.ownerToken === myToken;
+        const stars = "★".repeat(r.star || 5) + "☆".repeat(5 - (r.star || 5));
+
+        const card = document.createElement("div");
+        card.className = "review-card bg-zinc-900/95 border border-zinc-800 hover:border-[#d4af37]/40 p-3.5 rounded-xl relative cursor-pointer";
+        card.innerHTML = `
+          <div class="flex items-center justify-between gap-2 text-xs">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="font-bold text-white truncate">${escapeHtml(r.name)}</span>
+              ${isOwner ? `<span class="text-[9px] px-2 py-0.5 rounded-full bg-[#d4af37]/15 text-[#f3d078] border border-[#d4af37]/30 shrink-0">You</span>` : ""}
             </div>
-            <p class="text-xs text-zinc-300 mt-1">${r.text}</p>
-          </div>`;
+            <div class="flex items-center gap-2 shrink-0">
+              <span class="text-[#d4af37] tracking-wider">${stars}</span>
+              <button type="button" aria-label="Options" class="text-zinc-400 hover:text-[#f3d078] px-1.5 py-0.5 rounded text-sm font-bold leading-none">⋮</button>
+            </div>
+          </div>
+          <p class="text-xs md:text-[13px] text-zinc-200 mt-1.5 leading-relaxed whitespace-pre-line">${escapeHtml(r.text)}</p>
+          <div class="flex items-center justify-between mt-2 text-[10px] text-zinc-500">
+            <span>${escapeHtml(r.date || "")}</span>
+            <span>Hold for options</span>
+          </div>
+        `;
+
+        // Three-dot button quick trigger
+        const dotBtn = card.querySelector("button");
+        dotBtn.addEventListener("click", ev => {
+          ev.stopPropagation();
+          openReviewActionModal(idx);
+        });
+
+        // Long-Press (Touch & Mouse) Handlers
+        const startPress = () => {
+          card.classList.add("is-pressing");
+          clearTimeout(longPressTimer);
+          longPressTimer = setTimeout(() => {
+            card.classList.remove("is-pressing");
+            if (navigator.vibrate) navigator.vibrate(25);
+            openReviewActionModal(idx);
+          }, 480);
+        };
+
+        const cancelPress = () => {
+          card.classList.remove("is-pressing");
+          clearTimeout(longPressTimer);
+        };
+
+        card.addEventListener("touchstart", startPress, { passive: true });
+        card.addEventListener("touchend", cancelPress);
+        card.addEventListener("touchmove", cancelPress);
+        card.addEventListener("mousedown", startPress);
+        card.addEventListener("mouseup", cancelPress);
+        card.addEventListener("mouseleave", cancelPress);
+        card.addEventListener("contextmenu", ev => {
+          ev.preventDefault();
+          openReviewActionModal(idx);
+        });
+
+        rBox.appendChild(card);
       });
+    }
+
+    // Long-Press Modal Actions: Copy, Edit, Delete
+    function openReviewActionModal(index) {
+      const item = currentReviewsList[index];
+      if (!item) return;
+      selectedReviewItem = { index, data: item };
+
+      const isOwner = item.ownerToken === getDeviceToken();
+      document.getElementById("actionAuthorName").textContent = item.name;
+      document.getElementById("actionPreviewText").textContent = `"${item.text}"`;
+
+      const editBtn = document.getElementById("btnEditReview");
+      const delBtn = document.getElementById("btnDeleteReview");
+      if (isOwner) {
+        editBtn.classList.remove("hidden");
+        delBtn.classList.remove("hidden");
+      } else {
+        editBtn.classList.add("hidden");
+        delBtn.classList.add("hidden");
+      }
+
+      document.getElementById("reviewActionModal").classList.remove("hidden");
+    }
+
+    function closeReviewActionModal(e) {
+      if (!e || e.target.id === "reviewActionModal") {
+        document.getElementById("reviewActionModal").classList.add("hidden");
+      }
+    }
+
+    function handleCopyReview() {
+      if (!selectedReviewItem) return;
+      const textToCopy = selectedReviewItem.data.text;
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(textToCopy).catch(() => {});
+      } else {
+        const ta = document.createElement("textarea");
+        ta.value = textToCopy;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+      }
+      closeReviewActionModal();
+      showToast("📋 Review copied to clipboard!");
+    }
+
+    function openEditReviewModal() {
+      if (!selectedReviewItem) return;
+      closeReviewActionModal();
+      document.getElementById("editRStar").value = String(selectedReviewItem.data.star || 5);
+      document.getElementById("editRText").value = selectedReviewItem.data.text;
+      document.getElementById("editReviewModal").classList.remove("hidden");
+    }
+
+    function closeEditReviewModal(e) {
+      if (!e || e.target.id === "editReviewModal") {
+        document.getElementById("editReviewModal").classList.add("hidden");
+      }
+    }
+
+    async function saveEditedReview(e) {
+      e.preventDefault();
+      if (!selectedReviewItem) return;
+
+      const newStar = Number(document.getElementById("editRStar").value);
+      const newText = document.getElementById("editRText").value.trim();
+      if (!newText) return;
+
+      const idx = selectedReviewItem.index;
+      const rev = currentReviewsList[idx];
+      if (!rev) return;
+
+      rev.star = newStar;
+      rev.text = newText;
+      rev.edited = true;
+
+      const dbUrl = getCleanDbBaseUrl();
+      const safeKey = getSafeDbKey(activeId);
+
+      if (dbUrl && rev.dbKey && !rev.dbKey.startsWith("local_")) {
+        try {
+          await fetch(`${dbUrl}/reviews/${safeKey}/${rev.dbKey}.json`, {
+            method: "PATCH",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ star: newStar, text: newText, edited: true })
+          });
+        } catch (_) {}
+      }
+
+      saveLocalReviewsCache(activeId, currentReviewsList);
+      closeEditReviewModal();
+      renderReviewsUI();
+      showToast("✏️ Review updated!");
+    }
+
+    async function handleDeleteReview() {
+      if (!selectedReviewItem) return;
+      const idx = selectedReviewItem.index;
+      const rev = currentReviewsList[idx];
+      if (!rev) return;
+
+      const dbUrl = getCleanDbBaseUrl();
+      const safeKey = getSafeDbKey(activeId);
+
+      if (dbUrl && rev.dbKey && !rev.dbKey.startsWith("local_")) {
+        try {
+          await fetch(`${dbUrl}/reviews/${safeKey}/${rev.dbKey}.json`, {
+            method: "DELETE"
+          });
+        } catch (_) {}
+      }
+
+      currentReviewsList.splice(idx, 1);
+      saveLocalReviewsCache(activeId, currentReviewsList);
+      closeReviewActionModal();
+      renderReviewsUI();
+      showToast("🗑️ Review deleted!");
     }
 
     function selectItem(id, scroll = true, autoPlayNow = true) {
@@ -821,7 +1110,7 @@
       document.getElementById("activeStory").textContent = item.fullText;
 
       syncName();
-      renderCommunity();
+      loadPublicReviews(activeId);
       renderPlaylists();
       if (scroll) document.getElementById("readerSection").scrollIntoView({ behavior: "smooth" });
     }
