@@ -33,7 +33,7 @@
         "email": "hello@sherenvogue.com",
         "logo": "https://sherenvogue.com/logo1.png",
         "description": "SherenVogue is a premier international luxury fashion house and haute couture brand specializing in bespoke artisan leather bags, luxury timepieces, and high-end accessories worldwide.",
-        "slogan": "Timeless Elegance",
+        "slogan": "The Art Of Luxury",
         "founder": {
           "@type": "Person",
           "name": "Md. Rafiul Islam",
@@ -76,9 +76,17 @@
     </div>
   </div>
 
-  <!-- Top Announcement Bar -->
-  <div class="bg-neutral-900 text-amber-200 text-[9px] uppercase tracking-[0.35em] py-2.5 text-center font-medium px-4">
-    Complimentary Worldwide Shipping on Orders Over ৳5000 | Support: hello@sherenvogue.com
+  <!-- Top Announcement Bar: The Art Of Luxury & Highlighted Direct Mail Link -->
+  <div class="bg-neutral-950 text-center py-2.5 px-4 border-b border-amber-500/20">
+    <p class="font-display text-[11px] md:text-xs uppercase tracking-[0.4em] text-amber-200 font-bold">
+      The Art Of Luxury
+    </p>
+    <p class="text-[10px] text-neutral-300 mt-1 tracking-wider">
+      Support: 
+      <a href="mailto:hello@sherenvogue.com?subject=SherenVogue%20Client%20Inquiry" class="inline-block bg-amber-500/20 text-amber-300 border border-amber-400/50 px-2.5 py-0.5 rounded-full font-semibold hover:bg-amber-400 hover:text-neutral-950 transition-all">
+        hello@sherenvogue.com
+      </a>
+    </p>
   </div>
 
   <!-- Main Clean Header / Navigation -->
@@ -151,25 +159,27 @@
 
         <!-- Hero Banner with Always-Playing Video Inside Timeless Elegance -->
         <div class="relative rounded-3xl overflow-hidden shadow-md bg-neutral-900 aspect-[16/10] md:aspect-[21/9] flex items-center border border-amber-500/20">
-          <!-- Always Running Video Background -->
+          <!-- Always Running Video Background (Auto-checks videos/, video/, and root path) -->
           <div class="absolute inset-0 z-0">
             <video
-              src="Gemini_generated_video_bd584355.mp4"
-              poster="logo1.png"
+              id="hero-video"
               class="w-full h-full object-cover object-center"
               autoplay
               muted
               loop
               playsinline
               preload="auto"
-            ></video>
+            >
+              <source src="videos/Gemini_generated_video_bd584355.mp4" type="video/mp4">
+              <source src="video/Gemini_generated_video_bd584355.mp4" type="video/mp4">
+              <source src="Gemini_generated_video_bd584355.mp4" type="video/mp4">
+            </video>
             <!-- Dark Gradient Overlay so text is clearly visible -->
-            <div class="absolute inset-0 bg-gradient-to-r from-black/75 via-black/40 to-transparent"></div>
+            <div class="absolute inset-0 bg-gradient-to-r from-black/70 via-black/35 to-transparent"></div>
           </div>
 
-          <!-- Timeless Elegance Text Overlay -->
+          <!-- Timeless Elegance Text Overlay (Removed New Collection 2026) -->
           <div class="relative z-10 pl-5 md:pl-16 text-white max-w-xs md:max-w-md">
-            <p class="text-[8px] md:text-[11px] uppercase tracking-[0.4em] text-amber-300 mb-1 md:mb-2 font-semibold">New Collection 2026</p>
             <h1 class="font-display text-2xl md:text-5xl font-bold leading-tight tracking-tight mb-3 md:mb-4 text-white drop-shadow-sm">
               Timeless <br>Elegance
             </h1>
@@ -863,10 +873,16 @@
       }
     }
 
-    // 9. STARTUP INITIALIZATION
+    // 9. STARTUP INITIALIZATION & VIDEO AUTOPLAY GUARANTEE
     document.addEventListener('DOMContentLoaded', function() {
       loadProducts();
       updateCartBadge();
+
+      const heroVideo = document.getElementById('hero-video');
+      if (heroVideo) {
+        heroVideo.muted = true;
+        heroVideo.play().catch(err => console.log('Autoplay waiting for interaction:', err));
+      }
     });
   </script>
 </body>
