@@ -55,6 +55,15 @@
     .sv-scroll::-webkit-scrollbar-thumb { background: #2d2d39; border-radius: 999px; }
     .sv-scroll::-webkit-scrollbar-thumb:hover { background: #d4af37; }
 
+    /* Proportional Responsive Video Player */
+    #mainPlayer {
+      width: 100%;
+      height: auto;
+      max-height: 82vh;
+      display: block;
+      margin: 0 auto;
+    }
+
     /* Long-Press Review Card Feedback */
     .review-card {
       user-select: none;
@@ -120,16 +129,16 @@
     <!-- Left 8 Columns -->
     <div id="readerSection" class="lg:col-span-8">
 
-      <!-- Clean Video Stage -->
+      <!-- Clean Proportional Video Stage -->
       <div
         id="playerBox"
         onmousemove="revealControlsTemporarily()"
         ontouchstart="revealControlsTemporarily()"
-        class="relative w-full aspect-video bg-black rounded-2xl overflow-hidden border border-zinc-800 shadow-2xl"
+        class="relative w-full bg-black rounded-2xl overflow-hidden border border-zinc-800 shadow-2xl flex items-center justify-center"
       >
         <video
           id="mainPlayer"
-          class="w-full h-full object-contain sv-vivid cursor-pointer"
+          class="w-full h-auto max-h-[82vh] object-contain sv-vivid cursor-pointer"
           controls
           playsinline
           preload="auto"
@@ -137,7 +146,7 @@
         ></video>
         <img
           id="mainCoverImg"
-          class="hidden w-full h-full object-cover sv-vivid"
+          class="hidden w-full h-auto max-h-[82vh] object-contain sv-vivid"
           alt="SherenVogue Post"
         />
       </div>
@@ -340,6 +349,10 @@
     const GITHUB_REPO = "sherenvogue.github.io";
     const DEFAULT_THUMB = "logo1.png";
 
+    // নতুন আপলোড করা সব ভিডিওর জন্য ডিফল্ট টাইটেল ও ডেসক্রিপশন
+    const BRAND_DEFAULT_TITLE = "SherenVogue — The Art of Luxury";
+    const BRAND_DEFAULT_DESCRIPTION = "আভিজাত্য কোনো ক্ষণস্থায়ী চমক নয়, এটি সময়ের সীমানা পেরিয়ে টিকে থাকা এক জীবন্ত শিল্প। SherenVogue — The Art of Luxury নিবেদিত এক্সক্লুসিভ স্টুডিও প্রেজেন্টেশন।";
+
     const verifiedVideos = [
       {
         id: "art of luxury.mp4",
@@ -532,7 +545,7 @@
     function openShareModal() {
       const item = allItems.find(x => x.id === activeId) || allItems[0];
       const shareUrl = getDirectShareUrl();
-      document.getElementById("shareVideoTitle").textContent = item ? item.title : "SherenVogue Studio Video";
+      document.getElementById("shareVideoTitle").textContent = item ? item.title : BRAND_DEFAULT_TITLE;
       document.getElementById("shareLinkInput").value = shareUrl;
       document.getElementById("shareModal").classList.remove("hidden");
     }
@@ -581,13 +594,6 @@
           copyShareLink();
         }
       }
-    }
-
-    function formatTitle(filename) {
-      return filename
-        .replace(/\.(mp4|webm|mov|m4v|mkv)$/i, "")
-        .replace(/[-_]+/g, " ")
-        .replace(/\b\w/g, c => c.toUpperCase());
     }
 
     function captureMidFrameThumbnail(videoUrl) {
@@ -711,13 +717,13 @@
               id: f.name,
               file: f.name,
               type: "video",
-              category: m.category || "New Upload • Studio",
+              category: m.category || "SherenVogue Studio",
               date: m.date || new Date().toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }),
               duration: m.duration || "HD",
-              title: m.title || formatTitle(f.name),
+              title: m.title || BRAND_DEFAULT_TITLE,
               thumbnail: DEFAULT_THUMB,
               videoUrl: m.videoUrl || f.url,
-              fullText: m.fullText || `${m.title || formatTitle(f.name)} — SherenVogue — The Art of Luxury.`
+              fullText: m.fullText || BRAND_DEFAULT_DESCRIPTION
             });
           }
         });
@@ -731,13 +737,13 @@
             id: m.file,
             file: m.file,
             type: "video",
-            category: m.category || "New Upload • Studio",
+            category: m.category || "SherenVogue Studio",
             date: m.date || "15 December 2026",
             duration: m.duration || "HD",
-            title: m.title || formatTitle(m.file),
+            title: m.title || BRAND_DEFAULT_TITLE,
             thumbnail: DEFAULT_THUMB,
             videoUrl: m.videoUrl || `videos/${encodeURIComponent(m.file)}`,
-            fullText: m.fullText || `${m.title || formatTitle(m.file)} — SherenVogue — The Art of Luxury.`
+            fullText: m.fullText || BRAND_DEFAULT_DESCRIPTION
           });
         }
       });
