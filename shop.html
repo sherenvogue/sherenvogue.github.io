@@ -76,7 +76,7 @@
     </div>
   </div>
 
-  <!-- Top Announcement Bar: The Art Of Luxury & Highlighted Direct Mail Link -->
+  <!-- Top Announcement Bar -->
   <div class="bg-neutral-950 text-center py-2.5 px-4 border-b border-amber-500/20">
     <p class="font-display text-[11px] md:text-xs uppercase tracking-[0.4em] text-amber-200 font-bold">
       The Art Of Luxury
@@ -134,7 +134,7 @@
     </div>
   </nav>
 
-  <!-- Sleek Video Strip with Different Background & Border System -->
+  <!-- Sleek Video Strip -->
   <div class="bg-[#F3EFEA] border-b border-amber-900/15 py-2.5 px-4 shadow-2xs">
     <div class="max-w-5xl mx-auto flex items-center justify-between">
       <div class="flex items-center gap-2">
@@ -142,7 +142,6 @@
         <span class="text-[10px] uppercase tracking-[0.25em] font-semibold text-neutral-700">Maison Runway & Films</span>
       </div>
       
-      <!-- Thin Sleek Colored Video Icon Button -->
       <a href="videos.html" class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white border border-emerald-700/30 text-emerald-800 hover:bg-emerald-800 hover:text-white transition-all shadow-2xs group">
         <i data-lucide="play" class="w-3 h-3 stroke-[1.5] text-emerald-700 group-hover:text-white transition-colors"></i>
         <span class="text-[10px] uppercase tracking-widest font-bold">Watch Videos</span>
@@ -157,9 +156,8 @@
     <div id="page-home" class="page-view">
       <div class="max-w-5xl mx-auto px-4 pt-4 md:pt-6">
 
-        <!-- Hero Banner with Always-Playing Video Inside Timeless Elegance -->
+        <!-- Hero Banner -->
         <div class="relative rounded-3xl overflow-hidden shadow-md bg-neutral-900 aspect-[16/10] md:aspect-[21/9] flex items-center border border-amber-500/20">
-          <!-- Always Running Video Background (art of luxury.mp4) -->
           <div class="absolute inset-0 z-0">
             <video
               id="hero-video"
@@ -173,11 +171,9 @@
               <source src="art%20of%20luxury.mp4" type="video/mp4">
               <source src="art of luxury.mp4" type="video/mp4">
             </video>
-            <!-- Dark Gradient Overlay so text is clearly visible -->
             <div class="absolute inset-0 bg-gradient-to-r from-black/70 via-black/35 to-transparent"></div>
           </div>
 
-          <!-- Timeless Elegance Text Overlay -->
           <div class="relative z-10 pl-5 md:pl-16 text-white max-w-xs md:max-w-md">
             <h1 class="font-display text-2xl md:text-5xl font-bold leading-tight tracking-tight mb-3 md:mb-4 text-white drop-shadow-sm">
               Timeless <br>Elegance
@@ -208,12 +204,10 @@
           </div>
         </div>
 
-        <!-- Categories Section (Dynamically loads your own product photos from products.json) -->
+        <!-- Categories Section -->
         <section class="my-8 md:my-10">
           <h2 class="text-[10px] md:text-xs uppercase tracking-[0.3em] font-bold text-neutral-900 mb-4">Shop by Category</h2>
           <div class="grid grid-cols-3 gap-3 md:gap-5">
-            
-            <!-- Luxury Bags -->
             <div onclick="showPage('shop'); filterCategory('bags');" class="relative rounded-2xl overflow-hidden aspect-[3/4] cursor-pointer group shadow-sm bg-stone-200 border border-gray-200">
               <img id="cat-img-bags" src="logo1.png" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" alt="Luxury Bags">
               <div class="absolute inset-0 category-blur-box flex flex-col justify-end p-3 md:p-6">
@@ -222,7 +216,6 @@
               </div>
             </div>
 
-            <!-- Timepieces -->
             <div onclick="showPage('shop'); filterCategory('watches');" class="relative rounded-2xl overflow-hidden aspect-[3/4] cursor-pointer group shadow-sm bg-stone-200 border border-gray-200">
               <img id="cat-img-watches" src="logo1.png" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" alt="Timepieces">
               <div class="absolute inset-0 category-blur-box flex flex-col justify-end p-3 md:p-6">
@@ -231,7 +224,6 @@
               </div>
             </div>
 
-            <!-- Accessories -->
             <div onclick="showPage('shop'); filterCategory('accessories');" class="relative rounded-2xl overflow-hidden aspect-[3/4] cursor-pointer group shadow-sm bg-stone-200 border border-gray-200">
               <img id="cat-img-accessories" src="logo1.png" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" alt="Accessories">
               <div class="absolute inset-0 category-blur-box flex flex-col justify-end p-3 md:p-6">
@@ -239,7 +231,6 @@
                 <p class="text-[7px] md:text-[9px] text-amber-200 uppercase tracking-wider mt-0.5">Essentials</p>
               </div>
             </div>
-
           </div>
         </section>
 
@@ -249,8 +240,6 @@
             <h2 class="text-[10px] md:text-xs uppercase tracking-[0.3em] font-bold text-neutral-900">Featured & Latest Arrivals (Swipe)</h2>
             <button type="button" onclick="showPage('shop')" class="text-[9px] md:text-[10px] uppercase tracking-widest font-bold text-amber-600 border-b border-amber-600 pb-0.5">See All</button>
           </div>
-
-          <!-- Horizontal Slider Container -->
           <div id="featured-products" class="flex gap-4 overflow-x-auto no-scrollbar pb-4 snap-x"></div>
         </section>
 
@@ -305,17 +294,17 @@
         <form id="checkout-form" onsubmit="processCheckout(event)" class="bg-white rounded-2xl border border-gray-100 p-5 md:p-6 space-y-4 md:space-y-5 shadow-sm">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
+              <label class="block text-[9px] uppercase tracking-widest text-gray-400 mb-1.5 font-bold">Gmail / Email Address</label>
+              <input type="email" id="cust-email" required placeholder="yourname@gmail.com" class="w-full border border-gray-200 rounded-xl px-4 py-2.5 md:py-3 text-sm focus:outline-none focus:border-amber-600 bg-stone-50/50">
+            </div>
+            <div>
               <label class="block text-[9px] uppercase tracking-widest text-gray-400 mb-1.5 font-bold">Full Name</label>
               <input type="text" id="cust-name" required placeholder="Enter full name" class="w-full border border-gray-200 rounded-xl px-4 py-2.5 md:py-3 text-sm focus:outline-none focus:border-amber-600 bg-stone-50/50">
             </div>
-            <div>
-              <label class="block text-[9px] uppercase tracking-widest text-gray-400 mb-1.5 font-bold">Email Address</label>
-              <input type="email" id="cust-email" required placeholder="name@example.com" class="w-full border border-gray-200 rounded-xl px-4 py-2.5 md:py-3 text-sm focus:outline-none focus:border-amber-600 bg-stone-50/50">
-            </div>
           </div>
           <div>
-            <label class="block text-[9px] uppercase tracking-widest text-gray-400 mb-1.5 font-bold">Delivery Address</label>
-            <textarea id="cust-address" required rows="3" placeholder="Full residential address" class="w-full border border-gray-200 rounded-xl px-4 py-2.5 md:py-3 text-sm focus:outline-none focus:border-amber-600 bg-stone-50/50"></textarea>
+            <label class="block text-[9px] uppercase tracking-widest text-gray-400 mb-1.5 font-bold">Full Custom Delivery Address</label>
+            <textarea id="cust-address" required rows="3" placeholder="Write your full delivery address in your own words..." class="w-full border border-gray-200 rounded-xl px-4 py-2.5 md:py-3 text-sm focus:outline-none focus:border-amber-600 bg-stone-50/50"></textarea>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
@@ -426,12 +415,272 @@
     </div>
   </footer>
 
+  <!-- SherenVogue Bespoke Color, Body Measurement & Checkout Modal -->
+  <div id="sv-order-modal" class="sv-modal-overlay" style="display: none;">
+    <div class="sv-modal-box">
+      <button class="sv-close-btn" onclick="closeOrderModal()">&times;</button>
+      
+      <!-- Step 1: Product, Color, Measurement & Contact Selection -->
+      <div id="sv-checkout-form-view">
+        <div class="sv-modal-header">
+          <div class="sv-img-stage">
+            <img id="sv-modal-img" src="" alt="Product" class="sv-modal-thumb">
+          </div>
+          <div>
+            <span class="sv-brand-tag">SHERENVOGUE COUTURE</span>
+            <h3 id="sv-modal-title">Product Name</h3>
+            <p id="sv-modal-price" class="sv-gold-text">৳ 0</p>
+            <p class="sv-selected-meta">Edition: <span id="sv-active-color-name" class="sv-gold-text">Original</span></p>
+          </div>
+        </div>
+
+        <!-- Step A: Original First, Then Custom Color Swatches -->
+        <div class="sv-section">
+          <label>Select Edition / Color:</label>
+          <div class="sv-color-options">
+            <button type="button" class="sv-original-pill active" onclick="selectProductColor(this, 'Original', 'none', true)">
+              Original
+            </button>
+            <button type="button" class="sv-color-swatch" style="background: #800020;" title="Royal Maroon" onclick="selectProductColor(this, 'Royal Maroon', 'hue-rotate(315deg) saturate(1.4)', false)"></button>
+            <button type="button" class="sv-color-swatch" style="background: #0b4635;" title="Emerald Green" onclick="selectProductColor(this, 'Emerald Green', 'hue-rotate(110deg) saturate(1.3)', false)"></button>
+            <button type="button" class="sv-color-swatch" style="background: #102a5c;" title="Sapphire Blue" onclick="selectProductColor(this, 'Sapphire Blue', 'hue-rotate(205deg) saturate(1.35)', false)"></button>
+          </div>
+        </div>
+
+        <!-- Step B: Bespoke Body Measurements Panel -->
+        <div id="sv-body-measurement-panel" class="sv-measurement-panel" style="display: none;">
+          <div class="sv-measure-header">
+            <span>BESPOKE BODY MEASUREMENTS (INCHES)</span>
+            <span class="sv-badge-tailor">Custom Tailoring</span>
+          </div>
+          <p class="sv-measure-note">Please provide your exact body measurements so our Maison tailors can craft your bespoke piece:</p>
+          <div class="sv-measure-grid">
+            <div>
+              <span class="sv-field-sub">Chest (in)</span>
+              <input type="text" id="sv-m-chest" class="sv-input sv-m-input" placeholder="e.g. 38">
+            </div>
+            <div>
+              <span class="sv-field-sub">Waist (in)</span>
+              <input type="text" id="sv-m-waist" class="sv-input sv-m-input" placeholder="e.g. 32">
+            </div>
+            <div>
+              <span class="sv-field-sub">Hip (in)</span>
+              <input type="text" id="sv-m-hip" class="sv-input sv-m-input" placeholder="e.g. 40">
+            </div>
+            <div>
+              <span class="sv-field-sub">Shoulder (in)</span>
+              <input type="text" id="sv-m-shoulder" class="sv-input sv-m-input" placeholder="e.g. 15.5">
+            </div>
+            <div style="grid-column: span 2;">
+              <span class="sv-field-sub">Full Length / Sleeve & Design Notes</span>
+              <input type="text" id="sv-m-length" class="sv-input sv-m-input" placeholder="e.g. Length 44 in, Sleeve 22 in">
+            </div>
+          </div>
+        </div>
+
+        <!-- Step C: Size Selection -->
+        <div class="sv-section">
+          <div class="sv-label-row">
+            <label>Select Standard Size:</label>
+            <span class="sv-size-guide-toggle" onclick="toggleSizeChart()">Size Guide</span>
+          </div>
+          
+          <div id="sv-size-chart" class="sv-size-chart-box" style="display: none;">
+            <table>
+              <tr><th>Size</th><th>Chest (in)</th><th>Waist (in)</th><th>Length (in)</th></tr>
+              <tr><td>S</td><td>36"</td><td>30"</td><td>42"</td></tr>
+              <tr><td>M</td><td>38"</td><td>32"</td><td>43"</td></tr>
+              <tr><td>L</td><td>40"</td><td>34"</td><td>44"</td></tr>
+              <tr><td>XL</td><td>42"</td><td>36"</td><td>45"</td></tr>
+            </table>
+          </div>
+
+          <div class="sv-size-options">
+            <button type="button" class="sv-size-btn" onclick="selectSize(this, 'S')">S</button>
+            <button type="button" class="sv-size-btn active" onclick="selectSize(this, 'M')">M</button>
+            <button type="button" class="sv-size-btn" onclick="selectSize(this, 'L')">L</button>
+            <button type="button" class="sv-size-btn" onclick="selectSize(this, 'XL')">XL</button>
+            <button type="button" class="sv-size-btn" onclick="selectSize(this, 'Custom')">Custom</button>
+          </div>
+        </div>
+
+        <!-- Step D: Gmail First, Then Name, Mobile & Custom Address (No House Number Label) -->
+        <div class="sv-section">
+          <label>Client Contact & Delivery Address:</label>
+          <input type="email" id="sv-cust-email" class="sv-input" placeholder="Gmail / Email Address *" required>
+          <input type="text" id="sv-cust-name" class="sv-input" placeholder="Full Name *" required>
+          <input type="tel" id="sv-cust-phone" class="sv-input" placeholder="Mobile / WhatsApp Number (e.g. 017XXXXXXXX) *" required>
+          <input type="text" id="sv-cust-city" class="sv-input" placeholder="City / District (e.g. Dhaka, Bogura) *" required>
+          <select id="sv-delivery-zone" class="sv-input" onchange="updateTotal()">
+            <option value="80">Inside Dhaka Delivery (৳ 80)</option>
+            <option value="150">Outside Dhaka / Bogura & Nationwide (৳ 150)</option>
+          </select>
+          <textarea id="sv-cust-address" class="sv-input" rows="2" placeholder="Write your full delivery address in your own words (Area, Thana, District) *" required></textarea>
+        </div>
+
+        <!-- Payment Method -->
+        <div class="sv-section">
+          <label>Payment Method:</label>
+          <select id="sv-payment-method" class="sv-input">
+            <option value="Cash on Delivery">Cash on Delivery (COD)</option>
+            <option value="bKash / Nagad">bKash / Nagad Advance</option>
+          </select>
+        </div>
+
+        <!-- Order Summary -->
+        <div class="sv-summary-box">
+          <div class="sv-summary-row"><span>Product Price:</span><span id="sv-sub-price">৳ 0</span></div>
+          <div class="sv-summary-row"><span>Delivery Charge:</span><span id="sv-del-price">৳ 80</span></div>
+          <div class="sv-summary-row sv-total-row"><span>Total Payable:</span><span id="sv-total-price" class="sv-gold-text">৳ 0</span></div>
+        </div>
+
+        <button type="button" id="sv-modal-submit-btn" class="sv-confirm-btn" onclick="submitSherenOrder()">CONFIRM & SEND ORDER</button>
+      </div>
+
+      <!-- Step 2: Order Receipt / Confirmation View -->
+      <div id="sv-receipt-view" style="display: none; text-align: center; padding: 20px 10px;">
+        <div class="sv-check-icon">✓</div>
+        <span class="sv-brand-tag">ORDER CONFIRMED</span>
+        <h3 style="margin: 8px 0; color: #fff;">Thank You, <span id="rec-name"></span>!</h3>
+        <p style="color: #aaa; font-size: 13px;">Your order details & address have been sent to Maison SherenVogue. Our team will connect with you shortly.</p>
+        
+        <div class="sv-receipt-card">
+          <p><strong>Order ID:</strong> <span id="rec-id" class="sv-gold-text"></span></p>
+          <p><strong>Item:</strong> <span id="rec-item"></span></p>
+          <p><strong>Edition & Size:</strong> <span id="rec-variant" class="sv-gold-text"></span></p>
+          <p id="rec-measure-row" style="display: none;"><strong>Measurements:</strong> <span id="rec-measurements" style="color: #e5e5e5;"></span></p>
+          <p><strong>Total Amount:</strong> <span id="rec-total"></span></p>
+          <p><strong>Gmail & Phone:</strong> <span id="rec-contact"></span></p>
+          <p><strong>Delivery Address:</strong> <span id="rec-address"></span></p>
+        </div>
+
+        <button type="button" class="sv-confirm-btn" style="margin-bottom: 10px;" onclick="closeOrderModal(); showPage('history');">VIEW ORDER HISTORY</button>
+        <button type="button" class="sv-close-text-btn" onclick="closeOrderModal()">Continue Shopping</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Custom Styling -->
+  <style>
+    .sv-modal-overlay {
+      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.88);
+      backdrop-filter: blur(6px); z-index: 9999;
+      display: flex; align-items: center; justify-content: center; padding: 15px;
+    }
+    .sv-modal-box {
+      background: #0d0d0d; border: 1px solid #d4af37; border-radius: 12px;
+      width: 100%; max-width: 440px; max-height: 90vh; overflow-y: auto;
+      padding: 22px; position: relative; color: #f5f5f5;
+      font-family: 'Georgia', serif; box-shadow: 0 10px 40px rgba(212, 175, 55, 0.2);
+    }
+    .sv-close-btn {
+      position: absolute; top: 12px; right: 15px; background: none; border: none;
+      color: #d4af37; font-size: 26px; cursor: pointer;
+    }
+    .sv-modal-header { display: flex; gap: 14px; align-items: center; border-bottom: 1px solid #222; padding-bottom: 14px; margin-bottom: 15px; }
+    .sv-img-stage {
+      width: 75px; height: 92px; background: #0a0a0a; border-radius: 8px;
+      border: 1px solid #2c2c2c; overflow: hidden; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .sv-modal-thumb {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: filter 0.35s ease, transform 0.35s ease;
+    }
+    .sv-brand-tag { font-size: 10px; letter-spacing: 2px; color: #d4af37; text-transform: uppercase; font-family: sans-serif; }
+    .sv-modal-header h3 { margin: 4px 0; font-size: 17px; color: #fff; }
+    .sv-gold-text { color: #d4af37; font-weight: bold; }
+    .sv-selected-meta { font-size: 12px; color: #aaa; margin: 4px 0 0; font-family: sans-serif; }
+    .sv-color-options { display: flex; gap: 12px; align-items: center; margin-top: 6px; flex-wrap: wrap; }
+    .sv-original-pill {
+      padding: 6px 14px; border-radius: 20px; background: #161616;
+      border: 1px solid #444; color: #fff; font-size: 11px; font-weight: bold;
+      letter-spacing: 1px; text-transform: uppercase; cursor: pointer; transition: 0.25s;
+    }
+    .sv-original-pill:hover { border-color: #d4af37; }
+    .sv-original-pill.active {
+      background: #d4af37; color: #000; border-color: #d4af37;
+      box-shadow: 0 0 12px rgba(212, 175, 55, 0.35);
+    }
+    .sv-color-swatch {
+      width: 30px; height: 30px; border-radius: 50%; border: 2px solid #444;
+      cursor: pointer; transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+      position: relative;
+    }
+    .sv-color-swatch:hover { transform: scale(1.12); }
+    .sv-color-swatch.active {
+      border-color: #d4af37;
+      transform: scale(1.15);
+      box-shadow: 0 0 0 2px #0d0d0d, 0 0 0 4px #d4af37;
+    }
+    .sv-measurement-panel {
+      background: #13120f; border: 1px solid rgba(212, 175, 55, 0.45);
+      border-radius: 8px; padding: 12px; margin-bottom: 15px; font-family: sans-serif;
+      animation: svFadeIn 0.3s ease;
+    }
+    @keyframes svFadeIn {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .sv-measure-header {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 11px; font-weight: bold; color: #d4af37; letter-spacing: 0.8px; margin-bottom: 4px;
+    }
+    .sv-badge-tailor {
+      background: rgba(212, 175, 55, 0.15); border: 1px solid rgba(212, 175, 55, 0.4);
+      padding: 2px 7px; border-radius: 10px; font-size: 9px; text-transform: uppercase;
+    }
+    .sv-measure-note { font-size: 11px; color: #aaa; margin-bottom: 10px; line-height: 1.4; }
+    .sv-measure-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .sv-field-sub { display: block; font-size: 10px; color: #bbb; margin-bottom: 3px; }
+    .sv-m-input { margin-bottom: 0 !important; padding: 8px 10px !important; font-size: 12px !important; }
+    .sv-section { margin-bottom: 15px; font-family: sans-serif; }
+    .sv-section label { display: block; font-size: 12px; color: #bbb; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 1px; }
+    .sv-label-row { display: flex; justify-content: space-between; align-items: center; }
+    .sv-size-guide-toggle { font-size: 12px; color: #d4af37; text-decoration: underline; cursor: pointer; }
+    .sv-size-chart-box { background: #161616; border: 1px solid #333; padding: 8px; border-radius: 6px; margin-bottom: 10px; font-size: 11px; }
+    .sv-size-chart-box table { width: 100%; text-align: center; border-collapse: collapse; }
+    .sv-size-chart-box th { color: #d4af37; border-bottom: 1px solid #333; padding: 4px; }
+    .sv-size-chart-box td { padding: 4px; color: #ddd; }
+    .sv-size-options { display: flex; gap: 8px; }
+    .sv-size-btn {
+      flex: 1; padding: 10px 0; background: #161616; border: 1px solid #333;
+      color: #fff; border-radius: 6px; cursor: pointer; font-weight: bold; transition: 0.2s;
+    }
+    .sv-size-btn.active, .sv-size-btn:hover {
+      background: #d4af37; color: #000; border-color: #d4af37;
+    }
+    .sv-input {
+      width: 100%; background: #141414; border: 1px solid #2e2e2e; color: #fff;
+      padding: 10px 12px; border-radius: 6px; margin-bottom: 8px; font-size: 13px; box-sizing: border-box;
+    }
+    .sv-input:focus { outline: none; border-color: #d4af37; }
+    .sv-summary-box { background: #141414; padding: 12px; border-radius: 8px; border: 1px solid #262626; margin-bottom: 15px; font-family: sans-serif; font-size: 13px; }
+    .sv-summary-row { display: flex; justify-content: space-between; margin-bottom: 5px; color: #ccc; }
+    .sv-total-row { border-top: 1px solid #2e2e2e; padding-top: 8px; margin-top: 6px; font-size: 15px; font-weight: bold; color: #fff; }
+    .sv-confirm-btn {
+      width: 100%; background: linear-gradient(135deg, #d4af37, #b59020); color: #000;
+      border: none; padding: 13px; border-radius: 6px; font-weight: bold; letter-spacing: 1.5px;
+      cursor: pointer; font-size: 14px; transition: 0.3s;
+    }
+    .sv-confirm-btn:hover { opacity: 0.9; }
+    .sv-check-icon { width: 50px; height: 50px; border-radius: 50%; background: #d4af37; color: #000; font-size: 28px; line-height: 50px; margin: 0 auto 12px; font-weight: bold; }
+    .sv-receipt-card { background: #141414; border: 1px solid #2e2e2e; border-radius: 8px; padding: 14px; text-align: left; font-family: sans-serif; font-size: 13px; margin: 15px 0; line-height: 1.6; }
+    .sv-close-text-btn { background: none; border: none; color: #aaa; text-decoration: underline; cursor: pointer; font-size: 12px; }
+  </style>
+
   <!-- MAIN DYNAMIC JAVASCRIPT SYSTEM -->
   <script>
     const WEB3FORMS_ACCESS_KEY = "140b2d00-51ed-40d4-bc25-72bbcf4d92a9";
 
     let products = [];
     let cart = JSON.parse(localStorage.getItem('sheren_cart') || '[]');
+
+    function getNumericPrice(p) {
+      if (typeof p.rawPrice === 'number' && !isNaN(p.rawPrice)) return p.rawPrice;
+      const cleaned = String(p.price || '0').replace(/[^0-9.]/g, '');
+      return Number(cleaned) || 0;
+    }
 
     // 1. Fetch Products from products.json
     async function loadProducts() {
@@ -457,7 +706,6 @@
       const statCount = document.getElementById('stat-count');
       if (statCount) statCount.innerText = products.length + '+';
 
-      // Set Category Thumbnails directly from your products.json
       const bagItem = products.find(p => p.category && p.category.toLowerCase() === 'bags') || products[0];
       const watchItem = products.find(p => p.category && p.category.toLowerCase() === 'watches') || products[1] || products[0];
       const accItem = products.find(p => p.category && p.category.toLowerCase() === 'accessories') || products[2] || products[0];
@@ -487,21 +735,23 @@
               </a>
               <p class="text-xs font-bold text-gray-800 mt-1">${p.price}</p>
             </div>
-            <button type="button" onclick="addToCart(${p.id})" class="w-full mt-3 bg-neutral-900 text-white py-2 text-[9px] uppercase tracking-widest font-bold rounded-lg hover:bg-amber-600 transition-all">
-                Add To Bag
-            </button>
+            <div class="mt-3 flex gap-1.5">
+              <button type="button" onclick="openOrderModalById(${p.id})" class="flex-1 bg-amber-600 text-white py-2 text-[9px] uppercase tracking-widest font-bold rounded-lg hover:bg-neutral-900 transition-all">
+                Order Now
+              </button>
+              <button type="button" onclick="addToCart(${p.id})" class="px-2.5 bg-neutral-900 text-white py-2 text-[9px] uppercase tracking-widest font-bold rounded-lg hover:bg-amber-600 transition-all" title="Add To Bag">
+                + Bag
+              </button>
+            </div>
           </div>
         `).join('');
       }
 
-      // Render Shop Grid
       renderShopProducts(products);
-
-      // Init Icons
       if (window.lucide) lucide.createIcons();
     }
 
-    // 3. Luxury Toast Notification Function
+    // 3. Luxury Toast Notification
     function showLuxuryToast(productName) {
       const toast = document.getElementById('luxury-toast');
       const msg = document.getElementById('toast-message');
@@ -554,9 +804,14 @@
             </a>
             <p class="text-xs font-bold text-gray-800 mt-1">${p.price}</p>
           </div>
-          <button type="button" onclick="addToCart(${p.id})" class="w-full mt-3 bg-neutral-900 text-white py-2 text-[9px] uppercase tracking-widest font-bold rounded-lg hover:bg-amber-600 transition-all">
-              Add To Bag
-          </button>
+          <div class="mt-3 flex gap-1.5">
+            <button type="button" onclick="openOrderModalById(${p.id})" class="flex-1 bg-amber-600 text-white py-2 text-[9px] uppercase tracking-widest font-bold rounded-lg hover:bg-neutral-900 transition-all">
+              Order Now
+            </button>
+            <button type="button" onclick="addToCart(${p.id})" class="px-2.5 bg-neutral-900 text-white py-2 text-[9px] uppercase tracking-widest font-bold rounded-lg hover:bg-amber-600 transition-all" title="Add To Bag">
+              + Bag
+            </button>
+          </div>
         </div>
       `).join('');
     }
@@ -600,7 +855,7 @@
       if (existing) {
         existing.qty += 1;
       } else {
-        cart.push({ ...p, qty: 1 });
+        cart.push({ ...p, rawPrice: getNumericPrice(p), qty: 1 });
       }
 
       saveCart();
@@ -629,7 +884,7 @@
 
       let grandTotal = 0;
       const itemsHTML = cart.map((item, index) => {
-        const itemTotal = (item.rawPrice || 0) * (item.qty || 1);
+        const itemTotal = getNumericPrice(item) * (item.qty || 1);
         grandTotal += itemTotal;
         return `
           <div class="flex items-center justify-between border-b border-gray-100 py-3">
@@ -668,12 +923,12 @@
 
     // 7. CHECKOUT & EMAIL DISPATCH SYSTEM
     function prepareCheckout() {
-      let grandTotal = cart.reduce((sum, item) => sum + ((item.rawPrice || 0) * (item.qty || 1)), 0);
+      let grandTotal = cart.reduce((sum, item) => sum + (getNumericPrice(item) * (item.qty || 1)), 0);
       document.getElementById('checkout-total-price').innerText = '৳' + grandTotal.toLocaleString();
 
       const savedInfo = JSON.parse(localStorage.getItem('sheren_user_info') || '{}');
-      if (savedInfo.name) document.getElementById('cust-name').value = savedInfo.name;
       if (savedInfo.email) document.getElementById('cust-email').value = savedInfo.email;
+      if (savedInfo.name) document.getElementById('cust-name').value = savedInfo.name;
       if (savedInfo.phone) document.getElementById('cust-phone').value = savedInfo.phone;
       if (savedInfo.address) document.getElementById('cust-address').value = savedInfo.address;
     }
@@ -689,16 +944,16 @@
       submitBtn.disabled = true;
       submitBtn.innerText = "Processing Order...";
 
-      const name = document.getElementById('cust-name').value;
       const email = document.getElementById('cust-email').value;
+      const name = document.getElementById('cust-name').value;
       const phone = document.getElementById('cust-phone').value;
       const address = document.getElementById('cust-address').value;
       const payment = document.getElementById('cust-payment').value;
 
-      const userInfo = { name, email, phone, address };
+      const userInfo = { email, name, phone, address };
       localStorage.setItem('sheren_user_info', JSON.stringify(userInfo));
 
-      const grandTotal = cart.reduce((sum, item) => sum + ((item.rawPrice || 0) * (item.qty || 1)), 0);
+      const grandTotal = cart.reduce((sum, item) => sum + (getNumericPrice(item) * (item.qty || 1)), 0);
       const orderId = 'SV-' + Math.floor(100000 + Math.random() * 900000);
 
       const newOrder = {
@@ -715,8 +970,8 @@
       existingOrders.unshift(newOrder);
       localStorage.setItem('sheren_orders', JSON.stringify(existingOrders));
 
-      const orderItemsText = cart.map(i => `- ${i.name} (x${i.qty}) = ৳${((i.rawPrice || 0) * (i.qty || 1)).toLocaleString()}`).join('\n');
-      const emailBody = `New Order Placed on SherenVogue!\n\nOrder ID: ${orderId}\nCustomer Name: ${name}\nEmail: ${email}\nPhone: ${phone}\nAddress: ${address}\nPayment Method: ${payment}\nTotal Amount: ৳${grandTotal.toLocaleString()}\n\nProducts Ordered:\n${orderItemsText}`;
+      const orderItemsText = cart.map(i => `- ${i.name} (x${i.qty}) = ৳${(getNumericPrice(i) * (i.qty || 1)).toLocaleString()}`).join('\n');
+      const emailBody = `New Order Placed on SherenVogue!\n\nOrder ID: ${orderId}\nGmail / Email: ${email}\nCustomer Name: ${name}\nPhone: ${phone}\nDelivery Address: ${address}\nPayment Method: ${payment}\nTotal Amount: ৳${grandTotal.toLocaleString()}\n\nProducts Ordered:\n${orderItemsText}`;
 
       try {
         await fetch('https://api.web3forms.com/submit', {
@@ -729,6 +984,7 @@
             access_key: WEB3FORMS_ACCESS_KEY,
             subject: `SherenVogue New Order: ${orderId}`,
             from_name: "SherenVogue Storefront",
+            replyto: email,
             to_email: "hello@sherenvogue.com",
             message: emailBody
           })
@@ -737,7 +993,7 @@
         console.error('Email dispatch error:', err);
       }
 
-      const summaryText = newOrder.items.map(i => `• ${i.name} (x${i.qty}) - ৳${((i.rawPrice || 0) * (i.qty || 1)).toLocaleString()}`).join('\n');
+      const summaryText = newOrder.items.map(i => `• ${i.name} (x${i.qty}) - ৳${(getNumericPrice(i) * (i.qty || 1)).toLocaleString()}`).join('\n');
       document.getElementById('success-order-summary').innerText = `Order ID: ${newOrder.orderId}\nPayment: ${payment}\n\nProducts:\n${summaryText}`;
       document.getElementById('success-total-price').innerText = `Total Amount: ৳${grandTotal.toLocaleString()}`;
 
@@ -774,7 +1030,7 @@
         const itemRows = items.map(i => {
           const itemName = i.name || 'Luxury Item';
           const itemQty = i.qty || 1;
-          const itemPrice = (i.rawPrice || (orderTotal / itemQty)) * itemQty;
+          const itemPrice = (getNumericPrice(i) || (orderTotal / itemQty)) * itemQty;
           return `
             <div class="flex justify-between text-xs py-1 border-b border-gray-50 text-gray-600 font-medium">
               <span>${itemName} × ${itemQty}</span>
@@ -872,7 +1128,238 @@
       }
     }
 
-    // 9. STARTUP INITIALIZATION & VIDEO AUTOPLAY GUARANTEE
+    // 9. BESPOKE ORDER MODAL LOGIC (Gmail First -> Custom Editable Address)
+    let currentProduct = { name: "", price: 0, baseImage: "" };
+    let selectedSize = "M";
+    let selectedColor = "Original";
+    let isCustomColor = false;
+
+    function openOrderModalById(id) {
+      const p = products.find(item => item.id === id);
+      if (!p) return;
+      openOrderModal(p.name, getNumericPrice(p), p.image);
+    }
+
+    function openOrderModal(name, price, image) {
+      currentProduct = { name: name, price: Number(price) || 0, baseImage: image };
+      selectedSize = "M";
+      selectedColor = "Original";
+      isCustomColor = false;
+
+      document.getElementById("sv-modal-title").innerText = name;
+      document.getElementById("sv-modal-price").innerText = "৳ " + currentProduct.price.toLocaleString();
+      document.getElementById("sv-active-color-name").innerText = "Original";
+      
+      const imgEl = document.getElementById("sv-modal-img");
+      imgEl.src = image;
+      imgEl.style.filter = "none";
+
+      document.querySelector(".sv-original-pill").classList.add("active");
+      document.querySelectorAll(".sv-color-swatch").forEach(swatch => swatch.classList.remove("active"));
+
+      document.querySelectorAll(".sv-size-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.innerText === "M");
+      });
+
+      toggleMeasurementPanel();
+
+      // Auto-fill saved Gmail & editable custom address first if available
+      const savedInfo = JSON.parse(localStorage.getItem('sheren_user_info') || '{}');
+      if (savedInfo.email) document.getElementById('sv-cust-email').value = savedInfo.email;
+      if (savedInfo.name) document.getElementById('sv-cust-name').value = savedInfo.name;
+      if (savedInfo.phone) document.getElementById('sv-cust-phone').value = savedInfo.phone;
+      if (savedInfo.city) document.getElementById('sv-cust-city').value = savedInfo.city;
+      if (savedInfo.address) document.getElementById('sv-cust-address').value = savedInfo.address;
+
+      document.getElementById("sv-checkout-form-view").style.display = "block";
+      document.getElementById("sv-receipt-view").style.display = "none";
+
+      updateTotal();
+      document.getElementById("sv-order-modal").style.display = "flex";
+    }
+
+    function selectProductColor(btnElement, colorName, cssFilter, isOriginal) {
+      selectedColor = colorName;
+      isCustomColor = !isOriginal;
+      document.getElementById("sv-active-color-name").innerText = colorName;
+
+      document.querySelector(".sv-original-pill").classList.remove("active");
+      document.querySelectorAll(".sv-color-swatch").forEach(s => s.classList.remove("active"));
+      btnElement.classList.add("active");
+
+      const imgEl = document.getElementById("sv-modal-img");
+      imgEl.src = currentProduct.baseImage;
+      imgEl.style.filter = isOriginal ? "none" : cssFilter;
+
+      toggleMeasurementPanel();
+    }
+
+    function selectSize(btnElement, size) {
+      selectedSize = size;
+      document.querySelectorAll(".sv-size-btn").forEach(btn => btn.classList.remove("active"));
+      btnElement.classList.add("active");
+
+      toggleMeasurementPanel();
+    }
+
+    function toggleMeasurementPanel() {
+      const panel = document.getElementById("sv-body-measurement-panel");
+      if (isCustomColor || selectedSize === "Custom") {
+        panel.style.display = "block";
+      } else {
+        panel.style.display = "none";
+      }
+    }
+
+    function closeOrderModal() {
+      document.getElementById("sv-order-modal").style.display = "none";
+    }
+
+    function toggleSizeChart() {
+      const chart = document.getElementById("sv-size-chart");
+      chart.style.display = (chart.style.display === "none") ? "block" : "none";
+    }
+
+    function updateTotal() {
+      const delivery = Number(document.getElementById("sv-delivery-zone").value);
+      const total = currentProduct.price + delivery;
+      document.getElementById("sv-sub-price").innerText = "৳ " + currentProduct.price.toLocaleString();
+      document.getElementById("sv-del-price").innerText = "৳ " + delivery;
+      document.getElementById("sv-total-price").innerText = "৳ " + total.toLocaleString();
+    }
+
+    function getFormattedMeasurements() {
+      const chest = document.getElementById("sv-m-chest").value.trim();
+      const waist = document.getElementById("sv-m-waist").value.trim();
+      const hip = document.getElementById("sv-m-hip").value.trim();
+      const shoulder = document.getElementById("sv-m-shoulder").value.trim();
+      const length = document.getElementById("sv-m-length").value.trim();
+
+      let parts = [];
+      if (chest) parts.push(`Chest: ${chest}"`);
+      if (waist) parts.push(`Waist: ${waist}"`);
+      if (hip) parts.push(`Hip: ${hip}"`);
+      if (shoulder) parts.push(`Shoulder: ${shoulder}"`);
+      if (length) parts.push(`Notes: ${length}`);
+
+      return parts.join(", ");
+    }
+
+    async function submitSherenOrder() {
+      const email = document.getElementById("sv-cust-email").value.trim();
+      const name = document.getElementById("sv-cust-name").value.trim();
+      const phone = document.getElementById("sv-cust-phone").value.trim();
+      const city = document.getElementById("sv-cust-city").value.trim();
+      const customAddress = document.getElementById("sv-cust-address").value.trim();
+      const payment = document.getElementById("sv-payment-method").value;
+      const delivery = Number(document.getElementById("sv-delivery-zone").value);
+      const total = currentProduct.price + delivery;
+
+      if (!email || !name || !phone || !city || !customAddress) {
+        alert("Please fill in your Gmail/Email, Full Name, Mobile Number, City/District, and your Delivery Address.");
+        return;
+      }
+
+      const measurementDetails = getFormattedMeasurements();
+      if ((isCustomColor || selectedSize === "Custom") && !measurementDetails) {
+        alert("Please enter at least one body measurement (e.g. Chest, Waist, or Length) for your bespoke order.");
+        return;
+      }
+
+      const submitBtn = document.getElementById("sv-modal-submit-btn");
+      submitBtn.disabled = true;
+      submitBtn.innerText = "SENDING ORDER...";
+
+      const fullAddress = `${customAddress}, ${city}`;
+      const orderId = "SV-" + Math.floor(100000 + Math.random() * 900000);
+      const itemSummary = measurementDetails 
+        ? `${currentProduct.name} (${selectedColor}, Size: ${selectedSize} | ${measurementDetails})`
+        : `${currentProduct.name} (${selectedColor}, Size: ${selectedSize})`;
+
+      // Save customer details locally so Gmail & address auto-fill next time (editable anytime)
+      localStorage.setItem('sheren_user_info', JSON.stringify({ email, name, phone, city, address: customAddress }));
+
+      // Save to Order History
+      const newOrder = {
+        orderId: orderId,
+        date: new Date().toLocaleDateString('en-US', { day: 'numeric', month: 'short', year: 'numeric' }),
+        items: [{
+          name: itemSummary,
+          qty: 1,
+          rawPrice: total
+        }],
+        total: total,
+        paymentMethod: payment,
+        status: 'Processing',
+        customer: { email, name, phone, address: fullAddress }
+      };
+
+      const existingOrders = JSON.parse(localStorage.getItem('sheren_orders') || '[]');
+      existingOrders.unshift(newOrder);
+      localStorage.setItem('sheren_orders', JSON.stringify(existingOrders));
+
+      // Send Complete Order & Client Contact Mail to hello@sherenvogue.com
+      const emailBody = `NEW BESPOKE ORDER - SHERENVOGUE\n` +
+                        `====================================\n` +
+                        `Order ID: #${orderId}\n` +
+                        `Product: ${currentProduct.name}\n` +
+                        `Edition / Color: ${selectedColor}\n` +
+                        `Standard Size: ${selectedSize}\n` +
+                        (measurementDetails ? `Body Measurements: ${measurementDetails}\n` : ``) +
+                        `Product Price: ৳${currentProduct.price.toLocaleString()}\n` +
+                        `Delivery Charge: ৳${delivery}\n` +
+                        `Total Payable: ৳${total.toLocaleString()}\n` +
+                        `Payment Method: ${payment}\n\n` +
+                        `CLIENT CONTACT & CUSTOM ADDRESS:\n` +
+                        `------------------------------------\n` +
+                        `Gmail / Email: ${email}\n` +
+                        `Name: ${name}\n` +
+                        `Mobile / WhatsApp: ${phone}\n` +
+                        `City / District: ${city}\n` +
+                        `Full Delivery Address: ${fullAddress}`;
+
+      try {
+        await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({
+            access_key: WEB3FORMS_ACCESS_KEY,
+            subject: `New Custom Order #${orderId} - ${name} (${city})`,
+            from_name: "SherenVogue Bespoke Atelier",
+            replyto: email,
+            to_email: "hello@sherenvogue.com",
+            message: emailBody
+          })
+        });
+      } catch (e) {
+        console.error("Email error:", e);
+      }
+
+      // Update Receipt View
+      document.getElementById("rec-name").innerText = name;
+      document.getElementById("rec-id").innerText = "#" + orderId;
+      document.getElementById("rec-item").innerText = currentProduct.name;
+      document.getElementById("rec-variant").innerText = `${selectedColor} | Size: ${selectedSize}`;
+      
+      const measureRow = document.getElementById("rec-measure-row");
+      if (measurementDetails) {
+        document.getElementById("rec-measurements").innerText = measurementDetails;
+        measureRow.style.display = "block";
+      } else {
+        measureRow.style.display = "none";
+      }
+
+      document.getElementById("rec-total").innerText = "৳ " + total.toLocaleString() + " (" + payment + ")";
+      document.getElementById("rec-contact").innerText = `${email} | ${phone}`;
+      document.getElementById("rec-address").innerText = fullAddress;
+
+      submitBtn.disabled = false;
+      submitBtn.innerText = "CONFIRM & SEND ORDER";
+      document.getElementById("sv-checkout-form-view").style.display = "none";
+      document.getElementById("sv-receipt-view").style.display = "block";
+    }
+
+    // 10. STARTUP INITIALIZATION
     document.addEventListener('DOMContentLoaded', function() {
       loadProducts();
       updateCartBadge();
@@ -884,5 +1371,6 @@
       }
     });
   </script>
+
 </body>
 </html>
