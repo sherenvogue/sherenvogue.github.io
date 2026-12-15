@@ -164,7 +164,7 @@
 
         <div class="h-px bg-zinc-800 my-6"></div>
 
-        <!-- Global Public Reviews Section (Auto-Save + Visible to Everyone + Long-Press Edit/Copy/Delete) -->
+        <!-- Global Public Reviews Section -->
         <section class="bg-zinc-950/80 border border-[#d4af37]/35 rounded-2xl p-4 md:p-6">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
             <h3 class="text-base font-bold text-white">⭐ Customer Reviews (<span id="bigRevCount">0</span>)</h3>
@@ -228,17 +228,14 @@
       <p id="actionPreviewText" class="text-xs text-zinc-400 bg-zinc-950 border border-zinc-800 rounded-xl p-2.5 line-clamp-2 italic"></p>
 
       <div class="space-y-2 pt-1">
-        <!-- Copy (Available to All Users) -->
         <button type="button" onclick="handleCopyReview()" class="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-white text-xs font-bold transition">
           <span>📋 Copy Review Text</span>
         </button>
 
-        <!-- Edit (Available for Review Owner) -->
         <button id="btnEditReview" type="button" onclick="openEditReviewModal()" class="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-[#d4af37]/50 text-[#f3d078] text-xs font-bold transition">
           <span>✏️ Edit My Review</span>
         </button>
 
-        <!-- Delete (Available for Review Owner) -->
         <button id="btnDeleteReview" type="button" onclick="handleDeleteReview()" class="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/40 text-rose-300 text-xs font-bold transition">
           <span>🗑️ Delete My Review</span>
         </button>
@@ -312,12 +309,7 @@
   </div>
 
   <script>
-    // =========================================================================
-    // [GLOBAL LIVE REVIEWS CONFIG]
-    // নিচে আপনার ফ্রি Firebase Realtime Database URL লিংকটি বসান (যেমন: "https://sherenvogue-default-rtdb.firebaseio.com")
-    // লিংকটি বসালেই বিশ্বের সব ইউজার সবার রিভিউ লাইভ দেখতে পারবে!
-    // =========================================================================
-    const FIREBASE_DB_URL = "";
+    const FIREBASE_DB_URL = "https://sherenvogue-default-rtdb.firebaseio.com";
 
     const GITHUB_OWNER = "sherenvogue";
     const GITHUB_REPO = "sherenvogue.github.io";
@@ -422,7 +414,6 @@
     let selectedReviewItem = null;
     let longPressTimer = null;
 
-    // Generate or retrieve unique owner token for this user's browser/device
     function getDeviceToken() {
       let token = localStorage.getItem(DEVICE_TOKEN_KEY);
       if (!token) {
@@ -507,7 +498,6 @@
       }
     });
 
-    // Direct Video Share System
     function getDirectShareUrl() {
       const url = new URL(window.location.href);
       url.searchParams.set("v", activeId);
@@ -741,9 +731,6 @@
       generateThumbnailsForItems(allItems);
     }
 
-    // =========================================================================
-    // GLOBAL PUBLIC REVIEWS ENGINE (Cloud Firebase + Auto-Save Fallback)
-    // =========================================================================
     function getSafeDbKey(videoId) {
       return videoId.replace(/[.#$\[\]\/\s]+/g, "_");
     }
@@ -793,12 +780,11 @@
       const badge = document.getElementById("cloudBadge");
       const safeKey = getSafeDbKey(videoId);
 
-      // Load local cache instantly first so UI never lags
       currentReviewsList = getLocalReviewsCache()[videoId] || [];
       renderReviewsUI();
 
       if (!dbUrl) {
-        if (badge) badge.textContent = "● Auto-Saved (Add Firebase URL for Global Sync)";
+        if (badge) badge.textContent = "● Auto-Saved";
         return;
       }
 
@@ -814,7 +800,6 @@
               }
             });
           }
-          // Sort newest first
           fetched.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
           currentReviewsList = fetched;
           saveLocalReviewsCache(videoId, fetched);
@@ -922,14 +907,12 @@
           </div>
         `;
 
-        // Three-dot button quick trigger
         const dotBtn = card.querySelector("button");
         dotBtn.addEventListener("click", ev => {
           ev.stopPropagation();
           openReviewActionModal(idx);
         });
 
-        // Long-Press (Touch & Mouse) Handlers
         const startPress = () => {
           card.classList.add("is-pressing");
           clearTimeout(longPressTimer);
@@ -960,7 +943,6 @@
       });
     }
 
-    // Long-Press Modal Actions: Copy, Edit, Delete
     function openReviewActionModal(index) {
       const item = currentReviewsList[index];
       if (!item) return;
