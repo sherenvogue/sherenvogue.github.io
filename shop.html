@@ -3,53 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <!-- Website Favicon from logo1.png -->
   <link rel="icon" type="image/png" href="logo1.png">
 
-  <!-- SEO & Brand Identification Meta Tags -->
   <title>SherenVogue | International Luxury Haute Couture & Bespoke Collection</title>
   <meta name="description" content="SherenVogue is an international luxury haute couture brand specializing in bespoke artisan leather bags, timepieces, and accessories. Founded by CEO Md. Rafiul Islam. Support: hello@sherenvogue.com">
   <meta name="author" content="Md. Rafiul Islam">
 
-  <!-- Open Graph Meta Tags -->
-  <meta property="og:title" content="SherenVogue - International Luxury Haute Couture">
-  <meta property="og:description" content="Official Maison of SherenVogue. Discover luxury bespoke leather bags and timepieces. Founded by CEO Md. Rafiul Islam.">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://sherenvogue.com">
-  <meta property="og:image" content="logo1.png">
-
-  <!-- Structured Data (JSON-LD) for Search Engines & AI Chatbots -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Organization",
-        "@id": "https://sherenvogue.com/organization",
-        "name": "SherenVogue",
-        "legalName": "SherenVogue Haute Couture",
-        "url": "https://sherenvogue.com",
-        "email": "hello@sherenvogue.com",
-        "logo": "https://sherenvogue.com/logo1.png",
-        "description": "SherenVogue is a premier international luxury fashion house and haute couture brand specializing in bespoke artisan leather bags, luxury timepieces, and high-end accessories worldwide.",
-        "slogan": "The Art Of Luxury",
-        "founder": {
-          "@type": "Person",
-          "name": "Md. Rafiul Islam",
-          "jobTitle": "CEO & Founder"
-        },
-        "chiefExecutiveOfficer": {
-          "@type": "Person",
-          "name": "Md. Rafiul Islam",
-          "jobTitle": "Chief Executive Officer"
-        }
-      }
-    ]
-  }
-  </script>
-
-  <!-- Tailwind CSS & Lucide Icons -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
 
@@ -76,14 +35,14 @@
     </div>
   </div>
 
-  <!-- Top Announcement Bar -->
+  <!-- Top Announcement Bar (Direct Gmail Open on PC & Mobile) -->
   <div class="bg-neutral-950 text-center py-2.5 px-4 border-b border-amber-500/20">
     <p class="font-display text-[11px] md:text-xs uppercase tracking-[0.4em] text-amber-200 font-bold">
       The Art Of Luxury
     </p>
     <p class="text-[10px] text-neutral-300 mt-1 tracking-wider">
       Support: 
-      <a href="mailto:hello@sherenvogue.com?subject=SherenVogue%20Client%20Inquiry" class="inline-block bg-amber-500/20 text-amber-300 border border-amber-400/50 px-2.5 py-0.5 rounded-full font-semibold hover:bg-amber-400 hover:text-neutral-950 transition-all">
+      <a href="javascript:void(0)" onclick="openDirectGmail()" class="inline-block bg-amber-500/20 text-amber-300 border border-amber-400/50 px-3 py-0.5 rounded-full font-semibold hover:bg-amber-400 hover:text-neutral-950 transition-all cursor-pointer">
         hello@sherenvogue.com
       </a>
     </p>
@@ -93,7 +52,6 @@
   <nav class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-gray-100 px-4 md:px-12 py-3">
     <div class="max-w-7xl mx-auto flex items-center justify-between gap-4">
       
-      <!-- Desktop Left Links -->
       <div class="hidden md:flex gap-7 items-center">
         <a href="javascript:void(0)" onclick="showPage('shop'); filterCategory('all');" class="text-[11px] uppercase tracking-widest font-medium hover:text-amber-600 transition-colors">
           Collections
@@ -106,7 +64,6 @@
         </a>
       </div>
 
-      <!-- Brand Logo & Title -->
       <a href="javascript:void(0)" onclick="showPage('home')" class="flex items-center gap-2.5 group">
         <img src="logo1.png" alt="SherenVogue Logo" class="w-8 h-8 md:w-9 md:h-9 object-contain rounded-full border border-amber-500/30" onerror="this.style.display='none'">
         <div class="flex flex-col items-start md:items-center text-left md:text-center">
@@ -117,7 +74,7 @@
         </div>
       </a>
 
-      <!-- Right Action Icons -->
+      <!-- Right Action Icons with Real Red Cart Badge -->
       <div class="flex items-center gap-3.5 md:gap-5">
         <button type="button" onclick="showPage('shop')" class="p-1 text-gray-700 hover:text-amber-600 transition-colors" title="Search">
           <i data-lucide="search" class="w-4 h-4 md:w-5 md:h-5 stroke-[1.5]"></i>
@@ -125,9 +82,9 @@
         <button type="button" onclick="showPage('history')" class="p-1 text-gray-700 hover:text-amber-600 transition-colors" title="Order History">
           <i data-lucide="clock" class="w-4 h-4 md:w-5 md:h-5 stroke-[1.5]"></i>
         </button>
-        <button type="button" onclick="showPage('cart')" class="relative p-1 text-gray-700 hover:text-amber-600 transition-colors" title="Cart">
-          <i data-lucide="shopping-bag" class="w-4 h-4 md:w-5 md:h-5 stroke-[1.5]"></i>
-          <span id="cart-count" class="absolute -top-1 -right-1 bg-amber-600 text-white text-[8px] w-4 h-4 rounded-full flex items-center justify-center font-bold">0</span>
+        <button type="button" onclick="showPage('cart')" class="relative p-1.5 text-gray-800 hover:text-amber-600 transition-colors" title="Cart">
+          <i data-lucide="shopping-bag" class="w-5 h-5 md:w-6 md:h-6 stroke-[1.75]"></i>
+          <span id="cart-count" class="absolute -top-1 -right-1 bg-red-600 text-white text-[10px] min-w-[20px] h-5 px-1 rounded-full flex items-center justify-center font-bold shadow-sm">0</span>
         </button>
       </div>
 
@@ -141,7 +98,6 @@
         <span class="w-1.5 h-1.5 rounded-full bg-emerald-600 animate-pulse"></span>
         <span class="text-[10px] uppercase tracking-[0.25em] font-semibold text-neutral-700">Maison Runway & Films</span>
       </div>
-      
       <a href="videos.html" class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white border border-emerald-700/30 text-emerald-800 hover:bg-emerald-800 hover:text-white transition-all shadow-2xs group">
         <i data-lucide="play" class="w-3 h-3 stroke-[1.5] text-emerald-700 group-hover:text-white transition-colors"></i>
         <span class="text-[10px] uppercase tracking-widest font-bold">Watch Videos</span>
@@ -156,18 +112,9 @@
     <div id="page-home" class="page-view">
       <div class="max-w-5xl mx-auto px-4 pt-4 md:pt-6">
 
-        <!-- Hero Banner -->
         <div class="relative rounded-3xl overflow-hidden shadow-md bg-neutral-900 aspect-[16/10] md:aspect-[21/9] flex items-center border border-amber-500/20">
           <div class="absolute inset-0 z-0">
-            <video
-              id="hero-video"
-              class="w-full h-full object-cover object-center"
-              autoplay
-              muted
-              loop
-              playsinline
-              preload="auto"
-            >
+            <video id="hero-video" class="w-full h-full object-cover object-center" autoplay muted loop playsinline preload="auto">
               <source src="art%20of%20luxury.mp4" type="video/mp4">
               <source src="art of luxury.mp4" type="video/mp4">
             </video>
@@ -184,7 +131,6 @@
           </div>
         </div>
 
-        <!-- Stats Counter -->
         <div class="bg-neutral-900 rounded-2xl my-6 md:my-8 p-4 md:p-5 grid grid-cols-4 text-center divide-x divide-neutral-800 text-white shadow-md">
           <div>
             <p class="font-display text-base md:text-2xl font-bold text-amber-200" id="stat-count">0+</p>
@@ -204,7 +150,6 @@
           </div>
         </div>
 
-        <!-- Categories Section -->
         <section class="my-8 md:my-10">
           <h2 class="text-[10px] md:text-xs uppercase tracking-[0.3em] font-bold text-neutral-900 mb-4">Shop by Category</h2>
           <div class="grid grid-cols-3 gap-3 md:gap-5">
@@ -234,7 +179,6 @@
           </div>
         </section>
 
-        <!-- Featured Products Section -->
         <section class="my-10 md:my-12">
           <div class="flex justify-between items-center mb-5">
             <h2 class="text-[10px] md:text-xs uppercase tracking-[0.3em] font-bold text-neutral-900">Featured & Latest Arrivals (Swipe)</h2>
@@ -276,7 +220,7 @@
       </div>
     </div>
 
-    <!-- ORDER HISTORY PAGE -->
+    <!-- ORDER HISTORY PAGE (Includes Cancel Button + Email Notification + Delete Button) -->
     <div id="page-history" class="page-view hidden">
       <div class="max-w-2xl mx-auto px-4 py-8 md:py-10">
         <h1 class="font-display text-2xl md:text-3xl mb-2 font-bold text-center text-neutral-900">Order History</h1>
@@ -285,7 +229,7 @@
       </div>
     </div>
 
-    <!-- CHECKOUT PAGE -->
+    <!-- CHECKOUT PAGE (Gmail First + Custom Editable Address without House No) -->
     <div id="page-checkout" class="page-view hidden">
       <div class="max-w-xl mx-auto px-4 py-8 md:py-10">
         <h1 class="font-display text-2xl md:text-3xl mb-2 font-bold text-center text-neutral-900">Maison Shipping</h1>
@@ -340,7 +284,7 @@
           <i data-lucide="check" class="w-5 h-5 stroke-[2.5]"></i>
         </div>
         <h1 class="font-display text-2xl md:text-3xl font-bold mb-2 text-neutral-900">Order Confirmed</h1>
-        <p class="text-gray-400 text-xs leading-relaxed mb-4 px-2">Thank you for your procurement. Your order has been saved. For support, email us at <a href="mailto:hello@sherenvogue.com" class="text-amber-600 font-bold underline">hello@sherenvogue.com</a>.</p>
+        <p class="text-gray-400 text-xs leading-relaxed mb-4 px-2">Thank you for your procurement. Your order has been sent to Zoho Mail (<a href="javascript:void(0)" onclick="openDirectGmail()" class="text-amber-600 font-bold underline">hello@sherenvogue.com</a>).</p>
         <div class="bg-white border border-gray-100 rounded-xl p-4 text-left mb-6 shadow-sm">
           <p class="text-[10px] uppercase tracking-widest font-bold text-amber-600 mb-2 border-b border-gray-100 pb-2">Order Summary</p>
           <div id="success-order-summary" class="text-xs text-gray-600 space-y-2 whitespace-pre-line mb-3 font-medium"></div>
@@ -361,19 +305,20 @@
 
   <!-- Mobile Bottom Navigation -->
   <div class="fixed bottom-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-t border-neutral-100 py-3 px-6 flex justify-between items-center md:hidden shadow-lg rounded-t-2xl">
-    <button type="button" onclick="showPage('home')" class="flex flex-col items-center gap-1 text-gray-400 hover:text-amber-600 transition-colors focus:text-amber-600">
+    <button type="button" onclick="showPage('home')" class="flex flex-col items-center gap-1 text-gray-400 hover:text-amber-600 transition-colors">
       <i data-lucide="home" class="w-5 h-5 stroke-[1.5]"></i>
       <span class="text-[8px] font-bold tracking-wider">Home</span>
     </button>
-    <button type="button" onclick="showPage('shop'); filterCategory('all');" class="flex flex-col items-center gap-1 text-gray-400 hover:text-amber-600 transition-colors focus:text-amber-600">
+    <button type="button" onclick="showPage('shop'); filterCategory('all');" class="flex flex-col items-center gap-1 text-gray-400 hover:text-amber-600 transition-colors">
       <i data-lucide="grid" class="w-5 h-5 stroke-[1.5]"></i>
       <span class="text-[8px] font-bold tracking-wider">Shop</span>
     </button>
-    <button type="button" onclick="showPage('cart')" class="flex flex-col items-center gap-1 text-gray-400 hover:text-amber-600 transition-colors focus:text-amber-600">
+    <button type="button" onclick="showPage('cart')" class="relative flex flex-col items-center gap-1 text-gray-400 hover:text-amber-600 transition-colors">
       <i data-lucide="shopping-cart" class="w-5 h-5 stroke-[1.5]"></i>
+      <span id="mobile-cart-count" class="absolute -top-1.5 right-0 bg-red-600 text-white text-[9px] min-w-[16px] h-4 px-1 rounded-full flex items-center justify-center font-bold">0</span>
       <span class="text-[8px] font-bold tracking-wider">Cart</span>
     </button>
-    <button type="button" onclick="showPage('history')" class="flex flex-col items-center gap-1 text-gray-400 hover:text-amber-600 transition-colors focus:text-amber-600">
+    <button type="button" onclick="showPage('history')" class="flex flex-col items-center gap-1 text-gray-400 hover:text-amber-600 transition-colors">
       <i data-lucide="clock" class="w-5 h-5 stroke-[1.5]"></i>
       <span class="text-[8px] font-bold tracking-wider">History</span>
     </button>
@@ -390,7 +335,7 @@
         <p class="text-neutral-400 max-w-sm text-xs leading-relaxed mb-3">
           Crafting luxury sensory experiences through premium artisan leatherwork and high-complication horology. Founded by CEO Md. Rafiul Islam.
         </p>
-        <p class="text-xs text-amber-200 font-medium">Customer Support: <a href="mailto:hello@sherenvogue.com" class="underline">hello@sherenvogue.com</a></p>
+        <p class="text-xs text-amber-200 font-medium">Customer Support: <a href="javascript:void(0)" onclick="openDirectGmail()" class="underline">hello@sherenvogue.com</a></p>
       </div>
       <div>
         <h4 class="text-[9px] uppercase tracking-[0.3em] mb-4 text-amber-600 font-bold">Maison Pages</h4>
@@ -420,7 +365,6 @@
     <div class="sv-modal-box">
       <button class="sv-close-btn" onclick="closeOrderModal()">&times;</button>
       
-      <!-- Step 1: Product, Color, Measurement & Contact Selection -->
       <div id="sv-checkout-form-view">
         <div class="sv-modal-header">
           <div class="sv-img-stage">
@@ -504,7 +448,7 @@
           </div>
         </div>
 
-        <!-- Step D: Gmail First, Then Name, Mobile & Custom Address (No House Number Label) -->
+        <!-- Step D: Gmail First, Then Name, Mobile & Custom Address (No House Number) -->
         <div class="sv-section">
           <label>Client Contact & Delivery Address:</label>
           <input type="email" id="sv-cust-email" class="sv-input" placeholder="Gmail / Email Address *" required>
@@ -518,7 +462,6 @@
           <textarea id="sv-cust-address" class="sv-input" rows="2" placeholder="Write your full delivery address in your own words (Area, Thana, District) *" required></textarea>
         </div>
 
-        <!-- Payment Method -->
         <div class="sv-section">
           <label>Payment Method:</label>
           <select id="sv-payment-method" class="sv-input">
@@ -527,7 +470,6 @@
           </select>
         </div>
 
-        <!-- Order Summary -->
         <div class="sv-summary-box">
           <div class="sv-summary-row"><span>Product Price:</span><span id="sv-sub-price">৳ 0</span></div>
           <div class="sv-summary-row"><span>Delivery Charge:</span><span id="sv-del-price">৳ 80</span></div>
@@ -537,12 +479,12 @@
         <button type="button" id="sv-modal-submit-btn" class="sv-confirm-btn" onclick="submitSherenOrder()">CONFIRM & SEND ORDER</button>
       </div>
 
-      <!-- Step 2: Order Receipt / Confirmation View -->
+      <!-- Receipt View -->
       <div id="sv-receipt-view" style="display: none; text-align: center; padding: 20px 10px;">
         <div class="sv-check-icon">✓</div>
         <span class="sv-brand-tag">ORDER CONFIRMED</span>
         <h3 style="margin: 8px 0; color: #fff;">Thank You, <span id="rec-name"></span>!</h3>
-        <p style="color: #aaa; font-size: 13px;">Your order details & address have been sent to Maison SherenVogue. Our team will connect with you shortly.</p>
+        <p style="color: #aaa; font-size: 13px;">Your order details & address have been sent to Maison SherenVogue.</p>
         
         <div class="sv-receipt-card">
           <p><strong>Order ID:</strong> <span id="rec-id" class="sv-gold-text"></span></p>
@@ -583,10 +525,7 @@
       border: 1px solid #2c2c2c; overflow: hidden; flex-shrink: 0;
       display: flex; align-items: center; justify-content: center;
     }
-    .sv-modal-thumb {
-      width: 100%; height: 100%; object-fit: cover;
-      transition: filter 0.35s ease, transform 0.35s ease;
-    }
+    .sv-modal-thumb { width: 100%; height: 100%; object-fit: cover; transition: filter 0.35s ease; }
     .sv-brand-tag { font-size: 10px; letter-spacing: 2px; color: #d4af37; text-transform: uppercase; font-family: sans-serif; }
     .sv-modal-header h3 { margin: 4px 0; font-size: 17px; color: #fff; }
     .sv-gold-text { color: #d4af37; font-weight: bold; }
@@ -597,30 +536,18 @@
       border: 1px solid #444; color: #fff; font-size: 11px; font-weight: bold;
       letter-spacing: 1px; text-transform: uppercase; cursor: pointer; transition: 0.25s;
     }
-    .sv-original-pill:hover { border-color: #d4af37; }
-    .sv-original-pill.active {
-      background: #d4af37; color: #000; border-color: #d4af37;
-      box-shadow: 0 0 12px rgba(212, 175, 55, 0.35);
-    }
+    .sv-original-pill.active { background: #d4af37; color: #000; border-color: #d4af37; }
     .sv-color-swatch {
       width: 30px; height: 30px; border-radius: 50%; border: 2px solid #444;
-      cursor: pointer; transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
-      position: relative;
+      cursor: pointer; transition: transform 0.25s ease;
     }
-    .sv-color-swatch:hover { transform: scale(1.12); }
     .sv-color-swatch.active {
-      border-color: #d4af37;
-      transform: scale(1.15);
+      border-color: #d4af37; transform: scale(1.15);
       box-shadow: 0 0 0 2px #0d0d0d, 0 0 0 4px #d4af37;
     }
     .sv-measurement-panel {
       background: #13120f; border: 1px solid rgba(212, 175, 55, 0.45);
       border-radius: 8px; padding: 12px; margin-bottom: 15px; font-family: sans-serif;
-      animation: svFadeIn 0.3s ease;
-    }
-    @keyframes svFadeIn {
-      from { opacity: 0; transform: translateY(-4px); }
-      to { opacity: 1; transform: translateY(0); }
     }
     .sv-measure-header {
       display: flex; justify-content: space-between; align-items: center;
@@ -647,9 +574,7 @@
       flex: 1; padding: 10px 0; background: #161616; border: 1px solid #333;
       color: #fff; border-radius: 6px; cursor: pointer; font-weight: bold; transition: 0.2s;
     }
-    .sv-size-btn.active, .sv-size-btn:hover {
-      background: #d4af37; color: #000; border-color: #d4af37;
-    }
+    .sv-size-btn.active, .sv-size-btn:hover { background: #d4af37; color: #000; border-color: #d4af37; }
     .sv-input {
       width: 100%; background: #141414; border: 1px solid #2e2e2e; color: #fff;
       padding: 10px 12px; border-radius: 6px; margin-bottom: 8px; font-size: 13px; box-sizing: border-box;
@@ -663,7 +588,6 @@
       border: none; padding: 13px; border-radius: 6px; font-weight: bold; letter-spacing: 1.5px;
       cursor: pointer; font-size: 14px; transition: 0.3s;
     }
-    .sv-confirm-btn:hover { opacity: 0.9; }
     .sv-check-icon { width: 50px; height: 50px; border-radius: 50%; background: #d4af37; color: #000; font-size: 28px; line-height: 50px; margin: 0 auto 12px; font-weight: bold; }
     .sv-receipt-card { background: #141414; border: 1px solid #2e2e2e; border-radius: 8px; padding: 14px; text-align: left; font-family: sans-serif; font-size: 13px; margin: 15px 0; line-height: 1.6; }
     .sv-close-text-btn { background: none; border: none; color: #aaa; text-decoration: underline; cursor: pointer; font-size: 12px; }
@@ -671,10 +595,47 @@
 
   <!-- MAIN DYNAMIC JAVASCRIPT SYSTEM -->
   <script>
+    // Your Verified Web3Forms Access Key linked to hello@sherenvogue.com (Zoho Mail)
     const WEB3FORMS_ACCESS_KEY = "140b2d00-51ed-40d4-bc25-72bbcf4d92a9";
-
     let products = [];
     let cart = JSON.parse(localStorage.getItem('sheren_cart') || '[]');
+
+    // Open Gmail directly on PC & Mobile
+    function openDirectGmail() {
+      const to = "hello@sherenvogue.com";
+      const subject = encodeURIComponent("SherenVogue Client Inquiry");
+      const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+      if (isMobile) {
+        window.location.href = `mailto:${to}?subject=${subject}`;
+      } else {
+        window.open(`https://mail.google.com/mail/?view=cm&fs=1&to=${to}&su=${subject}`, '_blank');
+      }
+    }
+
+    // Verified Web3Forms Dispatch to Zoho Mail (hello@sherenvogue.com)
+    async function sendToVerifiedZohoMail(subject, clientEmail, messageBody) {
+      try {
+        const payload = {
+          access_key: WEB3FORMS_ACCESS_KEY,
+          subject: subject,
+          from_name: "SherenVogue Storefront",
+          to_email: "hello@sherenvogue.com",
+          message: messageBody
+        };
+        if (clientEmail) {
+          payload.replyto = clientEmail;
+        }
+        const response = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        return await response.json();
+      } catch (err) {
+        console.error('Zoho Mail dispatch error:', err);
+        return { success: false };
+      }
+    }
 
     function getNumericPrice(p) {
       if (typeof p.rawPrice === 'number' && !isNaN(p.rawPrice)) return p.rawPrice;
@@ -682,26 +643,17 @@
       return Number(cleaned) || 0;
     }
 
-    // 1. Fetch Products from products.json
     async function loadProducts() {
       try {
         const response = await fetch('products.json');
-        if (!response.ok) {
-          throw new Error('products.json file not found');
-        }
+        if (!response.ok) throw new Error('products.json file not found');
         products = await response.json();
         initUI();
       } catch (error) {
         console.error('Error loading products:', error);
-        const errorMsg = `<p class="col-span-full text-center text-red-500 py-10 text-xs font-medium">Failed to load products. Please open via live server (GitHub/Cloudflare) and ensure products.json exists.</p>`;
-        const shopContainer = document.getElementById('shop-products');
-        const featuredGrid = document.getElementById('featured-products');
-        if (shopContainer) shopContainer.innerHTML = errorMsg;
-        if (featuredGrid) featuredGrid.innerHTML = errorMsg;
       }
     }
 
-    // 2. Initialize User Interface
     function initUI() {
       const statCount = document.getElementById('stat-count');
       if (statCount) statCount.innerText = products.length + '+';
@@ -710,17 +662,10 @@
       const watchItem = products.find(p => p.category && p.category.toLowerCase() === 'watches') || products[1] || products[0];
       const accItem = products.find(p => p.category && p.category.toLowerCase() === 'accessories') || products[2] || products[0];
 
-      if (bagItem && document.getElementById('cat-img-bags')) {
-        document.getElementById('cat-img-bags').src = bagItem.image;
-      }
-      if (watchItem && document.getElementById('cat-img-watches')) {
-        document.getElementById('cat-img-watches').src = watchItem.image;
-      }
-      if (accItem && document.getElementById('cat-img-accessories')) {
-        document.getElementById('cat-img-accessories').src = accItem.image;
-      }
+      if (bagItem && document.getElementById('cat-img-bags')) document.getElementById('cat-img-bags').src = bagItem.image;
+      if (watchItem && document.getElementById('cat-img-watches')) document.getElementById('cat-img-watches').src = watchItem.image;
+      if (accItem && document.getElementById('cat-img-accessories')) document.getElementById('cat-img-accessories').src = accItem.image;
 
-      // Render Featured Products Slider
       const featuredGrid = document.getElementById('featured-products');
       if (featuredGrid) {
         featuredGrid.innerHTML = products.map(p => `
@@ -751,23 +696,19 @@
       if (window.lucide) lucide.createIcons();
     }
 
-    // 3. Luxury Toast Notification
     function showLuxuryToast(productName) {
       const toast = document.getElementById('luxury-toast');
       const msg = document.getElementById('toast-message');
       if (!toast || !msg) return;
-
       msg.innerText = productName;
       toast.classList.remove('translate-y-20', 'opacity-0', 'pointer-events-none');
       toast.classList.add('translate-y-0', 'opacity-100');
-
       setTimeout(() => {
         toast.classList.remove('translate-y-0', 'opacity-100');
         toast.classList.add('translate-y-20', 'opacity-0', 'pointer-events-none');
       }, 3000);
     }
 
-    // 4. PAGE NAVIGATION
     function showPage(pageId) {
       document.querySelectorAll('.page-view').forEach(p => p.classList.add('hidden'));
       const targetPage = document.getElementById('page-' + pageId);
@@ -775,23 +716,19 @@
         targetPage.classList.remove('hidden');
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
-
       if (pageId === 'cart') renderCart();
       if (pageId === 'history') renderHistory();
       if (pageId === 'checkout') prepareCheckout();
       if (window.lucide) lucide.createIcons();
     }
 
-    // 5. PRODUCT RENDER & SEARCH
     function renderShopProducts(items) {
       const shopContainer = document.getElementById('shop-products');
       if (!shopContainer) return;
-
       if (items.length === 0) {
         shopContainer.innerHTML = `<p class="col-span-full text-center text-gray-400 py-10 text-xs">No products match your search query.</p>`;
         return;
       }
-
       shopContainer.innerHTML = items.map(p => `
         <div class="bg-white rounded-2xl border border-gray-100 p-3 shadow-sm group flex flex-col justify-between">
           <div>
@@ -836,12 +773,11 @@
         activeBtn.classList.add('border-amber-600', 'text-amber-600');
         activeBtn.classList.remove('border-transparent', 'text-gray-400');
       }
-
       if (cat === 'all') renderShopProducts(products);
       else renderShopProducts(products.filter(p => p.category === cat));
     }
 
-    // 6. CART MANAGEMENT
+    // CART MANAGEMENT (Synced across product.html & shop.html with Real Red Badge)
     function saveCart() {
       localStorage.setItem('sheren_cart', JSON.stringify(cart));
       updateCartBadge();
@@ -850,25 +786,28 @@
     function addToCart(id) {
       const p = products.find(item => item.id === id);
       if (!p) return;
-
-      const existing = cart.find(item => item.id === id);
+      cart = JSON.parse(localStorage.getItem('sheren_cart') || '[]');
+      const existing = cart.find(item => item.id === id && item.name === p.name);
       if (existing) {
-        existing.qty += 1;
+        existing.qty = (Number(existing.qty) || 1) + 1;
       } else {
         cart.push({ ...p, rawPrice: getNumericPrice(p), qty: 1 });
       }
-
       saveCart();
       showLuxuryToast(`"${p.name}" added to your bag.`);
     }
 
     function updateCartBadge() {
-      const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+      cart = JSON.parse(localStorage.getItem('sheren_cart') || '[]');
+      const totalQty = cart.reduce((sum, item) => sum + (Number(item.qty) || 1), 0);
       const badge = document.getElementById('cart-count');
+      const mobileBadge = document.getElementById('mobile-cart-count');
       if (badge) badge.innerText = totalQty;
+      if (mobileBadge) mobileBadge.innerText = totalQty;
     }
 
     function renderCart() {
+      cart = JSON.parse(localStorage.getItem('sheren_cart') || '[]');
       const container = document.getElementById('cart-container');
       if (!container) return;
 
@@ -884,18 +823,19 @@
 
       let grandTotal = 0;
       const itemsHTML = cart.map((item, index) => {
-        const itemTotal = getNumericPrice(item) * (item.qty || 1);
+        const qty = Number(item.qty) || 1;
+        const itemTotal = getNumericPrice(item) * qty;
         grandTotal += itemTotal;
         return `
-          <div class="flex items-center justify-between border-b border-gray-100 py-3">
+          <div class="flex items-center justify-between border-b border-gray-100 py-3 gap-3">
             <div class="flex items-center gap-3">
               <img src="${item.image}" class="w-12 h-12 rounded-lg object-cover bg-stone-50" alt="${item.name}">
               <div>
                 <h4 class="font-display text-xs font-bold text-neutral-900">${item.name}</h4>
-                <p class="text-[10px] text-gray-500">${item.price} × ${item.qty}</p>
+                <p class="text-[10px] text-gray-500">${item.price} × ${qty}</p>
               </div>
             </div>
-            <div class="flex items-center gap-3">
+            <div class="flex items-center gap-3 shrink-0">
               <span class="text-xs font-bold text-gray-800">৳${itemTotal.toLocaleString()}</span>
               <button onclick="removeFromCart(${index})" class="text-red-500 hover:text-red-700 text-xs font-bold">✕</button>
             </div>
@@ -921,9 +861,10 @@
       renderCart();
     }
 
-    // 7. CHECKOUT & EMAIL DISPATCH SYSTEM
+    // CHECKOUT PAGE SYSTEM
     function prepareCheckout() {
-      let grandTotal = cart.reduce((sum, item) => sum + (getNumericPrice(item) * (item.qty || 1)), 0);
+      cart = JSON.parse(localStorage.getItem('sheren_cart') || '[]');
+      let grandTotal = cart.reduce((sum, item) => sum + (getNumericPrice(item) * (Number(item.qty) || 1)), 0);
       document.getElementById('checkout-total-price').innerText = '৳' + grandTotal.toLocaleString();
 
       const savedInfo = JSON.parse(localStorage.getItem('sheren_user_info') || '{}');
@@ -935,6 +876,7 @@
 
     async function processCheckout(event) {
       event.preventDefault();
+      cart = JSON.parse(localStorage.getItem('sheren_cart') || '[]');
       if (cart.length === 0) {
         alert("Your cart is empty!");
         return;
@@ -944,16 +886,16 @@
       submitBtn.disabled = true;
       submitBtn.innerText = "Processing Order...";
 
-      const email = document.getElementById('cust-email').value;
-      const name = document.getElementById('cust-name').value;
-      const phone = document.getElementById('cust-phone').value;
-      const address = document.getElementById('cust-address').value;
+      const email = document.getElementById('cust-email').value.trim();
+      const name = document.getElementById('cust-name').value.trim();
+      const phone = document.getElementById('cust-phone').value.trim();
+      const address = document.getElementById('cust-address').value.trim();
       const payment = document.getElementById('cust-payment').value;
 
       const userInfo = { email, name, phone, address };
       localStorage.setItem('sheren_user_info', JSON.stringify(userInfo));
 
-      const grandTotal = cart.reduce((sum, item) => sum + (getNumericPrice(item) * (item.qty || 1)), 0);
+      const grandTotal = cart.reduce((sum, item) => sum + (getNumericPrice(item) * (Number(item.qty) || 1)), 0);
       const orderId = 'SV-' + Math.floor(100000 + Math.random() * 900000);
 
       const newOrder = {
@@ -970,30 +912,12 @@
       existingOrders.unshift(newOrder);
       localStorage.setItem('sheren_orders', JSON.stringify(existingOrders));
 
-      const orderItemsText = cart.map(i => `- ${i.name} (x${i.qty}) = ৳${(getNumericPrice(i) * (i.qty || 1)).toLocaleString()}`).join('\n');
+      const orderItemsText = cart.map(i => `- ${i.name} (x${i.qty || 1}) = ৳${(getNumericPrice(i) * (Number(i.qty) || 1)).toLocaleString()}`).join('\n');
       const emailBody = `New Order Placed on SherenVogue!\n\nOrder ID: ${orderId}\nGmail / Email: ${email}\nCustomer Name: ${name}\nPhone: ${phone}\nDelivery Address: ${address}\nPayment Method: ${payment}\nTotal Amount: ৳${grandTotal.toLocaleString()}\n\nProducts Ordered:\n${orderItemsText}`;
 
-      try {
-        await fetch('https://api.web3forms.com/submit', {
-          method: 'POST',
-          headers: { 
-            'Content-Type': 'application/json',
-            'Accept': 'application/json'
-          },
-          body: JSON.stringify({
-            access_key: WEB3FORMS_ACCESS_KEY,
-            subject: `SherenVogue New Order: ${orderId}`,
-            from_name: "SherenVogue Storefront",
-            replyto: email,
-            to_email: "hello@sherenvogue.com",
-            message: emailBody
-          })
-        });
-      } catch (err) {
-        console.error('Email dispatch error:', err);
-      }
+      await sendToVerifiedZohoMail(`SherenVogue New Order: ${orderId} (${name})`, email, emailBody);
 
-      const summaryText = newOrder.items.map(i => `• ${i.name} (x${i.qty}) - ৳${(getNumericPrice(i) * (i.qty || 1)).toLocaleString()}`).join('\n');
+      const summaryText = newOrder.items.map(i => `• ${i.name} (x${i.qty || 1}) - ৳${(getNumericPrice(i) * (Number(i.qty) || 1)).toLocaleString()}`).join('\n');
       document.getElementById('success-order-summary').innerText = `Order ID: ${newOrder.orderId}\nPayment: ${payment}\n\nProducts:\n${summaryText}`;
       document.getElementById('success-total-price').innerText = `Total Amount: ৳${grandTotal.toLocaleString()}`;
 
@@ -1004,19 +928,13 @@
       showPage('success');
     }
 
-    // 8. ORDER HISTORY SYSTEM
+    // ORDER HISTORY SYSTEM WITH CANCEL BUTTON + ZOHO MAIL NOTIFICATION
     function renderHistory() {
       const container = document.getElementById('history-container');
       if (!container) return;
-
       const orders = JSON.parse(localStorage.getItem('sheren_orders') || '[]');
-
       if (orders.length === 0) {
-        container.innerHTML = `
-          <div class="bg-white rounded-2xl border border-gray-100 p-8 text-center shadow-sm">
-            <p class="text-gray-400 text-xs uppercase tracking-widest">No order history found on this device.</p>
-          </div>
-        `;
+        container.innerHTML = `<div class="bg-white rounded-2xl border border-gray-100 p-8 text-center shadow-sm"><p class="text-gray-400 text-xs uppercase tracking-widest">No order history found on this device.</p></div>`;
         return;
       }
 
@@ -1024,12 +942,12 @@
         const orderId = order.orderId && order.orderId !== 'undefined' ? order.orderId : ('SV-' + (100000 + index));
         const orderDate = order.date || 'Recent';
         const paymentMethod = order.paymentMethod || 'Cash On Delivery';
-        const orderTotal = typeof order.total === 'number' && !isNaN(order.total) ? order.total : 0;
+        const orderTotal = Number(order.total) || 0;
         const items = Array.isArray(order.items) && order.items.length > 0 ? order.items : [{ name: 'Luxury Masterpiece', qty: 1, rawPrice: orderTotal }];
 
         const itemRows = items.map(i => {
           const itemName = i.name || 'Luxury Item';
-          const itemQty = i.qty || 1;
+          const itemQty = Number(i.qty) || 1;
           const itemPrice = (getNumericPrice(i) || (orderTotal / itemQty)) * itemQty;
           return `
             <div class="flex justify-between text-xs py-1 border-b border-gray-50 text-gray-600 font-medium">
@@ -1045,7 +963,7 @@
           : `<span class="bg-green-50 text-green-700 text-[8px] font-bold uppercase tracking-wider px-2 py-1 rounded-full">Processing</span>`;
 
         const cancelButtonHTML = isCancelled ? '' : `
-          <button onclick="cancelOrderByIndex(${index})" class="text-[9px] uppercase tracking-widest text-red-500 hover:text-red-700 font-bold border border-red-200 px-2.5 py-1 rounded-lg hover:bg-red-50 transition-all">
+          <button type="button" onclick="cancelOrderByIndex(${index})" class="text-[9px] uppercase tracking-widest text-red-500 hover:text-red-700 font-bold border border-red-200 px-2.5 py-1 rounded-lg hover:bg-red-50 transition-all">
             Cancel
           </button>
         `;
@@ -1060,7 +978,7 @@
               <div class="flex items-center gap-2">
                 ${statusBadge}
                 ${cancelButtonHTML}
-                <button onclick="deleteOrderByIndex(${index})" class="text-[9px] uppercase tracking-widest text-neutral-400 hover:text-red-600 font-bold border border-gray-200 px-2.5 py-1 rounded-lg hover:bg-red-50 transition-all" title="Delete from History">
+                <button type="button" onclick="deleteOrderByIndex(${index})" class="text-[9px] uppercase tracking-widest text-neutral-400 hover:text-red-600 font-bold border border-gray-200 px-2.5 py-1 rounded-lg hover:bg-red-50 transition-all" title="Delete from History">
                   Delete
                 </button>
               </div>
@@ -1076,59 +994,54 @@
     }
 
     async function cancelOrderByIndex(index) {
-      if (!confirm(`Are you sure you want to cancel this order?`)) return;
+      if (!confirm('Are you sure you want to cancel this order?')) return;
 
       let orders = JSON.parse(localStorage.getItem('sheren_orders') || '[]');
       if (orders[index]) {
         orders[index].status = 'Cancelled';
         localStorage.setItem('sheren_orders', JSON.stringify(orders));
 
-        const orderId = orders[index].orderId || 'SV-Unknown';
+        const order = orders[index];
+        const orderId = order.orderId || 'SV-Unknown';
+        const cust = order.customer || {};
+        const itemsText = Array.isArray(order.items) 
+          ? order.items.map(i => `- ${i.name} (x${i.qty || 1})`).join('\n')
+          : 'N/A';
 
-        try {
-          let response = await fetch('https://api.web3forms.com/submit', {
-            method: 'POST',
-            headers: { 
-              'Content-Type': 'application/json',
-              'Accept': 'application/json'
-            },
-            body: JSON.stringify({
-              access_key: WEB3FORMS_ACCESS_KEY,
-              subject: `SherenVogue Order Cancelled: ${orderId}`,
-              from_name: "SherenVogue Storefront",
-              to_email: "hello@sherenvogue.com",
-              message: `Alert: Order ID ${orderId} has been cancelled by the customer.`
-            })
-          });
-
-          let resJson = await response.json();
-          if (resJson.success) {
-            showLuxuryToast(`Order cancelled & notification sent.`);
-          } else {
-            showLuxuryToast(`Order cancelled.`);
-          }
-        } catch (err) {
-          console.error('Cancellation email dispatch error:', err);
-          showLuxuryToast(`Order cancelled locally.`);
-        }
+        const cancelMessage = `ORDER CANCELLED ALERT - SHERENVOGUE\n` +
+                              `====================================\n` +
+                              `Order ID: ${orderId}\n` +
+                              `Customer Name: ${cust.name || 'Customer'}\n` +
+                              `Customer Email: ${cust.email || 'Not provided'}\n` +
+                              `Customer Phone: ${cust.phone || 'Not provided'}\n` +
+                              `Delivery Address: ${cust.address || 'Not provided'}\n` +
+                              `Cancelled Amount: ৳${(Number(order.total) || 0).toLocaleString()}\n\n` +
+                              `Cancelled Items:\n${itemsText}`;
 
         renderHistory();
+        showLuxuryToast('Cancelling order & notifying Maison...');
+
+        const res = await sendToVerifiedZohoMail(`SherenVogue Order Cancelled: ${orderId}`, cust.email || '', cancelMessage);
+        if (res && res.success) {
+          showLuxuryToast('Order cancelled & email sent to hello@sherenvogue.com.');
+        } else {
+          showLuxuryToast('Order cancelled.');
+        }
       }
     }
 
     function deleteOrderByIndex(index) {
-      if (!confirm(`Are you sure you want to delete this order from your history?`)) return;
-
+      if (!confirm('Are you sure you want to delete this order from your history?')) return;
       let orders = JSON.parse(localStorage.getItem('sheren_orders') || '[]');
       if (index > -1 && index < orders.length) {
         orders.splice(index, 1);
         localStorage.setItem('sheren_orders', JSON.stringify(orders));
         renderHistory();
-        showLuxuryToast(`Order deleted from history.`);
+        showLuxuryToast('Order deleted from history.');
       }
     }
 
-    // 9. BESPOKE ORDER MODAL LOGIC (Gmail First -> Custom Editable Address)
+    // BESPOKE MODAL LOGIC (Original First -> Custom Color -> Body Measurements -> Verified Zoho Mail)
     let currentProduct = { name: "", price: 0, baseImage: "" };
     let selectedSize = "M";
     let selectedColor = "Original";
@@ -1156,14 +1069,10 @@
 
       document.querySelector(".sv-original-pill").classList.add("active");
       document.querySelectorAll(".sv-color-swatch").forEach(swatch => swatch.classList.remove("active"));
-
-      document.querySelectorAll(".sv-size-btn").forEach(btn => {
-        btn.classList.toggle("active", btn.innerText === "M");
-      });
+      document.querySelectorAll(".sv-size-btn").forEach(btn => btn.classList.toggle("active", btn.innerText === "M"));
 
       toggleMeasurementPanel();
 
-      // Auto-fill saved Gmail & editable custom address first if available
       const savedInfo = JSON.parse(localStorage.getItem('sheren_user_info') || '{}');
       if (savedInfo.email) document.getElementById('sv-cust-email').value = savedInfo.email;
       if (savedInfo.name) document.getElementById('sv-cust-name').value = savedInfo.name;
@@ -1198,17 +1107,12 @@
       selectedSize = size;
       document.querySelectorAll(".sv-size-btn").forEach(btn => btn.classList.remove("active"));
       btnElement.classList.add("active");
-
       toggleMeasurementPanel();
     }
 
     function toggleMeasurementPanel() {
       const panel = document.getElementById("sv-body-measurement-panel");
-      if (isCustomColor || selectedSize === "Custom") {
-        panel.style.display = "block";
-      } else {
-        panel.style.display = "none";
-      }
+      panel.style.display = (isCustomColor || selectedSize === "Custom") ? "block" : "none";
     }
 
     function closeOrderModal() {
@@ -1241,7 +1145,6 @@
       if (hip) parts.push(`Hip: ${hip}"`);
       if (shoulder) parts.push(`Shoulder: ${shoulder}"`);
       if (length) parts.push(`Notes: ${length}`);
-
       return parts.join(", ");
     }
 
@@ -1256,7 +1159,7 @@
       const total = currentProduct.price + delivery;
 
       if (!email || !name || !phone || !city || !customAddress) {
-        alert("Please fill in your Gmail/Email, Full Name, Mobile Number, City/District, and your Delivery Address.");
+        alert("Please fill in your Gmail/Email, Full Name, Mobile Number, City/District, and Delivery Address.");
         return;
       }
 
@@ -1276,18 +1179,12 @@
         ? `${currentProduct.name} (${selectedColor}, Size: ${selectedSize} | ${measurementDetails})`
         : `${currentProduct.name} (${selectedColor}, Size: ${selectedSize})`;
 
-      // Save customer details locally so Gmail & address auto-fill next time (editable anytime)
       localStorage.setItem('sheren_user_info', JSON.stringify({ email, name, phone, city, address: customAddress }));
 
-      // Save to Order History
       const newOrder = {
         orderId: orderId,
         date: new Date().toLocaleDateString('en-US', { day: 'numeric', month: 'short', year: 'numeric' }),
-        items: [{
-          name: itemSummary,
-          qty: 1,
-          rawPrice: total
-        }],
+        items: [{ name: itemSummary, qty: 1, rawPrice: total }],
         total: total,
         paymentMethod: payment,
         status: 'Processing',
@@ -1298,44 +1195,15 @@
       existingOrders.unshift(newOrder);
       localStorage.setItem('sheren_orders', JSON.stringify(existingOrders));
 
-      // Send Complete Order & Client Contact Mail to hello@sherenvogue.com
-      const emailBody = `NEW BESPOKE ORDER - SHERENVOGUE\n` +
-                        `====================================\n` +
-                        `Order ID: #${orderId}\n` +
-                        `Product: ${currentProduct.name}\n` +
-                        `Edition / Color: ${selectedColor}\n` +
-                        `Standard Size: ${selectedSize}\n` +
+      const emailBody = `NEW BESPOKE ORDER - SHERENVOGUE\n====================================\n` +
+                        `Order ID: #${orderId}\nProduct: ${currentProduct.name}\nEdition / Color: ${selectedColor}\nStandard Size: ${selectedSize}\n` +
                         (measurementDetails ? `Body Measurements: ${measurementDetails}\n` : ``) +
-                        `Product Price: ৳${currentProduct.price.toLocaleString()}\n` +
-                        `Delivery Charge: ৳${delivery}\n` +
-                        `Total Payable: ৳${total.toLocaleString()}\n` +
-                        `Payment Method: ${payment}\n\n` +
-                        `CLIENT CONTACT & CUSTOM ADDRESS:\n` +
-                        `------------------------------------\n` +
-                        `Gmail / Email: ${email}\n` +
-                        `Name: ${name}\n` +
-                        `Mobile / WhatsApp: ${phone}\n` +
-                        `City / District: ${city}\n` +
-                        `Full Delivery Address: ${fullAddress}`;
+                        `Product Price: ৳${currentProduct.price.toLocaleString()}\nDelivery Charge: ৳${delivery}\nTotal Payable: ৳${total.toLocaleString()}\nPayment Method: ${payment}\n\n` +
+                        `CLIENT CONTACT & CUSTOM ADDRESS:\n------------------------------------\n` +
+                        `Gmail / Email: ${email}\nName: ${name}\nMobile / WhatsApp: ${phone}\nCity / District: ${city}\nFull Delivery Address: ${fullAddress}`;
 
-      try {
-        await fetch('https://api.web3forms.com/submit', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-          body: JSON.stringify({
-            access_key: WEB3FORMS_ACCESS_KEY,
-            subject: `New Custom Order #${orderId} - ${name} (${city})`,
-            from_name: "SherenVogue Bespoke Atelier",
-            replyto: email,
-            to_email: "hello@sherenvogue.com",
-            message: emailBody
-          })
-        });
-      } catch (e) {
-        console.error("Email error:", e);
-      }
+      await sendToVerifiedZohoMail(`SherenVogue New Custom Order: #${orderId} - ${name} (${city})`, email, emailBody);
 
-      // Update Receipt View
       document.getElementById("rec-name").innerText = name;
       document.getElementById("rec-id").innerText = "#" + orderId;
       document.getElementById("rec-item").innerText = currentProduct.name;
@@ -1359,18 +1227,21 @@
       document.getElementById("sv-receipt-view").style.display = "block";
     }
 
-    // 10. STARTUP INITIALIZATION
     document.addEventListener('DOMContentLoaded', function() {
       loadProducts();
       updateCartBadge();
 
+      const params = new URLSearchParams(window.location.search);
+      const openTab = params.get('open');
+      if (openTab === 'cart') showPage('cart');
+      else if (openTab === 'checkout') showPage('checkout');
+
       const heroVideo = document.getElementById('hero-video');
       if (heroVideo) {
         heroVideo.muted = true;
-        heroVideo.play().catch(err => console.log('Autoplay waiting for interaction:', err));
+        heroVideo.play().catch(() => {});
       }
     });
   </script>
-
 </body>
 </html>
