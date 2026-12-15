@@ -272,6 +272,7 @@
     let activeId = allItems[0].id;
     const STORE_KEY = "sv_final_studio_v2";
     const NAME_KEY = "sv_real_name";
+    const thumbCache = {};
 
     const playerEl = document.getElementById("mainPlayer");
     const centerBtnEl = document.getElementById("centerPlayBtn");
@@ -308,6 +309,76 @@
         .replace(/\.(mp4|webm|mov|m4v)$/i, "")
         .replace(/[-_]+/g, " ")
         .replace(/\b\w/g, c => c.toUpperCase());
+    }
+
+    function captureMidFrameThumbnail(videoUrl) {
+      if (thumbCache[videoUrl]) {
+        return Promise.resolve(thumbCache[videoUrl]);
+      }
+
+      return new Promise(resolve => {
+        const tempVideo = document.createElement("video");
+        tempVideo.muted = true;
+        tempVideo.playsInline = true;
+        tempVideo.preload = "metadata";
+        tempVideo.src = videoUrl;
+
+        let done = false;
+        const finish = imgSrc => {
+          if (done) return;
+          done = true;
+          tempVideo.removeAttribute("src");
+          tempVideo.load();
+          if (imgSrc) thumbCache[videoUrl] = imgSrc;
+          resolve(imgSrc || DEFAULT_THUMB);
+        };
+
+        const timer = setTimeout(() => finish(DEFAULT_THUMB), 5000);
+
+        tempVideo.addEventListener("loadedmetadata", () => {
+          const midTime = Number.isFinite(tempVideo.duration) && tempVideo.duration > 0
+            ? tempVideo.duration * 0.5
+            : 1;
+          tempVideo.currentTime = Math.max(0.1, midTime);
+        });
+
+        tempVideo.addEventListener("seeked", () => {
+          clearTimeout(timer);
+          try {
+            const w = tempVideo.videoWidth || 640;
+            const h = tempVideo.videoHeight || 360;
+            const canvas = document.createElement("canvas");
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(tempVideo, 0, 0, w, h);
+            const dataUrl = canvas.toDataURL("image/jpeg", 0.82);
+            finish(dataUrl);
+          } catch (_) {
+            finish(DEFAULT_THUMB);
+          }
+        });
+
+        tempVideo.addEventListener("error", () => {
+          clearTimeout(timer);
+          finish(DEFAULT_THUMB);
+        });
+      });
+    }
+
+    async function generateThumbnailsForItems(items) {
+      await Promise.all(
+        items.map(async item => {
+          if (!item.videoUrl) return;
+          const autoThumb = await captureMidFrameThumbnail(item.videoUrl);
+          item.thumbnail = autoThumb;
+        })
+      );
+      const current = allItems.find(x => x.id === activeId);
+      if (current && current.thumbnail) {
+        playerEl.poster = current.thumbnail;
+      }
+      renderPlaylists();
     }
 
     async function fetchFolderVideos(path = "") {
@@ -368,21 +439,23 @@
               date: m.date || known?.date || "15 December 2026",
               duration: m.duration || known?.duration || "HD",
               title: m.title || known?.title || formatTitle(f.name),
-              thumbnail: m.thumbnail || known?.thumbnail || DEFAULT_THUMB,
+              thumbnail: DEFAULT_THUMB,
               videoUrl: m.videoUrl || f.url,
               fullText: m.fullText || known?.fullText || `${m.title || formatTitle(f.name)} — SherenVogue — The Art of Luxury.`
             };
           });
 
           activeId = allItems[0].id;
-          statusEl.textContent = `● Live Synced (${allItems.length} video${allItems.length > 1 ? "s" : ""} ready)`;
+          statusEl.textContent = `● Live Synced (${allItems.length} video${allItems.length > 1 ? "s" : ""} • Mid-frame thumbnails)`;
           selectItem(activeId, false);
+          generateThumbnailsForItems(allItems);
           return;
         }
       } catch (_) {}
 
       statusEl.textContent = "● SherenVogue Studio Ready";
       selectItem(activeId, false);
+      generateThumbnailsForItems(allItems);
     }
 
     function getStore() {
