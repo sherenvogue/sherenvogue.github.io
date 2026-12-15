@@ -3,427 +3,389 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SherenVogue Studio | Official Videos &amp; Editorial</title>
+  <title>SherenVogue Studio | Videos, Comments &amp; Reviews</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    body {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      background-color: #0b0b0e;
-      color: #f4f4f5;
-    }
+    body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #0b0b0e; color: #f4f4f5; }
     .font-serif-luxury { font-family: 'Cormorant Garamond', serif; }
     .gold-gradient { background: linear-gradient(135deg, #f3d078 0%, #d4af37 50%, #aa8220 100%); }
-    ::-webkit-scrollbar { width: 6px; height: 6px; }
-    ::-webkit-scrollbar-track { background: #121216; }
-    ::-webkit-scrollbar-thumb { background: #2e2e36; border-radius: 4px; }
-    ::-webkit-scrollbar-thumb:hover { background: #d4af37; }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
 
-  <!-- Sticky Top Navigation Bar -->
-  <header class="sticky top-0 z-50 bg-[#0b0b0e]/95 backdrop-blur-md border-b border-zinc-800/90 px-4 md:px-8 py-3 flex items-center justify-between gap-4">
-    <div class="flex items-center gap-3">
-      <button id="backToFeedBtn" onclick="showAllGrid()" class="hidden px-3 py-1.5 rounded-full bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-xs font-semibold text-[#d4af37] transition">
-        ← All Videos
-      </button>
-      <a href="javascript:void(0)" onclick="showAllGrid()" class="flex items-center gap-3">
-        <img src="logo1.png" alt="SherenVogue" onerror="this.style.display='none'" class="h-8 md:h-9 w-auto object-contain" />
-        <div>
-          <span class="font-serif-luxury text-xl md:text-2xl font-bold tracking-[0.18em] text-[#d4af37] block leading-none">SHERENVOGUE</span>
-          <span class="text-[9px] tracking-[0.25em] text-zinc-400 uppercase">The Art of Luxury • Studio</span>
-        </div>
-      </a>
-    </div>
-
-    <div class="flex items-center gap-2.5">
-      <a href="index.html" class="px-4 py-2 rounded-full text-xs font-semibold bg-zinc-900 hover:bg-zinc-800 text-zinc-200 border border-zinc-700 transition">
-        Store Home
-      </a>
-    </div>
+  <!-- Top Header -->
+  <header class="sticky top-0 z-50 bg-[#0b0b0e]/95 backdrop-blur-md border-b border-zinc-800 px-4 md:px-8 py-3 flex items-center justify-between gap-3">
+    <a href="index.html" class="flex items-center gap-2.5">
+      <img src="logo1.png" alt="SherenVogue" onerror="this.style.display='none'" class="h-8 w-auto object-contain" />
+      <div>
+        <span class="font-serif-luxury text-lg md:text-2xl font-bold tracking-[0.16em] text-[#d4af37] block leading-none">SHERENVOGUE</span>
+        <span class="text-[9px] tracking-[0.22em] text-zinc-400 uppercase">The Art of Luxury</span>
+      </div>
+    </a>
+    <a href="index.html" class="px-4 py-2 rounded-full text-xs font-semibold bg-zinc-900 border border-zinc-700 text-zinc-200">
+      ← Store
+    </a>
   </header>
 
-  <!-- Category Filter Bar -->
-  <div class="border-b border-zinc-800/70 bg-[#0e0e12] px-4 md:px-8 py-2.5 overflow-x-auto">
-    <div id="categoryTabs" class="max-w-7xl mx-auto flex items-center gap-2">
-      <!-- Filter chips injected by JS -->
-    </div>
+  <!-- Brand Quote Banner -->
+  <div class="bg-gradient-to-r from-zinc-950 via-[#171510] to-zinc-950 border-b border-[#d4af37]/25 px-4 py-2.5 text-center">
+    <p class="font-serif-luxury italic text-sm md:text-base text-[#f3d078]">
+      “আভিজাত্য কোনো ক্ষণস্থায়ী চমক নয়, এটি সময়ের সীমানা পেরিয়ে টিকে থাকা এক জীবন্ত শিল্প।”
+    </p>
   </div>
 
-  <!-- VIEW 1: YOUTUBE-STYLE WATCH & FULL POST VIEW (Hidden until a video/post is clicked) -->
-  <section id="watchView" class="hidden max-w-7xl w-full mx-auto px-4 md:px-8 py-6">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+  <!-- Main Content -->
+  <main class="max-w-5xl w-full mx-auto px-4 md:px-6 py-6">
+    
+    <!-- ACTIVE POST / VIDEO READER -->
+    <article id="readerSection" class="bg-zinc-900/70 border border-zinc-800 rounded-2xl overflow-hidden shadow-2xl mb-8">
       
-      <!-- Left 8 Columns: Active Video/Post + Full Description + More Videos Below -->
-      <div class="lg:col-span-8">
-        
-        <!-- Media Stage (Video Player OR Full Post Image) -->
-        <div id="mediaStage" class="relative w-full aspect-video bg-black rounded-2xl overflow-hidden border border-zinc-800 shadow-2xl">
-          <video id="mainVideoPlayer" class="w-full h-full object-contain" controls playsinline></video>
-          <img id="mainPostImage" class="hidden w-full h-full object-cover" alt="SherenVogue Post" />
+      <div class="relative w-full aspect-video bg-black">
+        <video id="mainPlayer" class="w-full h-full object-contain" controls playsinline></video>
+        <img id="mainCoverImg" class="hidden w-full h-full object-cover" alt="Post Cover" />
+      </div>
+
+      <div class="p-5 md:p-7">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-zinc-400 mb-2">
+          <span id="activeCategory" class="text-[#d4af37] font-bold uppercase tracking-wider">Editorial</span>
+          <span id="activeDate">15 December 2026</span>
         </div>
 
-        <!-- Title & Channel Bar -->
-        <div class="mt-4 pb-4 border-b border-zinc-800">
-          <div class="flex flex-wrap items-center gap-2 text-xs text-[#d4af37] font-semibold uppercase tracking-wider mb-1.5">
-            <span id="watchCategory">Campaign</span>
-            <span>•</span>
-            <span id="watchDate" class="text-zinc-400">December 2026</span>
-          </div>
-          <h1 id="watchTitle" class="text-xl md:text-2xl font-bold text-white leading-snug">
-            Title
-          </h1>
+        <h1 id="activeTitle" class="text-xl md:text-2xl font-bold text-white leading-snug mb-3">Loading...</h1>
 
-          <div class="flex flex-wrap items-center justify-between gap-4 mt-4">
-            <div class="flex items-center gap-3">
-              <div class="w-10 h-10 rounded-full gold-gradient flex items-center justify-center text-black font-serif-luxury font-bold text-base">
-                SV
-              </div>
-              <div>
-                <p class="text-sm font-bold text-white flex items-center gap-1.5">
-                  SherenVogue Official
-                  <span class="w-4 h-4 rounded-full bg-[#d4af37] text-black text-[10px] inline-flex items-center justify-center font-bold">✓</span>
-                </p>
-                <p class="text-xs text-zinc-400">Haute Couture • Dhaka &amp; Bogura</p>
-              </div>
-            </div>
+        <!-- Like & Auto Review Counter Bar (No Account Required) -->
+        <div class="flex flex-wrap items-center justify-between gap-3 py-3 px-4 bg-zinc-950/80 border border-zinc-800 rounded-xl mb-4">
+          <div class="flex items-center gap-3">
+            <button id="likeBtn" onclick="toggleLike()" class="flex items-center gap-2 px-4 py-2 rounded-full bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-xs font-bold text-white transition">
+              <span id="likeIcon">🤍</span>
+              <span>Like</span>
+              <span id="likeCount" class="text-[#d4af37]">0</span>
+            </button>
 
-            <div class="flex items-center gap-2">
-              <button onclick="shareCurrentPost()" class="px-4 py-2 rounded-full bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-xs font-semibold text-white transition">
-                Share Link
-              </button>
-              <a href="shop.html" class="gold-gradient text-black font-bold text-xs px-5 py-2 rounded-full hover:opacity-90 transition">
-                Shop Collection
-              </a>
+            <div class="flex items-center gap-1.5 text-xs bg-zinc-900 px-3.5 py-2 rounded-full border border-zinc-800">
+              <span class="text-[#d4af37]">★</span>
+              <span id="avgRatingText" class="font-bold text-white">5.0</span>
+              <span class="text-zinc-400">(<span id="totalReviewCount">0</span> Reviews)</span>
             </div>
           </div>
+
+          <span id="savedNameBadge" class="text-[11px] text-emerald-400 font-semibold"></span>
         </div>
 
-        <!-- YouTube-Style Full Post & Description Box (Scroll down under video to read) -->
-        <div class="mt-4 bg-zinc-900/80 border border-zinc-800/90 rounded-2xl p-4 md:p-5">
-          <div class="flex items-center justify-between text-xs font-semibold text-zinc-300 mb-2">
-            <span id="watchMetaBar">Published on SherenVogue Studio</span>
-            <span class="text-[#d4af37]">#SherenVogue #TheArtOfLuxury</span>
-          </div>
-          <div id="watchFullDescription" class="text-sm text-zinc-200 leading-relaxed whitespace-pre-line">
-            <!-- Full post text appears here -->
-          </div>
-        </div>
+        <!-- Full Post Text -->
+        <div id="activeFullContent" class="text-sm md:text-base text-zinc-200 leading-relaxed whitespace-pre-line mb-6"></div>
 
-        <!-- More Videos Below Description (YouTube Mobile/Scroll Style) -->
-        <div class="mt-8">
-          <h3 class="text-base md:text-lg font-bold text-white mb-4 flex items-center gap-2">
-            <span class="text-[#d4af37]">▶</span> More Videos &amp; Stories from SherenVogue
+        <div class="h-px w-full bg-zinc-800 my-6"></div>
+
+        <!-- COMMENTS SECTION (No Login Needed - Name Auto-Fills After First Use) -->
+        <section class="mb-8">
+          <h3 class="text-base font-bold text-white mb-3">
+            💬 Comments (<span id="commentCount">0</span>)
           </h3>
-          <div id="belowWatchGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <!-- Next videos injected here -->
+
+          <form onsubmit="submitComment(event)" class="space-y-2.5 mb-5 bg-zinc-950/60 p-4 rounded-2xl border border-zinc-800">
+            <input id="commenterName" type="text" required placeholder="আপনার নাম লিখুন (একবার দিলে পরেরবার অটো আসবে)..." class="w-full bg-zinc-900 border border-zinc-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:border-[#d4af37] outline-none" />
+            <textarea id="commentInput" rows="2" required placeholder="আপনার কমেন্ট লিখুন..." class="w-full bg-zinc-900 border border-zinc-700 rounded-xl p-3 text-sm text-white focus:border-[#d4af37] outline-none"></textarea>
+            <div class="flex justify-end">
+              <button type="submit" class="gold-gradient text-black font-bold text-xs px-5 py-2.5 rounded-full">
+                Post Comment
+              </button>
+            </div>
+          </form>
+
+          <div id="commentsList" class="space-y-3"></div>
+        </section>
+
+        <div class="h-px w-full bg-zinc-800 my-6"></div>
+
+        <!-- REVIEWS SECTION (Auto Counts Total & Average) -->
+        <section id="reviewSection" class="bg-zinc-950/70 border border-[#d4af37]/30 rounded-2xl p-4 md:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div>
+              <h3 class="text-base md:text-lg font-bold text-white">⭐ Reviews &amp; Ratings</h3>
+              <p class="text-xs text-zinc-400">রিভিউ দিলে সাথে সাথে মোট রিভিউ সংখ্যা ও গড় রেটিং অটো কাউন্ট হবে</p>
+            </div>
+            <div class="text-right">
+              <span id="bigAvgRating" class="text-2xl font-bold text-[#d4af37]">5.0</span>
+              <span class="text-xs text-zinc-400 block">Total <strong id="bigTotalReviews" class="text-white">0</strong> Reviews</span>
+            </div>
           </div>
-        </div>
+
+          <form onsubmit="submitPublicReview(event)" class="space-y-3 mb-6">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <input id="reviewerName" type="text" required placeholder="আপনার নাম লিখুন..." class="bg-zinc-900 border border-zinc-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:border-[#d4af37] outline-none" />
+              <select id="reviewStars" class="bg-zinc-900 border border-zinc-700 rounded-xl px-3.5 py-2.5 text-sm text-[#d4af37] font-bold focus:border-[#d4af37] outline-none">
+                <option value="5">★★★★★ (5.0 - Excellent)</option>
+                <option value="4">★★★★☆ (4.0 - Very Good)</option>
+                <option value="3">★★★☆☆ (3.0 - Good)</option>
+                <option value="2">★★☆☆☆ (2.0 - Fair)</option>
+                <option value="1">★☆☆☆☆ (1.0 - Poor)</option>
+              </select>
+            </div>
+            <textarea id="reviewText" rows="2" required placeholder="আপনার রিভিউ লিখুন..." class="w-full bg-zinc-900 border border-zinc-700 rounded-xl p-3 text-sm text-white focus:border-[#d4af37] outline-none"></textarea>
+            <button type="submit" class="gold-gradient text-black font-bold text-xs px-6 py-2.5 rounded-full">
+              Submit Review
+            </button>
+          </form>
+
+          <div id="reviewsList" class="space-y-3 max-h-80 overflow-y-auto pr-1"></div>
+        </section>
 
       </div>
+    </article>
 
-      <!-- Right 4 Columns: Up Next Playlist Sidebar -->
-      <aside class="lg:col-span-4">
-        <div class="sticky top-20 bg-zinc-900/60 border border-zinc-800 rounded-2xl p-4">
-          <div class="flex items-center justify-between pb-3 mb-3 border-b border-zinc-800">
-            <h2 class="text-xs font-bold uppercase tracking-wider text-[#d4af37]">Up Next • Playlist</h2>
-            <button onclick="showAllGrid()" class="text-xs text-zinc-400 hover:text-white">View All Grid</button>
-          </div>
-          <div id="watchSidebarList" class="flex flex-col gap-3 max-h-[75vh] overflow-y-auto pr-1">
-            <!-- Sidebar cards injected here -->
-          </div>
-        </div>
-      </aside>
+    <!-- ALL RELEASED POSTS & VIDEOS GRID -->
+    <section>
+      <h2 class="text-sm md:text-base font-bold uppercase tracking-wider text-[#d4af37] mb-4">
+        All Released Posts &amp; Videos (Click to Read Full)
+      </h2>
+      <div id="postsFeedGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
 
-    </div>
-  </section>
-
-  <!-- VIEW 2: YOUTUBE HOME FEED (All Videos & Posts with Dates — Click any to open) -->
-  <main id="feedView" class="max-w-7xl w-full mx-auto px-4 md:px-8 py-6">
-    <div class="flex flex-wrap items-end justify-between gap-4 mb-6">
-      <div>
-        <span class="text-[11px] font-bold uppercase tracking-[0.22em] text-[#d4af37]">Official Archive</span>
-        <h1 class="font-serif-luxury text-2xl md:text-4xl font-bold text-white mt-0.5">
-          SherenVogue Films, Reels &amp; Editorial Posts
-        </h1>
-      </div>
-      <p id="totalPostsCount" class="text-xs text-zinc-400 bg-zinc-900 px-3.5 py-1.5 rounded-full border border-zinc-800">
-        Loading archive...
-      </p>
-    </div>
-
-    <!-- Responsive YouTube Video/Post Grid -->
-    <div id="mainFeedGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-      <!-- All post cards rendered here -->
-    </div>
   </main>
 
   <script>
-    // =========================================================================
-    // আপনার সব ভিডিও এবং পোস্টের তালিকা:
-    // নতুন কোনো ভিডিও বা পোস্ট যোগ করতে নিচের লিস্টের শুরুতে নতুন আইটেম দিন।
-    // =========================================================================
-    const sherenvogueArchive = [
+    const sherenvoguePosts = [
       {
         id: "post-1",
-        type: "video", // "video" অথবা শুধু ছবির পোস্ট হলে "post" লিখবেন
-        category: "Social Awareness",
-        date: "14 December 2026",
-        duration: "02:15",
-        title: "Buriganga River Restoration — নদী কোনো ডাস্টবিন নয়, নদী আমাদের প্রতিচ্ছবি",
-        thumbnail: "https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=900&q=80",
-        videoUrl: "videos/buriganga.mp4",
-        fallbackVideoUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4",
-        summary: "নদী কোনো ডাস্টবিন নয়, নদী আমাদের প্রতিচ্ছবি। SherenVogue নিবেদিত বিশেষ পরিবেশ সচেতনতামূলক ডকুমেন্টারি...",
-        fullPost: `নদী কোনো ডাস্টবিন নয়, নদী আমাদের প্রতিচ্ছবি।
-
-SherenVogue — The Art of Luxury নিবেদিত এই বিশেষ ডকুমেন্টারিতে তুলে ধরা হয়েছে ঢাকার বুড়িগঙ্গা নদীর দূষণ এবং সাধারণ মানুষ ও শিক্ষার্থীদের সম্মিলিত পরিচ্ছন্নতা অভিযানের গল্প।
-
-আমাদের বিশ্বাস, প্রকৃত আভিজাত্য শুধু পোশাকে নয়—আমাদের পরিবেশ ও নদী রক্ষার দায়িত্ববোধের মাঝেও প্রকাশ পায়।
-
-• প্রযোজনা ও নিবেদন: SherenVogue (sherenvogue.com)
-• লোকেশন: বুড়িগঙ্গা নদী তীর, ঢাকা ও করতোয়া নদী অববাহিকা, বগুড়া।`
+        type: "video",
+        category: "Luxury Philosophy",
+        date: "15 December 2026",
+        title: "SherenVogue — আভিজাত্য ও ঐতিহ্যের এক জীবন্ত শিল্প",
+        thumbnail: "https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=900&q=80",
+        videoUrl: "videos/campaign.mp4",
+        fallbackUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4",
+        shortDesc: "আভিজাত্য কোনো ক্ষণস্থায়ী চমক নয়, এটি সময়ের সীমানা পেরিয়ে টিকে থাকা এক জীবন্ত শিল্প...",
+        fullText: `আভিজাত্য কোনো ক্ষণস্থায়ী চমক নয়, এটি সময়ের সীমানা পেরিয়ে টিকে থাকা এক জীবন্ত শিল্প।\n\nSherenVogue বিশ্বাস করে, প্রতিটি পোশাক এবং অনুষঙ্গ মানুষের ব্যক্তিত্ব ও রুচির প্রতিফলন ঘটায়। বাংলাদেশের ঐতিহ্যবাহী বয়নশিল্প ও আধুনিক ডিজাইনের সমন্বয়ে আমরা তৈরি করছি অনন্য সব কালেকশন।`
       },
       {
         id: "post-2",
         type: "video",
-        category: "Luxury Campaign",
-        date: "13 December 2026",
-        duration: "01:45",
-        title: "SherenVogue Vintage Couture & Alarion Leather Collection",
-        thumbnail: "https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=900&q=80",
-        videoUrl: "videos/campaign.mp4",
-        fallbackVideoUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4",
-        summary: "ঐতিহ্যবাহী কারুকাজ এবং আধুনিক লাক্সারির এক অনন্য মেলবন্ধন—Sheren Alarion হ্যান্ডব্যাগ ও কাস্টম ওয়্যার...",
-        fullPost: `ঐতিহ্যবাহী কারুকাজ এবং আধুনিক আভিজাত্যের এক অনন্য মেলবন্ধন।
-
-SherenVogue-এর নতুন সিজনাল কালেকশনে থাকছে নিখুঁত হ্যান্ড-এমব্রয়ডারি, প্রিমিয়াম লেদার ক্রাফট 'Sheren Alarion' হ্যান্ডব্যাগ এবং এক্সক্লুসিভ টাইমপিস। প্রতিটি ডিজাইন তৈরি করা হয়েছে দীর্ঘস্থায়ী সৌন্দর্য ও আভিজাত্যের কথা মাথায় রেখে।
-
-অর্ডার ও বিস্তারিত জানতে ভিজিট করুন আমাদের অফিশিয়াল স্টোর: sherenvogue.com/shop.html`
-      },
-      {
-        id: "post-3",
-        type: "video",
-        category: "Runway & Atelier",
-        date: "28 November 2026",
-        duration: "03:10",
-        title: "The Phoenix Reborn & Blue Whale — Couture Runway Showcase",
-        thumbnail: "https://images.unsplash.com/photo-1558769132-cb1aea458c5e?auto=format&fit=crop&w=900&q=80",
-        videoUrl: "videos/runway.mp4",
-        fallbackVideoUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoy.mp4",
-        summary: "The Phoenix Reborn এবং The Blue Whale থিমের ওপর ভিত্তি করে তৈরি এক্সক্লুসিভ রানওয়ে পোর্টফোলিও...",
-        fullPost: `The Phoenix Reborn এবং The Blue Whale থিমের ওপর ভিত্তি করে নির্মিত SherenVogue-এর এক্সক্লুসিভ রানওয়ে পোর্টফোলিও।
-
-ক্রিয়েটিভ ডিরেক্টর ও ফাউন্ডার Md. Rafiul Islam-এর পরিকল্পনায় প্রতিটি পোশাকে ফুটিয়ে তোলা হয়েছে নিখুঁত ড্রেপিং, টেক্সটাইল ইঞ্জিনিয়ারিং এবং আধুনিক ফ্যাশন আর্ট।`
-      },
-      {
-        id: "post-4",
-        type: "post",
-        category: "Brand Editorial",
-        date: "15 November 2026",
-        duration: "Article",
-        title: "The History of SherenVogue — Crafting Timeless Elegance from Bangladesh",
-        thumbnail: "https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=900&q=80",
-        videoUrl: "",
-        fallbackVideoUrl: "",
-        summary: "কীভাবে শুরু হয়েছিল SherenVogue-এর যাত্রা? পড়ুন আমাদের ব্র্যান্ডের ইতিহাস ও ভবিষ্যৎ পরিকল্পনার পুরো গল্প...",
-        fullPost: `SherenVogue-এর যাত্রা শুরু হয়েছিল বাংলাদেশের ঐতিহ্যবাহী বয়নশিল্প ও সূক্ষ্ম কারুকাজকে বিশ্বমানের লাক্সারি ফ্যাশনের সাথে যুক্ত করার স্বপ্ন নিয়ে।
-
-বগুড়া ও ঢাকার নিজস্ব প্রোডাকশন ইউনিটে আধুনিক মাল্টি-হেড এমব্রয়ডারি এবং দক্ষ কারিগরদের হাতের ছোঁয়ায় তৈরি হচ্ছে ব্রাইডাল লেহেঙ্গা, শাড়ি, লেদার ব্যাগ, ঘড়ি ও সিগনেচার পারফিউম।
-
-SherenVogue শুধু একটি ফ্যাশন ব্র্যান্ড নয়—এটি আভিজাত্য, ঐতিহ্য এবং শিল্পের এক জীবন্ত প্রকাশ।`
+        category: "Social Responsibility",
+        date: "14 December 2026",
+        title: "প্রকৃতির প্রতি দায়বদ্ধতা — আমাদের নদী, আমাদের ভবিষ্যৎ",
+        thumbnail: "https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=900&q=80",
+        videoUrl: "videos/buriganga.mp4",
+        fallbackUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4",
+        shortDesc: "প্রকৃত সৌন্দর্য কেবল পোশাকে নয়, আমাদের চারপাশের প্রকৃতি ও নদীকে ভালোবাসার মাঝেই ফুটে ওঠে...",
+        fullText: `প্রকৃত সৌন্দর্য কেবল পোশাকে নয়, আমাদের চারপাশের প্রকৃতি ও নদীকে ভালোবাসার মাঝেই ফুটে ওঠে।\n\nSherenVogue নিবেদিত এই বিশেষ ডকুমেন্টারিতে তুলে ধরা হয়েছে নদী দূষণ রোধ এবং পরিচ্ছন্ন পরিবেশ গড়ে তোলার আহ্বান।`
       }
     ];
 
-    let selectedCategory = "All";
-    let activePostId = null;
+    let activeId = sherenvoguePosts[0].id;
+    const STORAGE_KEY = "sherenvogue_community_v1";
+    const NAME_KEY = "sherenvogue_user_real_name";
 
-    const categories = ["All", "Social Awareness", "Luxury Campaign", "Runway & Atelier", "Brand Editorial"];
+    function getStore() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+      } catch {
+        return {};
+      }
+    }
 
-    function renderCategoryTabs() {
-      const container = document.getElementById("categoryTabs");
-      container.innerHTML = "";
-      categories.forEach(cat => {
-        const btn = document.createElement("button");
-        const isActive = selectedCategory === cat;
-        btn.textContent = cat;
-        btn.onclick = () => {
-          selectedCategory = cat;
-          renderCategoryTabs();
-          renderMainFeed();
-        };
-        btn.className = `px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition ${
-          isActive
-            ? "bg-[#d4af37] text-black"
-            : "bg-zinc-900 text-zinc-300 hover:bg-zinc-800 border border-zinc-800"
-        }`;
-        container.appendChild(btn);
+    function saveStore(data) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    }
+
+    function getPostData(postId) {
+      const store = getStore();
+      if (!store[postId]) {
+        store[postId] = { likes: 0, liked: false, comments: [], reviews: [] };
+        saveStore(store);
+      }
+      return store[postId];
+    }
+
+    function syncSavedName() {
+      const savedName = localStorage.getItem(NAME_KEY) || "";
+      const cInput = document.getElementById("commenterName");
+      const rInput = document.getElementById("reviewerName");
+      const badge = document.getElementById("savedNameBadge");
+
+      if (savedName) {
+        if (!cInput.value) cInput.value = savedName;
+        if (!rInput.value) rInput.value = savedName;
+        badge.textContent = `✓ Name Saved: ${savedName}`;
+      } else {
+        badge.textContent = "";
+      }
+    }
+
+    function saveRealName(name) {
+      const clean = name.trim();
+      if (clean) {
+        localStorage.setItem(NAME_KEY, clean);
+        syncSavedName();
+      }
+    }
+
+    function toggleLike() {
+      const store = getStore();
+      const postData = getPostData(activeId);
+      postData.liked = !postData.liked;
+      postData.likes = postData.liked ? postData.likes + 1 : Math.max(0, postData.likes - 1);
+      store[activeId] = postData;
+      saveStore(store);
+      renderInteractions();
+    }
+
+    function submitComment(e) {
+      e.preventDefault();
+      const name = document.getElementById("commenterName").value.trim();
+      const text = document.getElementById("commentInput").value.trim();
+      if (!name || !text) return;
+
+      saveRealName(name);
+      const store = getStore();
+      const postData = getPostData(activeId);
+      postData.comments.unshift({
+        name,
+        text,
+        time: new Date().toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })
+      });
+      store[activeId] = postData;
+      saveStore(store);
+
+      document.getElementById("commentInput").value = "";
+      renderInteractions();
+    }
+
+    function submitPublicReview(e) {
+      e.preventDefault();
+      const name = document.getElementById("reviewerName").value.trim();
+      const rating = Number(document.getElementById("reviewStars").value);
+      const comment = document.getElementById("reviewText").value.trim();
+      if (!name || !comment) return;
+
+      saveRealName(name);
+      const store = getStore();
+      const postData = getPostData(activeId);
+      postData.reviews.unshift({
+        name,
+        rating,
+        comment,
+        time: new Date().toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })
+      });
+      store[activeId] = postData;
+      saveStore(store);
+
+      document.getElementById("reviewText").value = "";
+      renderInteractions();
+    }
+
+    function renderInteractions() {
+      const data = getPostData(activeId);
+
+      // Likes
+      document.getElementById("likeCount").textContent = data.likes;
+      document.getElementById("likeIcon").textContent = data.liked ? "❤️" : "🤍";
+
+      // Comments
+      document.getElementById("commentCount").textContent = data.comments.length;
+      const cList = document.getElementById("commentsList");
+      cList.innerHTML = data.comments.length === 0
+        ? `<p class="text-xs text-zinc-500">এখনো কোনো কমেন্ট নেই। প্রথম কমেন্টটি করুন!</p>`
+        : "";
+      data.comments.forEach(c => {
+        const initial = c.name.charAt(0).toUpperCase();
+        cList.innerHTML += `
+          <div class="flex gap-3 bg-zinc-950/60 border border-zinc-800/80 p-3.5 rounded-xl">
+            <div class="w-8 h-8 rounded-full gold-gradient text-black font-bold text-xs flex items-center justify-center shrink-0">${initial}</div>
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-bold text-white">${c.name}</span>
+                <span class="text-[10px] text-zinc-500">${c.time}</span>
+              </div>
+              <p class="text-xs text-zinc-300 mt-1 leading-relaxed">${c.text}</p>
+            </div>
+          </div>`;
+      });
+
+      // Reviews + Auto Count + Average
+      const total = data.reviews.length;
+      const sum = data.reviews.reduce((acc, item) => acc + (item.rating || 5), 0);
+      const avg = total > 0 ? (sum / total).toFixed(1) : "5.0";
+
+      document.getElementById("totalReviewCount").textContent = total;
+      document.getElementById("bigTotalReviews").textContent = total;
+      document.getElementById("avgRatingText").textContent = avg;
+      document.getElementById("bigAvgRating").textContent = avg;
+
+      const rList = document.getElementById("reviewsList");
+      rList.innerHTML = total === 0
+        ? `<p class="text-xs text-zinc-500">এখনো কোনো রিভিউ নেই। আপনার রিভিউ দিন!</p>`
+        : "";
+      data.reviews.forEach(r => {
+        const stars = "★".repeat(r.rating || 5) + "☆".repeat(5 - (r.rating || 5));
+        rList.innerHTML += `
+          <div class="bg-zinc-900/90 border border-zinc-800 p-3.5 rounded-xl">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-white">${r.name}</span>
+              <span class="text-xs text-[#d4af37]">${stars}</span>
+            </div>
+            <p class="text-xs text-zinc-300 mt-1.5 leading-relaxed">${r.comment}</p>
+            <span class="text-[10px] text-zinc-500 block mt-1">${r.time}</span>
+          </div>`;
       });
     }
 
-    function renderMainFeed() {
-      const grid = document.getElementById("mainFeedGrid");
-      const countBadge = document.getElementById("totalPostsCount");
+    function openFullPost(id, shouldScroll = true) {
+      const post = sherenvoguePosts.find(p => p.id === id);
+      if (!post) return;
+      activeId = id;
+
+      const player = document.getElementById("mainPlayer");
+      const img = document.getElementById("mainCoverImg");
+
+      if (post.type === "video") {
+        img.classList.add("hidden");
+        player.classList.remove("hidden");
+        player.poster = post.thumbnail;
+        player.src = post.videoUrl;
+        player.onerror = () => { if (post.fallbackUrl) player.src = post.fallbackUrl; };
+      } else {
+        player.pause();
+        player.classList.add("hidden");
+        img.classList.remove("hidden");
+        img.src = post.thumbnail;
+      }
+
+      document.getElementById("activeCategory").textContent = post.category;
+      document.getElementById("activeDate").textContent = post.date;
+      document.getElementById("activeTitle").textContent = post.title;
+      document.getElementById("activeFullContent").textContent = post.fullText;
+
+      syncSavedName();
+      renderInteractions();
+      renderFeed();
+      if (shouldScroll) document.getElementById("readerSection").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function renderFeed() {
+      const grid = document.getElementById("postsFeedGrid");
       grid.innerHTML = "";
-
-      const filtered = selectedCategory === "All"
-        ? sherenvogueArchive
-        : sherenvogueArchive.filter(item => item.category === selectedCategory);
-
-      countBadge.textContent = `${filtered.length} Posts & Videos`;
-
-      filtered.forEach(item => {
-        const card = document.createElement("article");
-        card.onclick = () => openWatchPage(item.id);
-        card.className = "cursor-pointer group bg-zinc-900/60 hover:bg-zinc-900 border border-zinc-800/90 hover:border-[#d4af37]/60 rounded-2xl overflow-hidden transition duration-300 flex flex-col";
-
-        const badgeIcon = item.type === "video" ? `▶ ${item.duration}` : `📄 Read Post`;
-
+      sherenvoguePosts.forEach(post => {
+        const active = post.id === activeId;
+        const card = document.createElement("div");
+        card.onclick = () => openFullPost(post.id, true);
+        card.className = `cursor-pointer rounded-2xl overflow-hidden border p-4 transition ${
+          active ? "bg-zinc-800 border-[#d4af37]" : "bg-zinc-900/60 border-zinc-800 hover:border-[#d4af37]/50"
+        }`;
         card.innerHTML = `
-          <div class="relative aspect-video bg-black overflow-hidden">
-            <img src="${item.thumbnail}" alt="${item.title}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
-            <span class="absolute bottom-2.5 right-2.5 bg-black/85 backdrop-blur-sm text-white text-[11px] font-semibold px-2.5 py-1 rounded-md border border-zinc-700/80">
-              ${badgeIcon}
-            </span>
+          <div class="flex items-center justify-between text-[11px] font-semibold mb-1">
+            <span class="text-[#d4af37]">${post.category}</span>
+            <span class="text-zinc-400">${post.date}</span>
           </div>
-          <div class="p-4 flex-1 flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between text-[11px] font-semibold mb-1.5">
-                <span class="text-[#d4af37] uppercase tracking-wider">${item.category}</span>
-                <span class="text-zinc-400">${item.date}</span>
-              </div>
-              <h2 class="text-base font-bold text-white group-hover:text-[#d4af37] transition line-clamp-2 leading-snug">
-                ${item.title}
-              </h2>
-              <p class="text-xs text-zinc-400 line-clamp-2 mt-2 leading-relaxed">
-                ${item.summary}
-              </p>
-            </div>
-            <div class="mt-4 pt-3 border-t border-zinc-800/80 flex items-center justify-between text-xs font-semibold text-[#d4af37]">
-              <span>${item.type === "video" ? "Watch Video & Read Story" : "Read Full Editorial"}</span>
-              <span>→</span>
-            </div>
-          </div>
+          <h3 class="text-sm font-bold text-white line-clamp-2">${post.title}</h3>
+          <p class="text-xs text-zinc-400 line-clamp-2 mt-1">${post.shortDesc}</p>
         `;
         grid.appendChild(card);
       });
     }
 
-    function openWatchPage(id) {
-      const item = sherenvogueArchive.find(p => p.id === id);
-      if (!item) return;
-
-      activePostId = id;
-
-      // Switch views
-      document.getElementById("feedView").classList.add("hidden");
-      document.getElementById("watchView").classList.remove("hidden");
-      document.getElementById("backToFeedBtn").classList.remove("hidden");
-
-      const videoEl = document.getElementById("mainVideoPlayer");
-      const imgEl = document.getElementById("mainPostImage");
-
-      if (item.type === "video") {
-        imgEl.classList.add("hidden");
-        videoEl.classList.remove("hidden");
-        videoEl.poster = item.thumbnail;
-        videoEl.src = item.videoUrl;
-        videoEl.onerror = () => {
-          if (item.fallbackVideoUrl && videoEl.src !== item.fallbackVideoUrl) {
-            videoEl.src = item.fallbackVideoUrl;
-            videoEl.play().catch(() => {});
-          }
-        };
-        videoEl.play().catch(() => {});
-      } else {
-        videoEl.pause();
-        videoEl.classList.add("hidden");
-        imgEl.classList.remove("hidden");
-        imgEl.src = item.thumbnail;
-      }
-
-      document.getElementById("watchCategory").textContent = item.category;
-      document.getElementById("watchDate").textContent = item.date;
-      document.getElementById("watchTitle").textContent = item.title;
-      document.getElementById("watchMetaBar").textContent = `Published: ${item.date} • SherenVogue Archive`;
-      document.getElementById("watchFullDescription").textContent = item.fullPost;
-
-      renderRelatedLists(id);
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    function renderRelatedLists(currentId) {
-      const sidebar = document.getElementById("watchSidebarList");
-      const belowGrid = document.getElementById("belowWatchGrid");
-      sidebar.innerHTML = "";
-      belowGrid.innerHTML = "";
-
-      sherenvogueArchive.forEach(item => {
-        const isCurrent = item.id === currentId;
-
-        // 1. Sidebar Playlist Card
-        const sideBtn = document.createElement("button");
-        sideBtn.onclick = () => openWatchPage(item.id);
-        sideBtn.className = `flex gap-3 text-left p-2 rounded-xl transition ${
-          isCurrent ? "bg-zinc-800 border border-[#d4af37]/60" : "hover:bg-zinc-800/60 border border-transparent"
-        }`;
-        sideBtn.innerHTML = `
-          <div class="relative w-28 aspect-video rounded-lg overflow-hidden bg-black shrink-0">
-            <img src="${item.thumbnail}" class="w-full h-full object-cover" />
-            <span class="absolute bottom-1 right-1 bg-black/80 text-[10px] px-1.5 py-0.5 rounded text-white">
-              ${item.type === "video" ? item.duration : "Post"}
-            </span>
-          </div>
-          <div class="overflow-hidden">
-            <p class="text-xs font-bold line-clamp-2 ${isCurrent ? "text-[#d4af37]" : "text-white"}">${item.title}</p>
-            <span class="text-[10px] text-zinc-400 block mt-1">${item.date}</span>
-          </div>
-        `;
-        sidebar.appendChild(sideBtn);
-
-        // 2. Below-Description Related Card (Exclude current item)
-        if (!isCurrent) {
-          const relCard = document.createElement("div");
-          relCard.onclick = () => openWatchPage(item.id);
-          relCard.className = "cursor-pointer group bg-zinc-900/70 border border-zinc-800 hover:border-[#d4af37]/50 rounded-xl overflow-hidden transition";
-          relCard.innerHTML = `
-            <div class="relative aspect-video bg-black overflow-hidden">
-              <img src="${item.thumbnail}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
-              <span class="absolute bottom-2 right-2 bg-black/85 text-[10px] px-2 py-0.5 rounded text-white font-semibold">
-                ${item.type === "video" ? `▶ ${item.duration}` : "📄 Article"}
-              </span>
-            </div>
-            <div class="p-3">
-              <div class="flex items-center justify-between text-[10px] text-[#d4af37] font-semibold mb-1">
-                <span>${item.category}</span>
-                <span class="text-zinc-400">${item.date}</span>
-              </div>
-              <h4 class="text-xs font-bold text-white line-clamp-2 group-hover:text-[#d4af37] transition">${item.title}</h4>
-            </div>
-          `;
-          belowGrid.appendChild(relCard);
-        }
-      });
-    }
-
-    function showAllGrid() {
-      const videoEl = document.getElementById("mainVideoPlayer");
-      videoEl.pause();
-      document.getElementById("watchView").classList.add("hidden");
-      document.getElementById("backToFeedBtn").classList.add("hidden");
-      document.getElementById("feedView").classList.remove("hidden");
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    function shareCurrentPost() {
-      navigator.clipboard?.writeText(window.location.href);
-      alert("SherenVogue Studio link copied!");
-    }
-
-    // Initialize
-    renderCategoryTabs();
-    renderMainFeed();
+    openFullPost(sherenvoguePosts[0].id, false);
   </script>
 </body>
 </html>
