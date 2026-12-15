@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SherenVogue Studio | Official Videos & Heritage</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #0b0b0d;
+      color: #f4f4f5;
+    }
+    .font-serif-luxury {
+      font-family: 'Cormorant Garamond', serif;
+    }
+    .gold-gradient {
+      background: linear-gradient(135deg, #f3d078 0%, #d4af37 50%, #aa8220 100%);
+    }
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #121215; }
+    ::-webkit-scrollbar-thumb { background: #2c2c34; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #d4af37; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Navbar (SherenVogue Logo + Back to Home/Shop) -->
+  <header class="sticky top-0 z-50 bg-[#0b0b0d]/95 backdrop-blur-md border-b border-zinc-800/80 px-4 md:px-8 py-3 flex items-center justify-between">
+    <a href="index.html" class="flex items-center gap-3 group">
+      <!-- আপনার logo1.png ফাইলটি এখানে অটোমেটিক লোড হবে -->
+      <img src="logo1.png" alt="SherenVogue Logo" onerror="this.style.display='none'" class="h-9 w-auto object-contain" />
+      <div class="flex flex-col">
+        <span class="font-serif-luxury text-2xl font-bold tracking-[0.18em] text-[#d4af37] leading-none">SHERENVOGUE</span>
+        <span class="text-[10px] tracking-[0.28em] text-zinc-400 uppercase mt-0.5">The Art of Luxury • Studio</span>
+      </div>
+    </a>
+
+    <div class="flex items-center gap-3">
+      <a href="index.html" class="px-4 py-2 rounded-full text-xs md:text-sm font-medium bg-zinc-900 hover:bg-zinc-800 text-zinc-200 border border-zinc-700 transition">
+        ← Back to Store
+      </a>
+    </div>
+  </header>
+
+  <!-- Main YouTube-Style Layout -->
+  <main class="max-w-[1440px] w-full mx-auto px-4 md:px-8 py-6 grid grid-cols-1 lg:grid-cols-12 gap-8">
+    
+    <!-- Left Column: Video Player + Video Story + SherenVogue History + More Videos -->
+    <div class="lg:col-span-8 flex flex-col">
+      
+      <!-- Main Video Player Container -->
+      <div class="relative w-full aspect-video bg-black rounded-2xl overflow-hidden border border-zinc-800 shadow-2xl">
+        <video id="mainPlayer" class="w-full h-full object-contain" controls playsinline autoplay muted>
+          Your browser does not support the video tag.
+        </video>
+      </div>
+
+      <!-- Active Video Title & Metadata -->
+      <div class="mt-4 pb-4 border-b border-zinc-800/80">
+        <span id="videoCategory" class="inline-block text-[11px] uppercase tracking-widest text-[#d4af37] font-semibold mb-1">
+          Official Showcase
+        </span>
+        <h1 id="videoTitle" class="text-xl md:text-2xl font-bold text-white leading-snug">
+          Loading SherenVogue Showcase...
+        </h1>
+        <div class="flex flex-wrap items-center justify-between gap-4 mt-3">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full gold-gradient flex items-center justify-center text-black font-serif-luxury font-bold text-lg">
+              SV
+            </div>
+            <div>
+              <p class="text-sm font-semibold text-white flex items-center gap-1.5">
+                SherenVogue Official
+                <span class="inline-block w-4 h-4 rounded-full bg-[#d4af37] text-black text-[10px] flex items-center justify-center font-bold">✓</span>
+              </p>
+              <p id="videoMeta" class="text-xs text-zinc-400">Haute Couture • Dhaka & Bogura</p>
+            </div>
+          </div>
+          <a href="index.html" class="gold-gradient text-black font-semibold text-xs md:text-sm px-5 py-2.5 rounded-full hover:opacity-90 transition">
+            Explore Collection
+          </a>
+        </div>
+      </div>
+
+      <!-- YouTube-Style Collapsible Description (Video Story & History) -->
+      <div class="mt-4 bg-zinc-900/70 hover:bg-zinc-900 border border-zinc-800/80 rounded-xl p-4 transition">
+        <div class="flex items-center gap-3 text-xs font-semibold text-zinc-300 mb-2">
+          <span id="videoDate">Published 2026</span>
+          <span>•</span>
+          <span class="text-[#d4af37]">#SherenVogue #TheArtOfLuxury</span>
+        </div>
+        <p id="videoDescription" class="text-sm text-zinc-300 leading-relaxed whitespace-pre-line">
+          Loading story...
+        </p>
+      </div>
+
+      <!-- SherenVogue Brand History Section (Scroll Down to Read) -->
+      <section class="mt-8 bg-gradient-to-br from-zinc-900 via-[#121215] to-zinc-950 border border-[#d4af37]/30 rounded-2xl p-6 md:p-8">
+        <div class="flex items-center gap-2 text-[#d4af37] text-xs font-bold uppercase tracking-[0.2em] mb-2">
+          <span>✦</span> Brand Heritage & Story
+        </div>
+        <h2 class="font-serif-luxury text-2xl md:text-3xl font-bold text-white mb-3">
+          The History of SherenVogue — The Art of Luxury
+        </h2>
+        <p class="text-sm md:text-base text-zinc-300 leading-relaxed mb-4">
+          Founded by Creative Director & Lead Designer <strong class="text-white">Md. Rafiul Islam</strong>, SherenVogue began with a vision to bridge traditional Bangladeshi textile artistry with contemporary haute couture. From intricate multi-head embroidery and handwoven bridal lehengas to bespoke handbags, watches, and signature perfumes, every piece is crafted to tell a timeless story.
+        </p>
+        <p class="text-sm text-zinc-400 leading-relaxed">
+          Beyond fashion, SherenVogue stands for cultural pride and environmental responsibility—documenting real stories from the rivers of Bangladesh to international runway inspirations like <em>The Phoenix Reborn</em> and <em>The Blue Whale</em>.
+        </p>
+      </section>
+
+      <!-- Scrollable Grid: All Uploaded Videos -->
+      <section class="mt-8">
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="text-lg font-bold text-white">All SherenVogue Uploads</h3>
+          <span id="videoCountBadge" class="text-xs text-zinc-400 bg-zinc-900 px-3 py-1 rounded-full border border-zinc-800">0 Videos</span>
+        </div>
+        <div id="bottomVideoGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <!-- Video cards will be injected here automatically -->
+        </div>
+      </section>
+
+    </div>
+
+    <!-- Right Column: YouTube-Style "Up Next" Playlist Sidebar -->
+    <aside class="lg:col-span-4">
+      <div class="sticky top-20 bg-zinc-900/50 border border-zinc-800/80 rounded-2xl p-4">
+        <div class="flex items-center justify-between pb-3 mb-3 border-b border-zinc-800">
+          <h2 class="text-sm font-bold uppercase tracking-wider text-white">Up Next • Playlist</h2>
+          <span class="text-xs text-[#d4af37]">Auto-Update</span>
+        </div>
+        <div id="sidebarPlaylist" class="flex flex-col gap-3 max-h-[75vh] overflow-y-auto pr-1">
+          <!-- Playlist items will be injected here automatically -->
+        </div>
+      </div>
+    </aside>
+
+  </main>
+
+  <script>
+    // =========================================================================
+    // নতুন ভিডিও আপডেট করার জায়গা:
+    // আপনি যখনই নতুন ভিডিও আপলোড করবেন, নিচের লিস্টের একদম উপরে নতুন একটি ব্লক যোগ করুন।
+    // =========================================================================
+    const sherenvogueVideos = [
+      {
+        id: 1,
+        title: "Buriganga River Restoration — A Mirror, Not a Dustbin (4K Documentary)",
+        category: "Social Awareness • Sponsored by SherenVogue",
+        date: "December 2026",
+        duration: "02:15",
+        thumbnail: "https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=800&q=80",
+        videoUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4",
+        description: "নদী কোনো ডাস্টবিন নয়, নদী আমাদের প্রতিচ্ছবি।\n\nSherenVogue proudly presents an environmental awareness short film dedicated to restoring the rivers of Bangladesh. Witness the journey from severe pollution along the Buriganga River to community-led cleanup and a cleaner tomorrow."
+      },
+      {
+        id: 2,
+        title: "SherenVogue — The Art of Luxury | Vintage Couture Campaign",
+        category: "Brand Campaign",
+        date: "December 2026",
+        duration: "01:30",
+        thumbnail: "https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=800&q=80",
+        videoUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4",
+        description: "A timeless tribute to heritage craftsmanship and modern luxury. Featuring bespoke woven silhouettes, signature Sheren Alarion handbags, and intricate embroidery crafted for global connoisseurs."
+      },
+      {
+        id: 3,
+        title: "The Phoenix Reborn & Blue Whale — Runway Portfolio Showcase",
+        category: "Runway & Atelier",
+        date: "November 2026",
+        duration: "03:05",
+        thumbnail: "https://images.unsplash.com/photo-1558769132-cb1aea458c5e?auto=format&fit=crop&w=800&q=80",
+        videoUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoy.mp4",
+        description: "Behind the seams of SherenVogue's conceptual couture collections—exploring 3D garment draping, sustainable textile engineering, and dramatic runway tailoring."
+      }
+    ];
+
+    const mainPlayer = document.getElementById("mainPlayer");
+    const videoTitle = document.getElementById("videoTitle");
+    const videoCategory = document.getElementById("videoCategory");
+    const videoDate = document.getElementById("videoDate");
+    const videoDescription = document.getElementById("videoDescription");
+    const sidebarPlaylist = document.getElementById("sidebarPlaylist");
+    const bottomVideoGrid = document.getElementById("bottomVideoGrid");
+    const videoCountBadge = document.getElementById("videoCountBadge");
+
+    let currentVideoId = sherenvogueVideos[0].id;
+
+    function loadVideo(video, shouldScrollTop = false) {
+      currentVideoId = video.id;
+      mainPlayer.src = video.videoUrl;
+      mainPlayer.poster = video.thumbnail;
+      videoTitle.textContent = video.title;
+      videoCategory.textContent = video.category;
+      videoDate.textContent = video.date;
+      videoDescription.textContent = video.description;
+
+      mainPlayer.play().catch(() => {});
+      renderLists();
+
+      if (shouldScrollTop) {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    }
+
+    function renderLists() {
+      videoCountBadge.textContent = `${sherenvogueVideos.length} Videos`;
+      sidebarPlaylist.innerHTML = "";
+      bottomVideoGrid.innerHTML = "";
+
+      sherenvogueVideos.forEach((video) => {
+        const isActive = video.id === currentVideoId;
+
+        // 1. Sidebar Playlist Item
+        const sideItem = document.createElement("button");
+        sideItem.className = `flex gap-3 text-left p-2 rounded-xl transition ${
+          isActive ? "bg-zinc-800/90 border border-[#d4af37]/50" : "hover:bg-zinc-800/50 border border-transparent"
+        }`;
+        sideItem.onclick = () => loadVideo(video, true);
+        sideItem.innerHTML = `
+          <div class="relative w-32 aspect-video rounded-lg overflow-hidden bg-zinc-950 shrink-0">
+            <img src="${video.thumbnail}" alt="${video.title}" class="w-full h-full object-cover" />
+            <span class="absolute bottom-1 right-1 bg-black/80 text-[10px] px-1.5 py-0.5 rounded text-white font-medium">
+              ${video.duration}
+            </span>
+          </div>
+          <div class="flex flex-col justify-center overflow-hidden">
+            <p class="text-xs font-semibold line-clamp-2 ${isActive ? "text-[#d4af37]" : "text-zinc-100"}">
+              ${video.title}
+            </p>
+            <span class="text-[11px] text-zinc-400 mt-1">${video.date}</span>
+          </div>
+        `;
+        sidebarPlaylist.appendChild(sideItem);
+
+        // 2. Bottom Scrollable Grid Card
+        const gridCard = document.createElement("div");
+        gridCard.className = `cursor-pointer group bg-zinc-900/60 border rounded-xl overflow-hidden transition ${
+          isActive ? "border-[#d4af37]" : "border-zinc-800 hover:border-zinc-700"
+        }`;
+        gridCard.onclick = () => loadVideo(video, true);
+        gridCard.innerHTML = `
+          <div class="relative aspect-video bg-black overflow-hidden">
+            <img src="${video.thumbnail}" alt="${video.title}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+            <span class="absolute bottom-2 right-2 bg-black/85 text-xs px-2 py-0.5 rounded text-white">
+              ${video.duration}
+            </span>
+          </div>
+          <div class="p-3.5">
+            <span class="text-[10px] uppercase tracking-wider text-[#d4af37] font-semibold">${video.category}</span>
+            <h4 class="text-sm font-bold text-white mt-1 line-clamp-2 group-hover:text-[#d4af37] transition">
+              ${video.title}
+            </h4>
+            <p class="text-xs text-zinc-400 mt-1.5">${video.date}</p>
+          </div>
+        `;
+        bottomVideoGrid.appendChild(gridCard);
+      });
+    }
+
+    // Load first video on page open
+    loadVideo(sherenvogueVideos[0], false);
+  </script>
+</body>
+</html>
