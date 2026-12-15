@@ -4,8 +4,16 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SherenVogue Studio | The Art of Luxury</title>
+
+  <!-- Open Graph Meta Tags for Direct Social Media Video Preview -->
+  <meta property="og:site_name" content="SherenVogue Studio" />
+  <meta property="og:title" content="SherenVogue Studio | The Art of Luxury" />
+  <meta property="og:description" content="Watch exclusive luxury couture films & runway showcases by SherenVogue." />
+  <meta property="og:type" content="video.other" />
+  <meta property="og:image" content="https://sherenvogue.com/logo1.png" />
+
   <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
@@ -21,21 +29,15 @@
     .sv-scroll::-webkit-scrollbar-track { background: #111116; }
     .sv-scroll::-webkit-scrollbar-thumb { background: #2d2d39; border-radius: 999px; }
     .sv-scroll::-webkit-scrollbar-thumb:hover { background: #d4af37; }
-
-    /* Screen size modes */
-    .stage-compact { max-width: 520px; margin-left: auto; margin-right: auto; }
-    .stage-normal { width: 100%; }
-    .stage-large { width: 100%; min-height: 340px; }
-
-    /* Center play/pause button visibility */
-    .center-play-btn {
-      opacity: 0.92;
-      transition: transform 0.2s ease, opacity 0.2s ease, background-color 0.2s ease;
-    }
-    .center-play-btn:hover { transform: translate(-50%, -50%) scale(1.06); opacity: 1; }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
+
+  <!-- Toast Notification -->
+  <div id="svToast" class="fixed bottom-6 right-6 z-[100] transform translate-y-20 opacity-0 transition-all duration-300 bg-zinc-900 border border-[#d4af37]/50 text-white px-4 py-3 rounded-xl shadow-2xl text-xs font-semibold flex items-center gap-2 pointer-events-none">
+    <span class="text-[#d4af37]">✓</span>
+    <span id="svToastMsg">Link copied!</span>
+  </div>
 
   <!-- Top Header -->
   <header class="sticky top-0 z-50 bg-[#09090c]/95 backdrop-blur-md border-b border-zinc-800/90 px-4 md:px-8 py-3 flex items-center justify-between gap-3">
@@ -80,60 +82,53 @@
     <!-- Left 8 Columns -->
     <div id="readerSection" class="lg:col-span-8">
 
-      <!-- Resizable Video / Post Stage with Center Pause/Play Button -->
-      <div id="playerBox" class="stage-normal relative w-full aspect-video bg-black rounded-2xl overflow-hidden border border-zinc-800 shadow-2xl transition-all duration-300">
+      <!-- Clean Video Stage (No Center Button, Auto-Hiding Controls) -->
+      <div
+        id="playerBox"
+        onmousemove="revealControlsTemporarily()"
+        ontouchstart="revealControlsTemporarily()"
+        class="relative w-full aspect-video bg-black rounded-2xl overflow-hidden border border-zinc-800 shadow-2xl"
+      >
         <video
           id="mainPlayer"
-          class="w-full h-full object-contain sv-vivid"
-          controls
+          class="w-full h-full object-contain sv-vivid cursor-pointer"
           playsinline
           preload="metadata"
-          onclick="toggleCenterPlayback()"
+          onclick="handleVideoTap()"
         ></video>
         <img
           id="mainCoverImg"
           class="hidden w-full h-full object-cover sv-vivid"
           alt="SherenVogue Post"
         />
-
-        <!-- Center Pause / Play Button on Video -->
-        <button
-          id="centerPlayBtn"
-          type="button"
-          onclick="toggleCenterPlayback()"
-          aria-label="Play or Pause Video"
-          class="center-play-btn absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-20 w-14 h-14 rounded-full bg-black/75 hover:bg-black/90 border-2 border-[#d4af37] text-[#f3d078] flex items-center justify-center text-xl font-bold shadow-xl"
-        >
-          ▶
-        </button>
       </div>
 
-      <!-- Screen Size Controls + Next + Fullscreen -->
-      <div class="mt-3 flex flex-wrap items-center justify-between gap-2 bg-zinc-900/90 border border-zinc-800 rounded-xl px-3.5 py-2.5">
-        <div class="flex items-center gap-1.5">
-          <span class="text-[11px] font-bold text-zinc-400 mr-1">Screen:</span>
-          <button type="button" onclick="setScreenMode('compact')" class="px-2.5 py-1 rounded-md bg-zinc-800 hover:bg-zinc-700 text-[11px] font-bold text-zinc-200 border border-zinc-700">
-            ছোট
-          </button>
-          <button type="button" onclick="setScreenMode('normal')" class="px-2.5 py-1 rounded-md bg-zinc-800 hover:bg-zinc-700 text-[11px] font-bold text-zinc-200 border border-zinc-700">
-            মাঝারি
-          </button>
-          <button type="button" onclick="setScreenMode('large')" class="px-2.5 py-1 rounded-md bg-zinc-800 hover:bg-zinc-700 text-[11px] font-bold text-zinc-200 border border-zinc-700">
-            বড়
-          </button>
-        </div>
+      <!-- YouTube-Style Autoplay Toggle + Share + Next + Fullscreen -->
+      <div class="mt-3 flex flex-wrap items-center justify-between gap-2.5 bg-zinc-900/90 border border-zinc-800 rounded-xl px-3.5 py-2.5">
+        
+        <!-- Left: YouTube-Style Autoplay On/Off Switch -->
+        <label class="inline-flex items-center gap-2.5 cursor-pointer select-none">
+          <input type="checkbox" id="autoplayToggle" class="sr-only peer" checked onchange="toggleAutoplaySetting(this.checked)" />
+          <div class="relative w-9 h-5 bg-zinc-700 rounded-full peer peer-checked:bg-[#d4af37] transition-colors after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:after:translate-x-4"></div>
+          <span class="text-xs font-bold text-zinc-200">Autoplay</span>
+        </label>
 
-        <div class="flex items-center gap-2">
-          <button type="button" onclick="playNext()" class="px-3 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-xs font-bold text-white border border-zinc-700">
+        <!-- Right: Share, Next, Fullscreen -->
+        <div class="flex items-center gap-2 flex-wrap">
+          <button type="button" onclick="openShareModal()" class="px-3 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-xs font-bold text-[#f3d078] border border-[#d4af37]/40 flex items-center gap-1.5 transition">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/></svg>
+            Share
+          </button>
+          <button type="button" onclick="playNext(true)" class="px-3 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-xs font-bold text-white border border-zinc-700 transition">
             Next ⏭
           </button>
-          <button type="button" onclick="goFullscreen()" class="px-3 py-1.5 rounded-lg gold-gradient text-black text-xs font-bold">
+          <button type="button" onclick="goFullscreen()" class="px-3 py-1.5 rounded-lg gold-gradient text-black text-xs font-bold transition">
             ⛶ Fullscreen
           </button>
         </div>
       </div>
 
-      <!-- Horizontal Lined-Up Video Strip Before Fullscreen -->
+      <!-- Horizontal Lined-Up Video Strip -->
       <div id="lineupStrip" class="mt-3 flex gap-3 overflow-x-auto no-scrollbar pb-1"></div>
 
       <!-- Full Post & Story -->
@@ -212,6 +207,42 @@
 
   </main>
 
+  <!-- Direct Social Share Modal (Facebook, Messenger, Instagram, Copy Link) -->
+  <div id="shareModal" onclick="closeShareModal(event)" class="fixed inset-0 z-[90] hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div onclick="event.stopPropagation()" class="bg-zinc-900 border border-[#d4af37]/40 rounded-2xl max-w-sm w-full p-5 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between border-b border-zinc-800 pb-3">
+        <h3 class="text-sm font-bold text-[#f3d078] uppercase tracking-wider">Share Direct Video</h3>
+        <button type="button" onclick="closeShareModal()" class="text-zinc-400 hover:text-white text-sm font-bold">✕</button>
+      </div>
+
+      <p id="shareVideoTitle" class="text-xs text-zinc-300 line-clamp-2 font-medium"></p>
+
+      <!-- Social Buttons Grid -->
+      <div class="grid grid-cols-2 gap-2.5">
+        <button type="button" onclick="shareToSocial('facebook')" class="flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-[#1877F2] hover:opacity-90 text-white text-xs font-bold transition">
+          <span>Facebook</span>
+        </button>
+        <button type="button" onclick="shareToSocial('messenger')" class="flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-gradient-to-r from-[#00B2FF] to-[#006AFF] hover:opacity-90 text-white text-xs font-bold transition">
+          <span>Messenger</span>
+        </button>
+        <button type="button" onclick="shareToSocial('instagram')" class="flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-gradient-to-tr from-[#f09433] via-[#dc2743] to-[#bc1888] hover:opacity-90 text-white text-xs font-bold transition">
+          <span>Instagram</span>
+        </button>
+        <button type="button" onclick="shareToSocial('native')" class="flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-white text-xs font-bold transition">
+          <span>More Apps...</span>
+        </button>
+      </div>
+
+      <!-- Direct Copy Link Box -->
+      <div class="flex items-center gap-2 bg-zinc-950 border border-zinc-800 rounded-xl p-2">
+        <input id="shareLinkInput" type="text" readonly class="bg-transparent text-[11px] text-zinc-300 w-full outline-none px-1" />
+        <button type="button" onclick="copyShareLink()" class="px-3 py-1.5 rounded-lg gold-gradient text-black text-[11px] font-bold shrink-0">
+          Copy
+        </button>
+      </div>
+    </div>
+  </div>
+
   <script>
     const GITHUB_OWNER = "sherenvogue";
     const GITHUB_REPO = "sherenvogue.github.io";
@@ -272,36 +303,142 @@
     let activeId = allItems[0].id;
     const STORE_KEY = "sv_final_studio_v2";
     const NAME_KEY = "sv_real_name";
+    const AUTOPLAY_KEY = "sv_youtube_autoplay";
     const thumbCache = {};
 
     const playerEl = document.getElementById("mainPlayer");
-    const centerBtnEl = document.getElementById("centerPlayBtn");
+    let controlHideTimer = null;
+    let isAutoplayOn = localStorage.getItem(AUTOPLAY_KEY) !== "false";
 
-    function updateCenterPlayIcon() {
-      if (!playerEl) return;
-      centerBtnEl.textContent = playerEl.paused ? "▶" : "⏸";
+    // Initialize Autoplay Toggle State
+    const autoplayCheckbox = document.getElementById("autoplayToggle");
+    if (autoplayCheckbox) autoplayCheckbox.checked = isAutoplayOn;
+
+    function showToast(msg) {
+      const toast = document.getElementById("svToast");
+      const text = document.getElementById("svToastMsg");
+      if (!toast || !text) return;
+      text.textContent = msg;
+      toast.classList.remove("translate-y-20", "opacity-0");
+      setTimeout(() => {
+        toast.classList.add("translate-y-20", "opacity-0");
+      }, 2800);
     }
 
-    function toggleCenterPlayback() {
-      if (!playerEl || playerEl.classList.contains("hidden")) return;
+    function toggleAutoplaySetting(checked) {
+      isAutoplayOn = checked;
+      localStorage.setItem(AUTOPLAY_KEY, checked ? "true" : "false");
+      showToast(checked ? "Autoplay ON: পরের ভিডিও অটো চলবে" : "Autoplay OFF: ভিডিও শেষে থেমে থাকবে");
+    }
+
+    // Auto-hide video controls once video starts playing
+    function revealControlsTemporarily() {
+      if (!playerEl) return;
+      playerEl.controls = true;
+      clearTimeout(controlHideTimer);
+      if (!playerEl.paused) {
+        controlHideTimer = setTimeout(() => {
+          if (!playerEl.paused) {
+            playerEl.controls = false;
+          }
+        }, 2500);
+      }
+    }
+
+    function handleVideoTap() {
+      if (!playerEl) return;
       if (playerEl.paused) {
         playerEl.play().catch(() => {});
+      } else if (!playerEl.controls) {
+        revealControlsTemporarily();
       } else {
         playerEl.pause();
       }
-      updateCenterPlayIcon();
     }
 
-    playerEl.addEventListener("play", updateCenterPlayIcon);
-    playerEl.addEventListener("pause", updateCenterPlayIcon);
-    playerEl.addEventListener("ended", updateCenterPlayIcon);
+    playerEl.addEventListener("play", () => {
+      clearTimeout(controlHideTimer);
+      controlHideTimer = setTimeout(() => {
+        if (!playerEl.paused) {
+          playerEl.controls = false;
+        }
+      }, 2000);
+    });
 
-    function setScreenMode(mode) {
-      const box = document.getElementById("playerBox");
-      box.classList.remove("stage-compact", "stage-normal", "stage-large");
-      if (mode === "compact") box.classList.add("stage-compact");
-      else if (mode === "large") box.classList.add("stage-large");
-      else box.classList.add("stage-normal");
+    playerEl.addEventListener("pause", () => {
+      clearTimeout(controlHideTimer);
+      playerEl.controls = true;
+    });
+
+    // YouTube-style Autoplay Next Video on End
+    playerEl.addEventListener("ended", () => {
+      clearTimeout(controlHideTimer);
+      playerEl.controls = true;
+      if (isAutoplayOn && allItems.length > 1) {
+        playNext(false, true);
+      }
+    });
+
+    // Direct Video Share System
+    function getDirectShareUrl() {
+      const url = new URL(window.location.href);
+      url.searchParams.set("v", activeId);
+      return url.toString();
+    }
+
+    function openShareModal() {
+      const item = allItems.find(x => x.id === activeId) || allItems[0];
+      const shareUrl = getDirectShareUrl();
+      document.getElementById("shareVideoTitle").textContent = item ? item.title : "SherenVogue Studio Video";
+      document.getElementById("shareLinkInput").value = shareUrl;
+      document.getElementById("shareModal").classList.remove("hidden");
+    }
+
+    function closeShareModal(e) {
+      if (!e || e.target.id === "shareModal") {
+        document.getElementById("shareModal").classList.add("hidden");
+      }
+    }
+
+    function copyShareLink() {
+      const input = document.getElementById("shareLinkInput");
+      input.select();
+      input.setSelectionRange(0, 99999);
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(input.value).catch(() => document.execCommand("copy"));
+      } else {
+        document.execCommand("copy");
+      }
+      showToast("Direct video link copied!");
+    }
+
+    function shareToSocial(platform) {
+      const item = allItems.find(x => x.id === activeId) || allItems[0];
+      const shareUrl = getDirectShareUrl();
+      const encodedUrl = encodeURIComponent(shareUrl);
+      const encodedText = encodeURIComponent(`${item.title} — Watch on SherenVogue Studio`);
+
+      if (platform === "facebook") {
+        window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`, "_blank", "noopener,noreferrer");
+      } else if (platform === "messenger") {
+        copyShareLink();
+        window.open(`https://www.messenger.com/t/?link=${encodedUrl}`, "_blank", "noopener,noreferrer");
+        showToast("Link copied! Paste in Messenger to send.");
+      } else if (platform === "instagram") {
+        copyShareLink();
+        window.open("https://www.instagram.com/direct/inbox/", "_blank", "noopener,noreferrer");
+        showToast("Link copied! Paste in Instagram DM or Story.");
+      } else if (platform === "native") {
+        if (navigator.share) {
+          navigator.share({
+            title: item.title,
+            text: `${item.title} — SherenVogue Studio`,
+            url: shareUrl
+          }).catch(() => {});
+        } else {
+          copyShareLink();
+        }
+      }
     }
 
     function formatTitle(filename) {
@@ -393,8 +530,13 @@
         .filter(f => f.type === "file" && /\.(mp4|webm|mov)$/i.test(f.name))
         .map(f => ({
           name: f.name,
-          url: path ? `${path}/${f.name}` : f.name
+          url: path ? `${path}/${encodeURIComponent(f.name)}` : encodeURIComponent(f.name)
         }));
+    }
+
+    function getRequestedVideoId() {
+      const params = new URLSearchParams(window.location.search);
+      return params.get("v");
     }
 
     async function syncStudioFeed() {
@@ -445,16 +587,27 @@
             };
           });
 
-          activeId = allItems[0].id;
-          statusEl.textContent = `● Live Synced (${allItems.length} video${allItems.length > 1 ? "s" : ""} • Mid-frame thumbnails)`;
-          selectItem(activeId, false);
+          const requestedId = getRequestedVideoId();
+          const matched = requestedId
+            ? allItems.find(x => x.id.toLowerCase() === requestedId.toLowerCase())
+            : null;
+          activeId = matched ? matched.id : allItems[0].id;
+
+          statusEl.textContent = `● Live Synced (${allItems.length} video${allItems.length > 1 ? "s" : ""})`;
+          selectItem(activeId, false, Boolean(matched));
           generateThumbnailsForItems(allItems);
           return;
         }
       } catch (_) {}
 
+      const requestedId = getRequestedVideoId();
+      const matched = requestedId
+        ? allItems.find(x => x.id.toLowerCase() === requestedId.toLowerCase())
+        : null;
+      activeId = matched ? matched.id : allItems[0].id;
+
       statusEl.textContent = "● SherenVogue Studio Ready";
-      selectItem(activeId, false);
+      selectItem(activeId, false, Boolean(matched));
       generateThumbnailsForItems(allItems);
     }
 
@@ -566,18 +719,30 @@
       });
     }
 
-    function selectItem(id, scroll = true) {
+    function selectItem(id, scroll = true, autoPlayNow = true) {
       const item = allItems.find(x => x.id === id) || allItems[0];
       if (!item) return;
       activeId = item.id;
 
+      // Update browser URL silently so sharing always points to current video
+      try {
+        const url = new URL(window.location.href);
+        url.searchParams.set("v", activeId);
+        window.history.replaceState({}, "", url.toString());
+      } catch (_) {}
+
       const img = document.getElementById("mainCoverImg");
       img.classList.add("hidden");
       playerEl.classList.remove("hidden");
-      centerBtnEl.classList.remove("hidden");
+      playerEl.controls = true;
       playerEl.poster = item.thumbnail;
       playerEl.src = item.videoUrl;
-      updateCenterPlayIcon();
+
+      if (autoPlayNow) {
+        playerEl.play().catch(() => {
+          playerEl.controls = true;
+        });
+      }
 
       document.getElementById("activeCategory").textContent = item.category;
       document.getElementById("activeDate").textContent = item.date;
@@ -590,9 +755,9 @@
       if (scroll) document.getElementById("readerSection").scrollIntoView({ behavior: "smooth" });
     }
 
-    function playNext() {
+    function playNext(scroll = true, autoPlayNow = true) {
       const idx = allItems.findIndex(x => x.id === activeId);
-      selectItem(allItems[(idx + 1) % allItems.length].id, true);
+      selectItem(allItems[(idx + 1) % allItems.length].id, scroll, autoPlayNow);
     }
 
     function goFullscreen() {
@@ -614,9 +779,10 @@
 
       list.forEach(item => {
         const cur = item.id === activeId;
+        const safeId = item.id.replace(/'/g, "\\'");
 
         side.innerHTML += `
-          <button type="button" onclick="selectItem('${item.id}', true)" class="flex gap-3 text-left p-2 rounded-xl border transition ${cur ? "bg-zinc-800 border-[#d4af37]" : "bg-zinc-950/50 border-zinc-800 hover:border-zinc-700"}">
+          <button type="button" onclick="selectItem('${safeId}', true, true)" class="flex gap-3 text-left p-2 rounded-xl border transition ${cur ? "bg-zinc-800 border-[#d4af37]" : "bg-zinc-950/50 border-zinc-800 hover:border-zinc-700"}">
             <img src="${item.thumbnail}" class="w-24 aspect-video rounded-lg object-cover sv-vivid shrink-0" />
             <div class="overflow-hidden">
               <p class="text-xs font-bold line-clamp-2 ${cur ? "text-[#d4af37]" : "text-white"}">${item.title}</p>
@@ -625,7 +791,7 @@
           </button>`;
 
         strip.innerHTML += `
-          <button type="button" onclick="selectItem('${item.id}', false)" class="w-36 shrink-0 text-left rounded-xl overflow-hidden border transition ${cur ? "border-[#d4af37] bg-zinc-800" : "border-zinc-800 bg-zinc-900/70"}">
+          <button type="button" onclick="selectItem('${safeId}', false, true)" class="w-36 shrink-0 text-left rounded-xl overflow-hidden border transition ${cur ? "border-[#d4af37] bg-zinc-800" : "border-zinc-800 bg-zinc-900/70"}">
             <img src="${item.thumbnail}" class="w-full aspect-video object-cover sv-vivid" />
             <p class="p-2 text-[11px] font-bold line-clamp-1 ${cur ? "text-[#d4af37]" : "text-white"}">${item.title}</p>
           </button>`;
