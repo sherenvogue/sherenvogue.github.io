@@ -41,14 +41,16 @@
 
   <!-- Top Header -->
   <header class="sticky top-0 z-50 bg-[#09090c]/95 backdrop-blur-md border-b border-zinc-800/90 px-4 md:px-8 py-3 flex items-center justify-between gap-3">
-    <a href="index.html" class="flex items-center gap-2.5">
+    <!-- Clicking SHERENVOGUE refreshes the page -->
+    <a href="javascript:void(0)" onclick="window.location.reload()" class="flex items-center gap-2.5 cursor-pointer" title="Refresh Studio">
       <img src="logo1.png" alt="SherenVogue" onerror="this.style.display='none'" class="h-8 md:h-9 w-auto object-contain" />
       <div>
         <span class="font-serif-luxury text-lg md:text-2xl font-bold tracking-[0.16em] text-[#d4af37] block leading-none">SHERENVOGUE</span>
         <span class="text-[9px] tracking-[0.22em] text-zinc-400 uppercase">The Art of Luxury • Studio</span>
       </div>
     </a>
-    <a href="index.html" class="px-4 py-2 rounded-full text-xs font-semibold bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-zinc-200 transition">
+    <!-- Clicking Store goes directly to shop.html -->
+    <a href="shop.html" class="px-4 py-2 rounded-full text-xs font-semibold bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-zinc-200 transition">
       ← Store
     </a>
   </header>
@@ -71,7 +73,7 @@
         class="w-full sm:w-80 bg-zinc-900 border border-zinc-700 focus:border-[#d4af37] rounded-full px-4 py-2 text-xs text-white outline-none"
       />
       <span id="syncStatus" class="text-[11px] text-emerald-400 font-semibold">
-        ● Syncing SherenVogue Studio...
+        ● Auto-Syncing New Uploads...
       </span>
     </div>
   </div>
@@ -92,8 +94,9 @@
         <video
           id="mainPlayer"
           class="w-full h-full object-contain sv-vivid cursor-pointer"
+          controls
           playsinline
-          preload="metadata"
+          preload="auto"
           onclick="handleVideoTap()"
         ></video>
         <img
@@ -119,7 +122,7 @@
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/></svg>
             Share
           </button>
-          <button type="button" onclick="playNext(true)" class="px-3 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-xs font-bold text-white border border-zinc-700 transition">
+          <button type="button" onclick="playNext(true, true)" class="px-3 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-xs font-bold text-white border border-zinc-700 transition">
             Next ⏭
           </button>
           <button type="button" onclick="goFullscreen()" class="px-3 py-1.5 rounded-lg gold-gradient text-black text-xs font-bold transition">
@@ -248,18 +251,43 @@
     const GITHUB_REPO = "sherenvogue.github.io";
     const DEFAULT_THUMB = "logo1.png";
 
-    const realItems = [
+    // Verified existing videos in your repository
+    const verifiedVideos = [
       {
-        id: "gemini_generated_video_05056cf6.mp4",
-        file: "gemini_generated_video_05056cf6.mp4",
+        id: "art of luxury.mp4",
+        file: "art of luxury.mp4",
         type: "video",
         category: "Luxury Campaign",
         date: "15 December 2026",
         duration: "HD",
-        title: "SherenVogue Couture Showcase — The Art of Luxury",
+        title: "SherenVogue — The Art of Luxury",
         thumbnail: DEFAULT_THUMB,
-        videoUrl: "gemini_generated_video_05056cf6.mp4",
-        fullText: "SherenVogue — The Art of Luxury নিবেদিত এক্সক্লুসিভ ক্যাম্পেইন ফিল্ম। সূক্ষ্ম বুনন, আভিজাত্যের নান্দনিকতা এবং আধুনিক ফ্যাশন দর্শনের এক জীবন্ত উপস্থাপনা। SherenVogue — The Art of Luxury."
+        videoUrl: "art%20of%20luxury.mp4",
+        fullText: "SherenVogue — The Art of Luxury নিবেদিত এক্সক্লুসিভ ক্যাম্পেইন ফিল্ম। সূক্ষ্ম বুনন, আভিজাত্যের নান্দনিকতা এবং আধুনিক ফ্যাশন দর্শনের এক জীবন্ত উপস্থাপনা।"
+      },
+      {
+        id: "sherenvogue.mp4",
+        file: "sherenvogue.mp4",
+        type: "video",
+        category: "Editorial & River Awareness",
+        date: "15 December 2026",
+        duration: "HD",
+        title: "SherenVogue Studio — বুড়িগঙ্গা ও প্রকৃতির প্রতিচ্ছবি",
+        thumbnail: DEFAULT_THUMB,
+        videoUrl: "videos/sherenvogue.mp4",
+        fullText: "নদী কোনো ডাস্টবিন নয়, নদী আমাদের প্রতিচ্ছবি। পরিবেশ সচেতনতা, পরিচ্ছন্নতা এবং দায়িত্বশীল আভিজাত্যের বার্তা নিয়ে SherenVogue — The Art of Luxury-এর বিশেষ স্টুডিও পরিবেশনা।"
+      },
+      {
+        id: "gemini_generated_video_05056cf6.mp4",
+        file: "gemini_generated_video_05056cf6.mp4",
+        type: "video",
+        category: "Couture Showcase",
+        date: "15 December 2026",
+        duration: "HD",
+        title: "SherenVogue Couture Showcase — Edition I",
+        thumbnail: DEFAULT_THUMB,
+        videoUrl: "videos/gemini_generated_video_05056cf6.mp4",
+        fullText: "SherenVogue অ্যাতেলিয়ারের প্রতিটি ডিজাইনে রয়েছে নিখুঁত কারুকাজ ও সময়ের সাথে তাল মেলানো আভিজাত্য।"
       },
       {
         id: "gemini_generated_video_34ffacfd.mp4",
@@ -270,20 +298,20 @@
         duration: "HD",
         title: "SherenVogue Atelier & Runway Vision",
         thumbnail: DEFAULT_THUMB,
-        videoUrl: "gemini_generated_video_34ffacfd.mp4",
-        fullText: "SherenVogue অ্যাতেলিয়ারের প্রতিটি ডিজাইনে রয়েছে নিখুঁত কারুকাজ ও সময়ের সাথে তাল মেলানো আভিজাত্য। ওভেন পোশাক, ব্রাইডাল লেহেঙ্গা, শাড়ি এবং Sheren Alarion কালেকশনের নান্দনিক আবহ তুলে ধরা হয়েছে এই ভিডিওতে।"
+        videoUrl: "videos/gemini_generated_video_34ffacfd.mp4",
+        fullText: "ওভেন পোশাক, ব্রাইডাল লেহেঙ্গা, শাড়ি এবং Sheren Alarion কালেকশনের নান্দনিক আবহ তুলে ধরা হয়েছে এই ভিডিওতে।"
       },
       {
         id: "gemini_generated_video_9eb8859d.mp4",
         file: "gemini_generated_video_9eb8859d.mp4",
         type: "video",
-        category: "Editorial & River Awareness",
+        category: "Luxury Lifestyle",
         date: "15 December 2026",
         duration: "HD",
-        title: "SherenVogue Studio Story — Nature, Elegance & Purpose",
+        title: "SherenVogue Studio Story — Timeless Grace",
         thumbnail: DEFAULT_THUMB,
-        videoUrl: "gemini_generated_video_9eb8859d.mp4",
-        fullText: "নদী কোনো ডাস্টবিন নয়, নদী আমাদের প্রতিচ্ছবি। পরিবেশ সচেতনতা, পরিচ্ছন্নতা এবং দায়িত্বশীল আভিজাত্যের বার্তা নিয়ে SherenVogue — The Art of Luxury-এর বিশেষ স্টুডিও পরিবেশনা।"
+        videoUrl: "videos/gemini_generated_video_9eb8859d.mp4",
+        fullText: "আভিজাত্য কোনো ক্ষণস্থায়ী চমক নয়, এটি সময়ের সীমানা পেরিয়ে টিকে থাকা এক জীবন্ত শিল্প।"
       },
       {
         id: "gemini_generated_video_c4b2b433.mp4",
@@ -292,14 +320,26 @@
         category: "Signature Collection",
         date: "15 December 2026",
         duration: "HD",
-        title: "SherenVogue Signature Edition — Timeless Grace",
+        title: "SherenVogue Signature Collection",
         thumbnail: DEFAULT_THUMB,
-        videoUrl: "gemini_generated_video_c4b2b433.mp4",
-        fullText: "আভিজাত্য কোনো ক্ষণস্থায়ী চমক নয়, এটি সময়ের সীমানা পেরিয়ে টিকে থাকা এক জীবন্ত শিল্প। SherenVogue-এর সিগনেচার কালেকশন, অ্যাক্সেসরিজ ও লাইফস্টাইল আবহের প্রিভিউ।"
+        videoUrl: "videos/gemini_generated_video_c4b2b433.mp4",
+        fullText: "SherenVogue-এর সিগনেচার কালেকশন, হ্যান্ডব্যাগ, টাইমপিস ও অ্যাক্সেসরিজের এক্সক্লুসিভ প্রিভিউ।"
+      },
+      {
+        id: "background.mp4",
+        file: "background.mp4",
+        type: "video",
+        category: "Maison Film",
+        date: "15 December 2026",
+        duration: "HD",
+        title: "SherenVogue Maison — Haute Couture",
+        thumbnail: DEFAULT_THUMB,
+        videoUrl: "background.mp4",
+        fullText: "SherenVogue Haute Couture — International Luxury Fashion House."
       }
     ];
 
-    let allItems = [...realItems];
+    let allItems = [...verifiedVideos];
     let activeId = allItems[0].id;
     const STORE_KEY = "sv_final_studio_v2";
     const NAME_KEY = "sv_real_name";
@@ -370,6 +410,16 @@
       playerEl.controls = true;
     });
 
+    // Smart path fallback if a file is in root or videos/
+    playerEl.addEventListener("error", () => {
+      const currentSrc = playerEl.getAttribute("src") || "";
+      if (currentSrc.startsWith("videos/")) {
+        playerEl.src = currentSrc.replace("videos/", "");
+        playerEl.load();
+        playerEl.play().catch(() => {});
+      }
+    });
+
     // YouTube-style Autoplay Next Video on End
     playerEl.addEventListener("ended", () => {
       clearTimeout(controlHideTimer);
@@ -416,7 +466,6 @@
       const item = allItems.find(x => x.id === activeId) || allItems[0];
       const shareUrl = getDirectShareUrl();
       const encodedUrl = encodeURIComponent(shareUrl);
-      const encodedText = encodeURIComponent(`${item.title} — Watch on SherenVogue Studio`);
 
       if (platform === "facebook") {
         window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`, "_blank", "noopener,noreferrer");
@@ -432,7 +481,7 @@
         if (navigator.share) {
           navigator.share({
             title: item.title,
-            text: `${item.title} — SherenVogue Studio`,
+            text: `${item.title} — Watch on SherenVogue Studio`,
             url: shareUrl
           }).catch(() => {});
         } else {
@@ -443,7 +492,7 @@
 
     function formatTitle(filename) {
       return filename
-        .replace(/\.(mp4|webm|mov|m4v)$/i, "")
+        .replace(/\.(mp4|webm|mov|m4v|mkv)$/i, "")
         .replace(/[-_]+/g, " ")
         .replace(/\b\w/g, c => c.toUpperCase());
     }
@@ -474,7 +523,7 @@
 
         tempVideo.addEventListener("loadedmetadata", () => {
           const midTime = Number.isFinite(tempVideo.duration) && tempVideo.duration > 0
-            ? tempVideo.duration * 0.5
+            ? tempVideo.duration * 0.4
             : 1;
           tempVideo.currentTime = Math.max(0.1, midTime);
         });
@@ -518,16 +567,19 @@
       renderPlaylists();
     }
 
+    // Automatically scan GitHub repository root & videos/ folder without cache
     async function fetchFolderVideos(path = "") {
       const endpoint = path
-        ? `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/${path}`
-        : `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents`;
-      const res = await fetch(endpoint);
+        ? `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/${path}?ref=main&t=${Date.now()}`
+        : `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents?ref=main&t=${Date.now()}`;
+      const res = await fetch(endpoint, {
+        headers: { "Accept": "application/vnd.github.v3+json" }
+      });
       if (!res.ok) return [];
       const files = await res.json();
       if (!Array.isArray(files)) return [];
       return files
-        .filter(f => f.type === "file" && /\.(mp4|webm|mov)$/i.test(f.name))
+        .filter(f => f.type === "file" && /\.(mp4|webm|mov|m4v|mkv)$/i.test(f.name))
         .map(f => ({
           name: f.name,
           url: path ? `${path}/${encodeURIComponent(f.name)}` : encodeURIComponent(f.name)
@@ -542,12 +594,15 @@
     async function syncStudioFeed() {
       const statusEl = document.getElementById("syncStatus");
       let metaByFile = {};
+      let jsonItems = [];
 
+      // 1. Check optional videos.json (never cached)
       try {
         const r = await fetch("videos.json?t=" + Date.now());
         if (r.ok) {
           const data = await r.json();
           if (Array.isArray(data)) {
+            jsonItems = data;
             data.forEach(item => {
               if (item.file) metaByFile[item.file.toLowerCase()] = item;
             });
@@ -555,50 +610,63 @@
         }
       } catch (_) {}
 
+      // 2. Auto-discover any newly uploaded videos from GitHub root & videos/ folder
+      let newlyUploaded = [];
+      let liveSyncedCount = 0;
+
       try {
         const [rootVideos, subVideos] = await Promise.all([
           fetchFolderVideos(""),
           fetchFolderVideos("videos")
         ]);
 
-        const seen = new Set();
-        const combined = [...rootVideos, ...subVideos].filter(v => {
-          const key = v.name.toLowerCase();
-          if (seen.has(key)) return false;
-          seen.add(key);
-          return true;
-        });
+        const knownKeys = new Set(verifiedVideos.map(v => v.file.toLowerCase()));
+        const seenNew = new Set();
 
-        if (combined.length > 0) {
-          allItems = combined.map(f => {
-            const m = metaByFile[f.name.toLowerCase()] || {};
-            const known = realItems.find(d => d.file.toLowerCase() === f.name.toLowerCase());
-            return {
+        [...subVideos, ...rootVideos].forEach(f => {
+          const key = f.name.toLowerCase();
+          liveSyncedCount++;
+          if (!knownKeys.has(key) && !seenNew.has(key)) {
+            seenNew.add(key);
+            const m = metaByFile[key] || {};
+            newlyUploaded.push({
               id: f.name,
               file: f.name,
               type: "video",
-              category: m.category || known?.category || "SherenVogue Studio",
-              date: m.date || known?.date || "15 December 2026",
-              duration: m.duration || known?.duration || "HD",
-              title: m.title || known?.title || formatTitle(f.name),
+              category: m.category || "New Upload • Studio",
+              date: m.date || new Date().toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }),
+              duration: m.duration || "HD",
+              title: m.title || formatTitle(f.name),
               thumbnail: DEFAULT_THUMB,
               videoUrl: m.videoUrl || f.url,
-              fullText: m.fullText || known?.fullText || `${m.title || formatTitle(f.name)} — SherenVogue — The Art of Luxury.`
-            };
-          });
-
-          const requestedId = getRequestedVideoId();
-          const matched = requestedId
-            ? allItems.find(x => x.id.toLowerCase() === requestedId.toLowerCase())
-            : null;
-          activeId = matched ? matched.id : allItems[0].id;
-
-          statusEl.textContent = `● Live Synced (${allItems.length} video${allItems.length > 1 ? "s" : ""})`;
-          selectItem(activeId, false, Boolean(matched));
-          generateThumbnailsForItems(allItems);
-          return;
-        }
+              fullText: m.fullText || `${m.title || formatTitle(f.name)} — SherenVogue — The Art of Luxury.`
+            });
+          }
+        });
       } catch (_) {}
+
+      // Also merge any custom entries from videos.json if GitHub API rate-limited
+      const existingAllKeys = new Set([...newlyUploaded, ...verifiedVideos].map(v => v.file.toLowerCase()));
+      jsonItems.forEach(m => {
+        if (m.file && !existingAllKeys.has(m.file.toLowerCase())) {
+          existingAllKeys.add(m.file.toLowerCase());
+          newlyUploaded.push({
+            id: m.file,
+            file: m.file,
+            type: "video",
+            category: m.category || "New Upload • Studio",
+            date: m.date || "15 December 2026",
+            duration: m.duration || "HD",
+            title: m.title || formatTitle(m.file),
+            thumbnail: DEFAULT_THUMB,
+            videoUrl: m.videoUrl || `videos/${encodeURIComponent(m.file)}`,
+            fullText: m.fullText || `${m.title || formatTitle(m.file)} — SherenVogue — The Art of Luxury.`
+          });
+        }
+      });
+
+      // Put newly uploaded videos first, followed by verified videos
+      allItems = [...newlyUploaded, ...verifiedVideos];
 
       const requestedId = getRequestedVideoId();
       const matched = requestedId
@@ -606,8 +674,11 @@
         : null;
       activeId = matched ? matched.id : allItems[0].id;
 
-      statusEl.textContent = "● SherenVogue Studio Ready";
-      selectItem(activeId, false, Boolean(matched));
+      statusEl.textContent = liveSyncedCount > 0
+        ? `● Auto-Synced (${allItems.length} Videos • Live)`
+        : `● SherenVogue Studio (${allItems.length} Videos Ready)`;
+
+      selectItem(activeId, false, true);
       generateThumbnailsForItems(allItems);
     }
 
@@ -724,7 +795,6 @@
       if (!item) return;
       activeId = item.id;
 
-      // Update browser URL silently so sharing always points to current video
       try {
         const url = new URL(window.location.href);
         url.searchParams.set("v", activeId);
@@ -737,6 +807,7 @@
       playerEl.controls = true;
       playerEl.poster = item.thumbnail;
       playerEl.src = item.videoUrl;
+      playerEl.load();
 
       if (autoPlayNow) {
         playerEl.play().catch(() => {
