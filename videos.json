@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SherenVogue Studio | The Art of Luxury</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #09090c;
+      color: #f4f4f5;
+    }
+    .font-serif-luxury { font-family: 'Cormorant Garamond', serif; }
+    .gold-gradient { background: linear-gradient(135deg, #f3d078 0%, #d4af37 50%, #aa8220 100%); }
+    .sv-vivid { filter: contrast(1.06) saturate(1.15) brightness(1.03); }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .sv-scroll::-webkit-scrollbar { width: 6px; }
+    .sv-scroll::-webkit-scrollbar-track { background: #111116; }
+    .sv-scroll::-webkit-scrollbar-thumb { background: #2d2d39; border-radius: 999px; }
+    .sv-scroll::-webkit-scrollbar-thumb:hover { background: #d4af37; }
+
+    /* Screen size modes */
+    .stage-compact { max-width: 520px; margin-left: auto; margin-right: auto; }
+    .stage-normal { width: 100%; }
+    .stage-large { width: 100%; min-height: 340px; }
+
+    /* Center play/pause button visibility */
+    .center-play-btn {
+      opacity: 0.92;
+      transition: transform 0.2s ease, opacity 0.2s ease, background-color 0.2s ease;
+    }
+    .center-play-btn:hover { transform: translate(-50%, -50%) scale(1.06); opacity: 1; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Header -->
+  <header class="sticky top-0 z-50 bg-[#09090c]/95 backdrop-blur-md border-b border-zinc-800/90 px-4 md:px-8 py-3 flex items-center justify-between gap-3">
+    <a href="index.html" class="flex items-center gap-2.5">
+      <img src="logo1.png" alt="SherenVogue" onerror="this.style.display='none'" class="h-8 md:h-9 w-auto object-contain" />
+      <div>
+        <span class="font-serif-luxury text-lg md:text-2xl font-bold tracking-[0.16em] text-[#d4af37] block leading-none">SHERENVOGUE</span>
+        <span class="text-[9px] tracking-[0.22em] text-zinc-400 uppercase">The Art of Luxury • Studio</span>
+      </div>
+    </a>
+    <a href="index.html" class="px-4 py-2 rounded-full text-xs font-semibold bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-zinc-200 transition">
+      ← Store
+    </a>
+  </header>
+
+  <!-- Luxury Brand Quote -->
+  <div class="bg-gradient-to-r from-zinc-950 via-[#18150f] to-zinc-950 border-b border-[#d4af37]/25 px-4 py-2.5 text-center">
+    <p class="font-serif-luxury italic text-sm md:text-base text-[#f3d078]">
+      “আভিজাত্য কোনো ক্ষণস্থায়ী চমক নয়, এটি সময়ের সীমানা পেরিয়ে টিকে থাকা এক জীবন্ত শিল্প।”
+    </p>
+  </div>
+
+  <!-- Search & Sync Bar -->
+  <div class="border-b border-zinc-800/80 bg-[#0d0d11] px-4 md:px-8 py-3">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+      <input
+        id="searchInput"
+        type="text"
+        oninput="renderPlaylists()"
+        placeholder="SherenVogue ভিডিও বা পোস্ট খুঁজুন..."
+        class="w-full sm:w-80 bg-zinc-900 border border-zinc-700 focus:border-[#d4af37] rounded-full px-4 py-2 text-xs text-white outline-none"
+      />
+      <span id="syncStatus" class="text-[11px] text-emerald-400 font-semibold">
+        ● Syncing SherenVogue Studio...
+      </span>
+    </div>
+  </div>
+
+  <!-- Main Workspace -->
+  <main class="max-w-7xl w-full mx-auto px-4 md:px-8 py-6 grid grid-cols-1 lg:grid-cols-12 gap-7">
+
+    <!-- Left 8 Columns -->
+    <div id="readerSection" class="lg:col-span-8">
+
+      <!-- Resizable Video / Post Stage with Center Pause/Play Button -->
+      <div id="playerBox" class="stage-normal relative w-full aspect-video bg-black rounded-2xl overflow-hidden border border-zinc-800 shadow-2xl transition-all duration-300">
+        <video
+          id="mainPlayer"
+          class="w-full h-full object-contain sv-vivid"
+          controls
+          playsinline
+          preload="metadata"
+          onclick="toggleCenterPlayback()"
+        ></video>
+        <img
+          id="mainCoverImg"
+          class="hidden w-full h-full object-cover sv-vivid"
+          alt="SherenVogue Post"
+        />
+
+        <!-- Center Pause / Play Button on Video -->
+        <button
+          id="centerPlayBtn"
+          type="button"
+          onclick="toggleCenterPlayback()"
+          aria-label="Play or Pause Video"
+          class="center-play-btn absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-20 w-14 h-14 rounded-full bg-black/75 hover:bg-black/90 border-2 border-[#d4af37] text-[#f3d078] flex items-center justify-center text-xl font-bold shadow-xl"
+        >
+          ▶
+        </button>
+      </div>
+
+      <!-- Screen Size Controls + Next + Fullscreen -->
+      <div class="mt-3 flex flex-wrap items-center justify-between gap-2 bg-zinc-900/90 border border-zinc-800 rounded-xl px-3.5 py-2.5">
+        <div class="flex items-center gap-1.5">
+          <span class="text-[11px] font-bold text-zinc-400 mr-1">Screen:</span>
+          <button type="button" onclick="setScreenMode('compact')" class="px-2.5 py-1 rounded-md bg-zinc-800 hover:bg-zinc-700 text-[11px] font-bold text-zinc-200 border border-zinc-700">
+            ছোট
+          </button>
+          <button type="button" onclick="setScreenMode('normal')" class="px-2.5 py-1 rounded-md bg-zinc-800 hover:bg-zinc-700 text-[11px] font-bold text-zinc-200 border border-zinc-700">
+            মাঝারি
+          </button>
+          <button type="button" onclick="setScreenMode('large')" class="px-2.5 py-1 rounded-md bg-zinc-800 hover:bg-zinc-700 text-[11px] font-bold text-zinc-200 border border-zinc-700">
+            বড়
+          </button>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="playNext()" class="px-3 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-xs font-bold text-white border border-zinc-700">
+            Next ⏭
+          </button>
+          <button type="button" onclick="goFullscreen()" class="px-3 py-1.5 rounded-lg gold-gradient text-black text-xs font-bold">
+            ⛶ Fullscreen
+          </button>
+        </div>
+      </div>
+
+      <!-- Horizontal Lined-Up Video Strip Before Fullscreen -->
+      <div id="lineupStrip" class="mt-3 flex gap-3 overflow-x-auto no-scrollbar pb-1"></div>
+
+      <!-- Full Post & Story -->
+      <article class="mt-5 bg-zinc-900/70 border border-zinc-800 rounded-2xl p-5 md:p-7">
+        <div class="flex items-center justify-between text-xs text-zinc-400 mb-2">
+          <span id="activeCategory" class="text-[#d4af37] font-bold uppercase tracking-wider">Showcase</span>
+          <span id="activeDate">15 December 2026</span>
+        </div>
+        <h1 id="activeTitle" class="text-xl md:text-2xl font-bold text-white mb-4">Loading...</h1>
+
+        <!-- Like & Auto-Count Review Summary -->
+        <div class="flex flex-wrap items-center justify-between gap-3 py-3 px-4 bg-zinc-950/90 border border-zinc-800 rounded-xl mb-5">
+          <div class="flex items-center gap-3">
+            <button type="button" onclick="toggleLike()" class="flex items-center gap-2 px-4 py-2 rounded-full bg-zinc-900 border border-zinc-700 text-xs font-bold text-white">
+              <span id="likeIcon">🤍</span> <span>Like</span> <span id="likeCount" class="text-[#d4af37]">0</span>
+            </button>
+            <div class="flex items-center gap-1.5 text-xs bg-zinc-900 px-3.5 py-2 rounded-full border border-zinc-800">
+              <span class="text-[#d4af37]">★</span>
+              <span id="avgRating" class="font-bold text-white">5.0</span>
+              <span class="text-zinc-400">(<span id="reviewCount">0</span> Reviews)</span>
+            </div>
+          </div>
+          <span id="savedNameLabel" class="text-[11px] text-emerald-400 font-semibold"></span>
+        </div>
+
+        <div id="activeStory" class="text-sm md:text-base text-zinc-200 leading-relaxed whitespace-pre-line mb-7"></div>
+
+        <div class="h-px bg-zinc-800 my-6"></div>
+
+        <!-- Comments (No Login - Name Auto-Saves) -->
+        <section class="mb-8">
+          <h3 class="text-base font-bold text-white mb-3">💬 Comments (<span id="commentCount">0</span>)</h3>
+          <form onsubmit="addComment(event)" class="space-y-2.5 mb-4 bg-zinc-950/70 p-4 rounded-2xl border border-zinc-800">
+            <input id="cName" type="text" required placeholder="আপনার নাম লিখুন (একবার দিলে পরেরবার অটো আসবে)..." class="w-full bg-zinc-900 border border-zinc-700 rounded-xl px-3.5 py-2 text-sm text-white outline-none" />
+            <textarea id="cText" rows="2" required placeholder="আপনার কমেন্ট লিখুন..." class="w-full bg-zinc-900 border border-zinc-700 rounded-xl p-3 text-sm text-white outline-none"></textarea>
+            <button type="submit" class="gold-gradient text-black font-bold text-xs px-5 py-2 rounded-full">Post Comment</button>
+          </form>
+          <div id="commentsBox" class="space-y-2.5"></div>
+        </section>
+
+        <!-- Reviews (No Login - Auto Counts) -->
+        <section class="bg-zinc-950/75 border border-[#d4af37]/30 rounded-2xl p-4 md:p-6">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="text-base font-bold text-white">⭐ Reviews (<span id="bigRevCount">0</span>)</h3>
+            <span id="bigAvgRating" class="text-xl font-bold text-[#d4af37]">5.0 ★</span>
+          </div>
+          <form onsubmit="addReview(event)" class="space-y-2.5 mb-5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <input id="rName" type="text" required placeholder="আপনার নাম..." class="bg-zinc-900 border border-zinc-700 rounded-xl px-3.5 py-2 text-sm text-white outline-none" />
+              <select id="rStar" class="bg-zinc-900 border border-zinc-700 rounded-xl px-3.5 py-2 text-sm text-[#d4af37] font-bold outline-none">
+                <option value="5">★★★★★ (5.0)</option>
+                <option value="4">★★★★☆ (4.0)</option>
+                <option value="3">★★★☆☆ (3.0)</option>
+                <option value="2">★★☆☆☆ (2.0)</option>
+                <option value="1">★☆☆☆☆ (1.0)</option>
+              </select>
+            </div>
+            <textarea id="rText" rows="2" required placeholder="রিভিউ লিখুন..." class="w-full bg-zinc-900 border border-zinc-700 rounded-xl p-3 text-sm text-white outline-none"></textarea>
+            <button type="submit" class="gold-gradient text-black font-bold text-xs px-5 py-2 rounded-full">Submit Review</button>
+          </form>
+          <div id="reviewsBox" class="space-y-2.5 max-h-72 overflow-y-auto sv-scroll"></div>
+        </section>
+      </article>
+    </div>
+
+    <!-- Right 4 Columns: Side Playlist -->
+    <aside class="lg:col-span-4">
+      <div class="lg:sticky lg:top-20 bg-zinc-900/70 border border-zinc-800 rounded-2xl p-4">
+        <div class="flex items-center justify-between pb-3 mb-3 border-b border-zinc-800">
+          <h2 class="text-xs font-bold uppercase tracking-wider text-[#d4af37]">SherenVogue Playlist</h2>
+          <span id="totalBadge" class="text-xs text-zinc-400">0 items</span>
+        </div>
+        <div id="sidePlaylist" class="flex flex-col gap-3 max-h-[75vh] overflow-y-auto sv-scroll pr-1"></div>
+      </div>
+    </aside>
+
+  </main>
+
+  <script>
+    const GITHUB_OWNER = "sherenvogue";
+    const GITHUB_REPO = "sherenvogue.github.io";
+    const DEFAULT_THUMB = "https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=900&q=80";
+
+    const defaultItems = [
+      {
+        id: "gemini_generated_video_05056cf6.mp4",
+        file: "gemini_generated_video_05056cf6.mp4",
+        type: "video",
+        category: "Luxury Showcase",
+        date: "15 December 2026",
+        duration: "HD",
+        title: "SherenVogue Studio Film — 05056cf6",
+        thumbnail: DEFAULT_THUMB,
+        videoUrl: "gemini_generated_video_05056cf6.mp4",
+        fallbackUrl: "videos/gemini_generated_video_05056cf6.mp4",
+        fullText: "SherenVogue — The Art of Luxury অফিসিয়াল স্টুডিও রিল।"
+      },
+      {
+        id: "gemini_generated_video_34ffacfd.mp4",
+        file: "gemini_generated_video_34ffacfd.mp4",
+        type: "video",
+        category: "Luxury Showcase",
+        date: "15 December 2026",
+        duration: "HD",
+        title: "SherenVogue Studio Film — 34ffacfd",
+        thumbnail: "https://images.unsplash.com/photo-1558769132-cb1aea458c5e?auto=format&fit=crop&w=900&q=80",
+        videoUrl: "gemini_generated_video_34ffacfd.mp4",
+        fallbackUrl: "videos/gemini_generated_video_34ffacfd.mp4",
+        fullText: "SherenVogue — The Art of Luxury অফিসিয়াল স্টুডিও রিল।"
+      },
+      {
+        id: "gemini_generated_video_9eb8859d.mp4",
+        file: "gemini_generated_video_9eb8859d.mp4",
+        type: "video",
+        category: "Luxury Showcase",
+        date: "15 December 2026",
+        duration: "HD",
+        title: "SherenVogue Studio Film — 9eb8859d",
+        thumbnail: "https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=900&q=80",
+        videoUrl: "gemini_generated_video_9eb8859d.mp4",
+        fallbackUrl: "videos/gemini_generated_video_9eb8859d.mp4",
+        fullText: "SherenVogue — The Art of Luxury অফিসিয়াল স্টুডিও রিল।"
+      },
+      {
+        id: "gemini_generated_video_c4b2b433.mp4",
+        file: "gemini_generated_video_c4b2b433.mp4",
+        type: "video",
+        category: "Luxury Showcase",
+        date: "15 December 2026",
+        duration: "HD",
+        title: "SherenVogue Studio Film — c4b2b433",
+        thumbnail: DEFAULT_THUMB,
+        videoUrl: "gemini_generated_video_c4b2b433.mp4",
+        fallbackUrl: "videos/gemini_generated_video_c4b2b433.mp4",
+        fullText: "SherenVogue — The Art of Luxury অফিসিয়াল স্টুডিও রিল।"
+      }
+    ];
+
+    let allItems = [...defaultItems];
+    let activeId = allItems[0].id;
+    const STORE_KEY = "sv_final_studio_v2";
+    const NAME_KEY = "sv_real_name";
+
+    const playerEl = document.getElementById("mainPlayer");
+    const centerBtnEl = document.getElementById("centerPlayBtn");
+
+    function updateCenterPlayIcon() {
+      if (!playerEl) return;
+      centerBtnEl.textContent = playerEl.paused ? "▶" : "⏸";
+    }
+
+    function toggleCenterPlayback() {
+      if (!playerEl || playerEl.classList.contains("hidden")) return;
+      if (playerEl.paused) {
+        playerEl.play().catch(() => {});
+      } else {
+        playerEl.pause();
+      }
+      updateCenterPlayIcon();
+    }
+
+    playerEl.addEventListener("play", updateCenterPlayIcon);
+    playerEl.addEventListener("pause", updateCenterPlayIcon);
+    playerEl.addEventListener("ended", updateCenterPlayIcon);
+
+    function setScreenMode(mode) {
+      const box = document.getElementById("playerBox");
+      box.classList.remove("stage-compact", "stage-normal", "stage-large");
+      if (mode === "compact") box.classList.add("stage-compact");
+      else if (mode === "large") box.classList.add("stage-large");
+      else box.classList.add("stage-normal");
+    }
+
+    function formatTitle(filename) {
+      return filename
+        .replace(/\.(mp4|webm|mov|m4v)$/i, "")
+        .replace(/[-_]+/g, " ")
+        .replace(/\b\w/g, c => c.toUpperCase());
+    }
+
+    async function fetchFolderVideos(path = "") {
+      const endpoint = path
+        ? `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/${path}`
+        : `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents`;
+      const res = await fetch(endpoint);
+      if (!res.ok) return [];
+      const files = await res.json();
+      if (!Array.isArray(files)) return [];
+      return files
+        .filter(f => f.type === "file" && /\.(mp4|webm|mov)$/i.test(f.name))
+        .map(f => ({
+          name: f.name,
+          url: path ? `${path}/${f.name}` : f.name
+        }));
+    }
+
+    async function syncStudioFeed() {
+      const statusEl = document.getElementById("syncStatus");
+      let metaByFile = {};
+
+      try {
+        const r = await fetch("videos.json?t=" + Date.now());
+        if (r.ok) {
+          const data = await r.json();
+          if (Array.isArray(data)) {
+            data.forEach(item => {
+              if (item.file) metaByFile[item.file.toLowerCase()] = item;
+            });
+          }
+        }
+      } catch (_) {}
+
+      try {
+        const [rootVideos, subVideos] = await Promise.all([
+          fetchFolderVideos(""),
+          fetchFolderVideos("videos")
+        ]);
+
+        const seen = new Set();
+        const combined = [...rootVideos, ...subVideos].filter(v => {
+          const key = v.name.toLowerCase();
+          if (seen.has(key)) return false;
+          seen.add(key);
+          return true;
+        });
+
+        if (combined.length > 0) {
+          allItems = combined.map(f => {
+            const m = metaByFile[f.name.toLowerCase()] || {};
+            const fallback = defaultItems.find(d => d.file.toLowerCase() === f.name.toLowerCase());
+            return {
+              id: f.name,
+              file: f.name,
+              type: "video",
+              category: m.category || fallback?.category || "SherenVogue Upload",
+              date: m.date || fallback?.date || "15 December 2026",
+              duration: m.duration || fallback?.duration || "HD",
+              title: m.title || fallback?.title || formatTitle(f.name),
+              thumbnail: m.thumbnail || fallback?.thumbnail || DEFAULT_THUMB,
+              videoUrl: m.videoUrl || f.url,
+              fallbackUrl: m.fallbackUrl || fallback?.fallbackUrl || "",
+              fullText: m.fullText || fallback?.fullText || `${m.title || formatTitle(f.name)} — SherenVogue Official Studio.`
+            };
+          });
+
+          activeId = allItems[0].id;
+          statusEl.textContent = `● Live Synced (${allItems.length} video${allItems.length > 1 ? "s" : ""} found)`;
+          selectItem(activeId, false);
+          return;
+        }
+      } catch (_) {}
+
+      statusEl.textContent = "● SherenVogue Studio Ready";
+      selectItem(activeId, false);
+    }
+
+    function getStore() {
+      try { return JSON.parse(localStorage.getItem(STORE_KEY)) || {}; }
+      catch { return {}; }
+    }
+
+    function getPostStore(id) {
+      const s = getStore();
+      if (!s[id]) s[id] = { likes: 0, liked: false, comments: [], reviews: [] };
+      return s[id];
+    }
+
+    function savePostStore(id, data) {
+      const s = getStore();
+      s[id] = data;
+      localStorage.setItem(STORE_KEY, JSON.stringify(s));
+    }
+
+    function syncName() {
+      const saved = localStorage.getItem(NAME_KEY) || "";
+      if (saved) {
+        if (!document.getElementById("cName").value) document.getElementById("cName").value = saved;
+        if (!document.getElementById("rName").value) document.getElementById("rName").value = saved;
+        document.getElementById("savedNameLabel").textContent = `✓ Name Saved: ${saved}`;
+      }
+    }
+
+    function saveName(name) {
+      if (name && name.trim()) {
+        localStorage.setItem(NAME_KEY, name.trim());
+        syncName();
+      }
+    }
+
+    function toggleLike() {
+      const d = getPostStore(activeId);
+      d.liked = !d.liked;
+      d.likes = d.liked ? d.likes + 1 : Math.max(0, d.likes - 1);
+      savePostStore(activeId, d);
+      renderCommunity();
+    }
+
+    function addComment(e) {
+      e.preventDefault();
+      const name = document.getElementById("cName").value.trim();
+      const text = document.getElementById("cText").value.trim();
+      if (!name || !text) return;
+      saveName(name);
+      const d = getPostStore(activeId);
+      d.comments.unshift({ name, text, date: new Date().toLocaleDateString("en-GB") });
+      savePostStore(activeId, d);
+      document.getElementById("cText").value = "";
+      renderCommunity();
+    }
+
+    function addReview(e) {
+      e.preventDefault();
+      const name = document.getElementById("rName").value.trim();
+      const star = Number(document.getElementById("rStar").value);
+      const text = document.getElementById("rText").value.trim();
+      if (!name || !text) return;
+      saveName(name);
+      const d = getPostStore(activeId);
+      d.reviews.unshift({ name, star, text, date: new Date().toLocaleDateString("en-GB") });
+      savePostStore(activeId, d);
+      document.getElementById("rText").value = "";
+      renderCommunity();
+    }
+
+    function renderCommunity() {
+      const d = getPostStore(activeId);
+      document.getElementById("likeCount").textContent = d.likes;
+      document.getElementById("likeIcon").textContent = d.liked ? "❤️" : "🤍";
+
+      document.getElementById("commentCount").textContent = d.comments.length;
+      const cBox = document.getElementById("commentsBox");
+      cBox.innerHTML = d.comments.length ? "" : `<p class="text-xs text-zinc-500">এখনো কোনো কমেন্ট নেই।</p>`;
+      d.comments.forEach(c => {
+        cBox.innerHTML += `
+          <div class="bg-zinc-950/70 border border-zinc-800 p-3 rounded-xl">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-bold text-white">${c.name}</span>
+              <span class="text-[10px] text-zinc-500">${c.date}</span>
+            </div>
+            <p class="text-xs text-zinc-300 mt-1">${c.text}</p>
+          </div>`;
+      });
+
+      const total = d.reviews.length;
+      const avg = total ? (d.reviews.reduce((a, b) => a + b.star, 0) / total).toFixed(1) : "5.0";
+      document.getElementById("reviewCount").textContent = total;
+      document.getElementById("bigRevCount").textContent = total;
+      document.getElementById("avgRating").textContent = avg;
+      document.getElementById("bigAvgRating").textContent = `${avg} ★`;
+
+      const rBox = document.getElementById("reviewsBox");
+      rBox.innerHTML = total ? "" : `<p class="text-xs text-zinc-500">এখনো কোনো রিভিউ নেই।</p>`;
+      d.reviews.forEach(r => {
+        rBox.innerHTML += `
+          <div class="bg-zinc-900 border border-zinc-800 p-3 rounded-xl">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-bold text-white">${r.name}</span>
+              <span class="text-[#d4af37]">${"★".repeat(r.star)}${"☆".repeat(5 - r.star)}</span>
+            </div>
+            <p class="text-xs text-zinc-300 mt-1">${r.text}</p>
+          </div>`;
+      });
+    }
+
+    function selectItem(id, scroll = true) {
+      const item = allItems.find(x => x.id === id) || allItems[0];
+      if (!item) return;
+      activeId = item.id;
+
+      const img = document.getElementById("mainCoverImg");
+      img.classList.add("hidden");
+      playerEl.classList.remove("hidden");
+      centerBtnEl.classList.remove("hidden");
+      playerEl.poster = item.thumbnail;
+      playerEl.src = item.videoUrl;
+      playerEl.onerror = () => {
+        if (item.fallbackUrl && playerEl.src !== item.fallbackUrl) {
+          playerEl.src = item.fallbackUrl;
+        }
+      };
+      updateCenterPlayIcon();
+
+      document.getElementById("activeCategory").textContent = item.category;
+      document.getElementById("activeDate").textContent = item.date;
+      document.getElementById("activeTitle").textContent = item.title;
+      document.getElementById("activeStory").textContent = item.fullText;
+
+      syncName();
+      renderCommunity();
+      renderPlaylists();
+      if (scroll) document.getElementById("readerSection").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function playNext() {
+      const idx = allItems.findIndex(x => x.id === activeId);
+      selectItem(allItems[(idx + 1) % allItems.length].id, true);
+    }
+
+    function goFullscreen() {
+      if (playerEl.requestFullscreen) playerEl.requestFullscreen().catch(() => {});
+      else if (playerEl.webkitEnterFullscreen) playerEl.webkitEnterFullscreen();
+    }
+
+    function renderPlaylists() {
+      const q = (document.getElementById("searchInput").value || "").toLowerCase().trim();
+      const list = q
+        ? allItems.filter(x => x.title.toLowerCase().includes(q) || x.category.toLowerCase().includes(q) || x.fullText.toLowerCase().includes(q))
+        : allItems;
+
+      document.getElementById("totalBadge").textContent = `${list.length} items`;
+      const side = document.getElementById("sidePlaylist");
+      const strip = document.getElementById("lineupStrip");
+      side.innerHTML = "";
+      strip.innerHTML = "";
+
+      list.forEach(item => {
+        const cur = item.id === activeId;
+
+        side.innerHTML += `
+          <button type="button" onclick="selectItem('${item.id}', true)" class="flex gap-3 text-left p-2 rounded-xl border transition ${cur ? "bg-zinc-800 border-[#d4af37]" : "bg-zinc-950/50 border-zinc-800 hover:border-zinc-700"}">
+            <img src="${item.thumbnail}" class="w-24 aspect-video rounded-lg object-cover sv-vivid shrink-0" />
+            <div class="overflow-hidden">
+              <p class="text-xs font-bold line-clamp-2 ${cur ? "text-[#d4af37]" : "text-white"}">${item.title}</p>
+              <span class="text-[10px] text-zinc-400 block mt-1">${item.date}</span>
+            </div>
+          </button>`;
+
+        strip.innerHTML += `
+          <button type="button" onclick="selectItem('${item.id}', false)" class="w-36 shrink-0 text-left rounded-xl overflow-hidden border transition ${cur ? "border-[#d4af37] bg-zinc-800" : "border-zinc-800 bg-zinc-900/70"}">
+            <img src="${item.thumbnail}" class="w-full aspect-video object-cover sv-vivid" />
+            <p class="p-2 text-[11px] font-bold line-clamp-1 ${cur ? "text-[#d4af37]" : "text-white"}">${item.title}</p>
+          </button>`;
+      });
+    }
+
+    syncStudioFeed();
+  </script>
+</body>
+</html>
