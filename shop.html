@@ -165,7 +165,7 @@
       The Art Of Luxury
     </p>
     <p class="text-[10px] text-neutral-300 mt-1 tracking-wider">
-      Support: 
+      Support:
       <a href="javascript:void(0)" onclick="openDirectGmail()" class="inline-block bg-amber-500/20 text-amber-300 border border-amber-400/50 px-3 py-0.5 rounded-full font-semibold hover:bg-amber-400 hover:text-neutral-950 transition-all cursor-pointer">
         hello@sherenvogue.com
       </a>
@@ -175,10 +175,13 @@
   <!-- Main Clean Header / Navigation -->
   <nav class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-gray-100 px-4 md:px-12 py-3">
     <div class="max-w-7xl mx-auto flex items-center justify-between gap-4">
-      
+
       <div class="hidden md:flex gap-7 items-center">
         <a href="javascript:void(0)" onclick="showPage('shop'); filterCategory('all');" class="text-[11px] uppercase tracking-widest font-medium hover:text-amber-600 transition-colors">
           Collections
+        </a>
+        <a href="javascript:void(0)" onclick="showPage('shop'); filterCategory('womenswear');" class="text-[11px] uppercase tracking-widest font-medium hover:text-amber-600 transition-colors">
+          Dresses
         </a>
         <a href="javascript:void(0)" onclick="showPage('shop'); filterCategory('bags');" class="text-[11px] uppercase tracking-widest font-medium hover:text-amber-600 transition-colors">
           Luxury Bags
@@ -224,7 +227,7 @@
     <div class="max-w-5xl mx-auto flex items-center justify-between">
       <div class="flex items-center gap-2">
         <span class="w-1.5 h-1.5 rounded-full bg-emerald-600 animate-pulse"></span>
-        <span class="text-[10px] uppercase tracking-[0.25em] font-semibold text-neutral-700">Maison Runway & Films</span>
+        <span class="text-[10px] uppercase tracking-[0.25em] font-semibold text-neutral-700">Maison Runway &amp; Films</span>
       </div>
       <a href="videos.html" class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white border border-emerald-700/30 text-emerald-800 hover:bg-emerald-800 hover:text-white transition-all shadow-2xs group">
         <i data-lucide="play" class="w-3 h-3 stroke-[1.5] text-emerald-700 group-hover:text-white transition-colors"></i>
@@ -309,7 +312,7 @@
 
         <section class="my-10 md:my-12">
           <div class="flex justify-between items-center mb-5">
-            <h2 class="text-[10px] md:text-xs uppercase tracking-[0.3em] font-bold text-neutral-900">Featured & Latest Arrivals (Swipe)</h2>
+            <h2 class="text-[10px] md:text-xs uppercase tracking-[0.3em] font-bold text-neutral-900">Featured &amp; Latest Arrivals (Swipe)</h2>
             <button type="button" onclick="showPage('shop')" class="text-[9px] md:text-[10px] uppercase tracking-widest font-bold text-amber-600 border-b border-amber-600 pb-0.5">See All</button>
           </div>
           <div id="featured-products" class="flex gap-4 overflow-x-auto no-scrollbar pb-4 snap-x"></div>
@@ -330,6 +333,7 @@
         </div>
         <div id="category-filters" class="flex justify-center gap-3 md:gap-5 flex-wrap mt-2 px-4">
           <button type="button" onclick="filterCategory('all')" id="filter-all" class="text-[9px] md:text-[10px] uppercase tracking-[0.2em] font-bold pb-1 border-b-2 border-amber-600 text-amber-600">Everything</button>
+          <button type="button" onclick="filterCategory('womenswear')" id="filter-womenswear" class="text-[9px] md:text-[10px] uppercase tracking-[0.2em] font-bold pb-1 border-b-2 border-transparent text-gray-400">Dresses</button>
           <button type="button" onclick="filterCategory('bags')" id="filter-bags" class="text-[9px] md:text-[10px] uppercase tracking-[0.2em] font-bold pb-1 border-b-2 border-transparent text-gray-400">Luxury Bags</button>
           <button type="button" onclick="filterCategory('watches')" id="filter-watches" class="text-[9px] md:text-[10px] uppercase tracking-[0.2em] font-bold pb-1 border-b-2 border-transparent text-gray-400">Timepieces</button>
           <button type="button" onclick="filterCategory('accessories')" id="filter-accessories" class="text-[9px] md:text-[10px] uppercase tracking-[0.2em] font-bold pb-1 border-b-2 border-transparent text-gray-400">Accessories</button>
@@ -368,29 +372,29 @@
         <h1 class="font-display text-2xl md:text-3xl mb-2 font-bold text-center text-neutral-900">Maison Shipping</h1>
         <p class="text-[9px] md:text-[10px] text-gray-400 uppercase tracking-widest text-center mb-6 md:mb-8">Complete your luxury procurement order</p>
 
-        <form id="checkout-form" onsubmit="processCheckout(event)" class="bg-white rounded-2xl border border-gray-100 p-5 md:p-6 space-y-4 md:space-y-5 shadow-sm">
+        <form id="checkout-form" autocomplete="on" onsubmit="processCheckout(event)" class="bg-white rounded-2xl border border-gray-100 p-5 md:p-6 space-y-4 md:space-y-5 shadow-sm">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label class="block text-[9px] uppercase tracking-widest text-gray-400 mb-1.5 font-bold">Gmail / Email Address</label>
-              <input type="email" id="cust-email" required placeholder="yourname@gmail.com" class="w-full border border-gray-200 rounded-xl px-4 py-2.5 md:py-3 text-sm focus:outline-none focus:border-amber-600 bg-stone-50/50">
+              <label for="cust-email" class="block text-[9px] uppercase tracking-widest text-gray-400 mb-1.5 font-bold">Gmail / Email Address</label>
+              <input type="email" id="cust-email" name="email" autocomplete="email" required placeholder="yourname@gmail.com" class="w-full border border-gray-200 rounded-xl px-4 py-2.5 md:py-3 text-sm focus:outline-none focus:border-amber-600 bg-stone-50/50">
             </div>
             <div>
-              <label class="block text-[9px] uppercase tracking-widest text-gray-400 mb-1.5 font-bold">Full Name</label>
-              <input type="text" id="cust-name" required placeholder="Enter full name" class="w-full border border-gray-200 rounded-xl px-4 py-2.5 md:py-3 text-sm focus:outline-none focus:border-amber-600 bg-stone-50/50">
+              <label for="cust-name" class="block text-[9px] uppercase tracking-widest text-gray-400 mb-1.5 font-bold">Full Name</label>
+              <input type="text" id="cust-name" name="name" autocomplete="name" required placeholder="Enter full name" class="w-full border border-gray-200 rounded-xl px-4 py-2.5 md:py-3 text-sm focus:outline-none focus:border-amber-600 bg-stone-50/50">
             </div>
           </div>
           <div>
-            <label class="block text-[9px] uppercase tracking-widest text-gray-400 mb-1.5 font-bold">Full Custom Delivery Address</label>
-            <textarea id="cust-address" required rows="3" placeholder="Write your full delivery address in your own words..." class="w-full border border-gray-200 rounded-xl px-4 py-2.5 md:py-3 text-sm focus:outline-none focus:border-amber-600 bg-stone-50/50"></textarea>
+            <label for="cust-address" class="block text-[9px] uppercase tracking-widest text-gray-400 mb-1.5 font-bold">Full Custom Delivery Address</label>
+            <textarea id="cust-address" name="street-address" autocomplete="street-address" required rows="3" placeholder="Write your full delivery address in your own words..." class="w-full border border-gray-200 rounded-xl px-4 py-2.5 md:py-3 text-sm focus:outline-none focus:border-amber-600 bg-stone-50/50"></textarea>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label class="block text-[9px] uppercase tracking-widest text-gray-400 mb-1.5 font-bold">Phone Number</label>
-              <input type="tel" id="cust-phone" required placeholder="017XXXXXXXX" class="w-full border border-gray-200 rounded-xl px-4 py-2.5 md:py-3 text-sm focus:outline-none focus:border-amber-600 bg-stone-50/50">
+              <label for="cust-phone" class="block text-[9px] uppercase tracking-widest text-gray-400 mb-1.5 font-bold">Phone Number</label>
+              <input type="tel" id="cust-phone" name="tel" autocomplete="tel" inputmode="tel" required placeholder="017XXXXXXXX" class="w-full border border-gray-200 rounded-xl px-4 py-2.5 md:py-3 text-sm focus:outline-none focus:border-amber-600 bg-stone-50/50">
             </div>
             <div>
-              <label class="block text-[9px] uppercase tracking-widest text-gray-400 mb-1.5 font-bold">Preferred Payment Method</label>
-              <select id="cust-payment" class="w-full border border-gray-200 rounded-xl px-4 py-2.5 md:py-3 text-sm focus:outline-none focus:border-amber-600 bg-white font-medium">
+              <label for="cust-payment" class="block text-[9px] uppercase tracking-widest text-gray-400 mb-1.5 font-bold">Preferred Payment Method</label>
+              <select id="cust-payment" name="payment-method" class="w-full border border-gray-200 rounded-xl px-4 py-2.5 md:py-3 text-sm focus:outline-none focus:border-amber-600 bg-white font-medium">
                 <option value="Cash On Delivery (COD)">Cash On Delivery (COD)</option>
                 <option value="bKash / Nagad / Rocket">Mobile Banking (bKash / Nagad)</option>
                 <option value="Visa / Mastercard / Amex">Credit or Debit Card</option>
@@ -489,50 +493,103 @@
       </div>
     </div>
     <div class="text-center pt-6 text-[8px] tracking-[0.25em] text-neutral-600 uppercase font-bold">
-      &copy; 2026 SHERENVOGUE. ALL RIGHTS RESERVED. FOUNDER & CEO: MD. RAFIUL ISLAM. SUPPORT: HELLO@SHERENVOGUE.COM
+      &copy; 2026 SHERENVOGUE. ALL RIGHTS RESERVED. FOUNDER &amp; CEO: MD. RAFIUL ISLAM. SUPPORT: HELLO@SHERENVOGUE.COM
     </div>
   </footer>
 
+  <!-- Fullscreen Lightbox Slider Viewer (বড় করে সোয়াইপ করে দেখার জন্য) -->
+  <div id="sv-lightbox" class="sv-lightbox-overlay" style="display: none;" onclick="if(event.target===this) closeLightbox()">
+    <button type="button" class="sv-lb-close" onclick="closeLightbox()" aria-label="Close Preview">&times;</button>
+    <div class="sv-lb-caption" id="sv-lb-caption">Live Preview</div>
+    <div class="sv-lb-stage">
+      <div id="sv-lb-track" class="sv-slide-track"></div>
+      <button type="button" class="sv-slide-nav prev" onclick="stepLightbox(-1)" aria-label="Previous Slide">&#8249;</button>
+      <button type="button" class="sv-slide-nav next" onclick="stepLightbox(1)" aria-label="Next Slide">&#8250;</button>
+    </div>
+    <div id="sv-lb-dots" class="sv-slide-dots" style="margin-top: 12px;"></div>
+    <p class="sv-lb-hint">Swipe left or right to inspect every angle &amp; shade</p>
+  </div>
+
   <!-- SherenVogue Bespoke Color, Full Dress Customization & Order Now Modal -->
-  <div id="sv-order-modal" class="sv-modal-overlay" style="display: none;">
+  <div id="sv-order-modal" class="sv-modal-overlay" style="display: none;" onclick="if(event.target===this) closeOrderModal()">
     <div class="sv-modal-box">
-      <button class="sv-close-btn" onclick="closeOrderModal()">&times;</button>
-      
+      <button type="button" class="sv-close-btn" onclick="closeOrderModal()" aria-label="Close">&times;</button>
+
       <div id="sv-checkout-form-view">
-        <div class="sv-modal-header">
-          <div class="sv-img-stage">
-            <img id="sv-modal-img" src="" alt="Product" class="sv-modal-thumb">
-          </div>
-          <div>
-            <span class="sv-brand-tag">SHERENVOGUE COUTURE</span>
-            <h3 id="sv-modal-title">Product Name</h3>
+        <!-- Product Header Title Bar -->
+        <div class="sv-modal-top-meta">
+          <span class="sv-brand-tag">SHERENVOGUE COUTURE</span>
+          <h3 id="sv-modal-title">Product Name</h3>
+          <div class="sv-top-price-row">
             <p id="sv-modal-price" class="sv-gold-text">৳ 0</p>
             <p class="sv-selected-meta">Selected Shade: <span id="sv-active-color-name" class="sv-gold-text">Original</span></p>
           </div>
         </div>
 
+        <!-- LARGE SWIPEABLE LIVE FABRIC COLOR PREVIEW SLIDER -->
+        <div class="sv-preview-wrapper">
+          <div class="sv-preview-stage">
+            <div id="sv-slide-track" class="sv-slide-track">
+              <!-- Slides rendered dynamically -->
+            </div>
+
+            <!-- Live Status Pill + Slide Counter -->
+            <div id="sv-preview-badge" class="sv-preview-badge">Original</div>
+            <div id="sv-slide-counter" class="sv-slide-counter">1 / 1</div>
+
+            <!-- Prev / Next Arrow Buttons -->
+            <button type="button" id="sv-prev-btn" class="sv-slide-nav prev" onclick="stepModalSlide(-1)" aria-label="Previous Image">&#8249;</button>
+            <button type="button" id="sv-next-btn" class="sv-slide-nav next" onclick="stepModalSlide(1)" aria-label="Next Image">&#8250;</button>
+
+            <!-- Bottom Overlay Tools: Fabric Focus Mode Toggle + Fullscreen Expand -->
+            <button type="button" id="sv-tint-mode-btn" class="sv-tint-mode-btn" onclick="toggleTintFocusMode()" style="display: none;" title="Toggle Dress Focus vs Full Tint">
+              Focus: Fabric
+            </button>
+            <button type="button" class="sv-zoom-btn" onclick="openLightbox()" title="Open Fullscreen Preview">
+              &#x26F6; Big View
+            </button>
+          </div>
+
+          <div id="sv-slide-dots" class="sv-slide-dots"></div>
+
+          <!-- Fabric & Active Shade Live Info Bar -->
+          <div class="sv-fabric-strip">
+            <div class="sv-fabric-chip">
+              <span id="sv-fabric-dot" class="sv-fabric-dot" style="background: #d4af37;"></span>
+              <span>Shade: <strong id="sv-fabric-shade-text">Original</strong></span>
+            </div>
+            <div class="sv-fabric-type">
+              Fabric: <strong id="sv-fabric-name-text">Premium Couture Fabric</strong>
+            </div>
+          </div>
+          <p class="sv-swipe-hint">&#8592; Swipe or tap &ldquo;Big View&rdquo; to slide &amp; zoom large preview &#8594;</p>
+        </div>
+
+        <!-- Hidden legacy thumbnail reference preserved for backward compatibility -->
+        <img id="sv-modal-img" src="" alt="" style="display:none;">
+
         <!-- Step A: Original First + 7 Luxury Couture Color Swatches -->
         <div class="sv-section">
-          <label>1. Select Edition / Couture Color (Live Preview):</label>
-          <div class="sv-color-options">
-            <button type="button" class="sv-original-pill active" onclick="selectProductColor(this, 'Original', 'none', true)">
+          <label>1. Select Edition / Couture Color (Live Fabric Preview):</label>
+          <div id="sv-color-options-container" class="sv-color-options">
+            <button type="button" class="sv-original-pill active" data-color="Original" onclick="selectProductColor(this, 'Original', 'none', true, '#d4af37')">
               Original
             </button>
-            <button type="button" class="sv-color-swatch" style="background: #800020;" title="Royal Maroon" onclick="selectProductColor(this, 'Royal Maroon', 'hue-rotate(315deg) saturate(1.45)', false)"></button>
-            <button type="button" class="sv-color-swatch" style="background: #0b4635;" title="Emerald Green" onclick="selectProductColor(this, 'Emerald Green', 'hue-rotate(115deg) saturate(1.35)', false)"></button>
-            <button type="button" class="sv-color-swatch" style="background: #102a5c;" title="Sapphire Blue" onclick="selectProductColor(this, 'Sapphire Blue', 'hue-rotate(205deg) saturate(1.4)', false)"></button>
-            <button type="button" class="sv-color-swatch" style="background: #c59b27;" title="Imperial Gold" onclick="selectProductColor(this, 'Imperial Gold', 'sepia(0.65) saturate(1.8) brightness(1.05)', false)"></button>
-            <button type="button" class="sv-color-swatch" style="background: #18181b;" title="Obsidian Black" onclick="selectProductColor(this, 'Obsidian Black', 'grayscale(1) contrast(1.35) brightness(0.65)', false)"></button>
-            <button type="button" class="sv-color-swatch" style="background: #b91c48;" title="Ruby Rose" onclick="selectProductColor(this, 'Ruby Rose', 'hue-rotate(335deg) saturate(1.6) brightness(1.05)', false)"></button>
-            <button type="button" class="sv-color-swatch" style="background: #e7d8c1;" title="Ivory Champagne" onclick="selectProductColor(this, 'Ivory Champagne', 'sepia(0.35) brightness(1.18) contrast(0.95)', false)"></button>
+            <button type="button" class="sv-color-swatch" data-color="Royal Maroon" style="background: #800020;" title="Royal Maroon" onclick="selectProductColor(this, 'Royal Maroon', 'hue-rotate(315deg) saturate(1.45)', false, '#800020')"></button>
+            <button type="button" class="sv-color-swatch" data-color="Emerald Green" style="background: #0b4635;" title="Emerald Green" onclick="selectProductColor(this, 'Emerald Green', 'hue-rotate(115deg) saturate(1.35)', false, '#0b4635')"></button>
+            <button type="button" class="sv-color-swatch" data-color="Sapphire Blue" style="background: #102a5c;" title="Sapphire Blue" onclick="selectProductColor(this, 'Sapphire Blue', 'hue-rotate(205deg) saturate(1.4)', false, '#102a5c')"></button>
+            <button type="button" class="sv-color-swatch" data-color="Imperial Gold" style="background: #c59b27;" title="Imperial Gold" onclick="selectProductColor(this, 'Imperial Gold', 'sepia(0.65) saturate(1.8) brightness(1.05)', false, '#c59b27')"></button>
+            <button type="button" class="sv-color-swatch" data-color="Obsidian Black" style="background: #18181b;" title="Obsidian Black" onclick="selectProductColor(this, 'Obsidian Black', 'grayscale(1) contrast(1.35) brightness(0.65)', false, '#18181b')"></button>
+            <button type="button" class="sv-color-swatch" data-color="Ruby Rose" style="background: #b91c48;" title="Ruby Rose" onclick="selectProductColor(this, 'Ruby Rose', 'hue-rotate(335deg) saturate(1.6) brightness(1.05)', false, '#b91c48')"></button>
+            <button type="button" class="sv-color-swatch" data-color="Ivory Champagne" style="background: #e7d8c1;" title="Ivory Champagne" onclick="selectProductColor(this, 'Ivory Champagne', 'sepia(0.35) brightness(1.18) contrast(0.95)', false, '#e7d8c1')"></button>
           </div>
-          <p style="font-size: 10px; color: #9ca3af; margin-top: 6px;">* Selecting a custom color opens bespoke dress tailoring measurements below.</p>
+          <p id="sv-color-note" style="font-size: 10px; color: #9ca3af; margin-top: 6px;">* Selecting a custom color shows a live fabric color preview above &amp; opens bespoke dress tailoring measurements below.</p>
         </div>
 
         <!-- Step B: Full Bespoke Dress Customization & Body Measurements Panel -->
         <div id="sv-body-measurement-panel" class="sv-measurement-panel" style="display: none;">
           <div class="sv-measure-header">
-            <span>BESPOKE DRESS TAILORING & MEASUREMENTS</span>
+            <span>BESPOKE DRESS TAILORING &amp; MEASUREMENTS</span>
             <span class="sv-badge-tailor">Custom Atelier</span>
           </div>
           <p class="sv-measure-note">Enter your exact body measurements in inches so our Maison master tailors can craft your custom dress:</p>
@@ -562,7 +619,7 @@
               <input type="text" id="sv-m-full-length" class="sv-input sv-m-input" placeholder="e.g. 44 or 54">
             </div>
             <div style="grid-column: span 2;">
-              <span class="sv-field-sub">Neckline, Dupatta & Custom Design Notes</span>
+              <span class="sv-field-sub">Neckline, Dupatta &amp; Custom Design Notes</span>
               <input type="text" id="sv-m-length" class="sv-input sv-m-input" placeholder="e.g. Boat neck, heavy embroidered dupatta, custom fit...">
             </div>
           </div>
@@ -574,7 +631,7 @@
             <label>2. Select Standard Size:</label>
             <span class="sv-size-guide-toggle" onclick="toggleSizeChart()">Size Guide</span>
           </div>
-          
+
           <div id="sv-size-chart" class="sv-size-chart-box" style="display: none;">
             <table>
               <tr><th>Size</th><th>Chest (in)</th><th>Waist (in)</th><th>Length (in)</th></tr>
@@ -594,35 +651,41 @@
           </div>
         </div>
 
-        <!-- Step D: Gmail First, Then Name, Mobile & Custom Address -->
-        <div class="sv-section">
-          <label>3. Client Contact & Delivery Address:</label>
-          <input type="email" id="sv-cust-email" class="sv-input" placeholder="Gmail / Email Address *" required>
-          <input type="text" id="sv-cust-name" class="sv-input" placeholder="Full Name *" required>
-          <input type="tel" id="sv-cust-phone" class="sv-input" placeholder="Mobile / WhatsApp Number (e.g. 017XXXXXXXX) *" required>
-          <input type="text" id="sv-cust-city" class="sv-input" placeholder="City / District (e.g. Dhaka, Bogura) *" required>
-          <select id="sv-delivery-zone" class="sv-input" onchange="updateTotal()">
-            <option value="80">Inside Dhaka Delivery (৳ 80)</option>
-            <option value="150">Outside Dhaka / Bogura & Nationwide (৳ 150)</option>
-          </select>
-          <textarea id="sv-cust-address" class="sv-input" rows="2" placeholder="Write your full delivery address in your own words (Area, Thana, District) *" required></textarea>
-        </div>
+        <!-- Step D: Browser & LocalStorage Auto-Fill Form (Gmail, Name, Mobile, City, Address) -->
+        <form id="sv-modal-autofill-form" autocomplete="on" onsubmit="event.preventDefault(); submitSherenOrder();">
+          <div class="sv-section">
+            <div class="sv-label-row" style="margin-bottom: 6px;">
+              <label style="margin-bottom: 0;">3. Client Contact &amp; Delivery Address:</label>
+              <button type="button" id="sv-clear-saved-btn" class="sv-clear-saved-btn" onclick="clearSavedCustomerInfo()" style="display: none;">Clear Saved</button>
+            </div>
+            <p id="sv-autofill-hint" class="sv-autofill-hint" style="display: none;">&#10003; Saved name &amp; address auto-filled for you.</p>
+            <input type="email" id="sv-cust-email" name="email" autocomplete="email" class="sv-input" placeholder="Gmail / Email Address *" required>
+            <input type="text" id="sv-cust-name" name="name" autocomplete="name" class="sv-input" placeholder="Full Name *" required>
+            <input type="tel" id="sv-cust-phone" name="tel" autocomplete="tel" inputmode="tel" class="sv-input" placeholder="Mobile / WhatsApp Number (e.g. 017XXXXXXXX) *" required>
+            <input type="text" id="sv-cust-city" name="city" autocomplete="address-level2" class="sv-input" placeholder="City / District (e.g. Dhaka, Bogura) *" required>
+            <select id="sv-delivery-zone" name="deliveryZone" class="sv-input" onchange="window.__svManualZone=true; updateTotal(); saveLiveCustomerField('deliveryZone', this.value);">
+              <option value="80">Inside Dhaka Delivery (৳ 80)</option>
+              <option value="150">Outside Dhaka / Bogura &amp; Nationwide (৳ 150)</option>
+            </select>
+            <textarea id="sv-cust-address" name="street-address" autocomplete="street-address" class="sv-input" rows="2" placeholder="Write your full delivery address in your own words (Area, Thana, District) *" required></textarea>
+          </div>
 
-        <div class="sv-section">
-          <label>4. Payment Method:</label>
-          <select id="sv-payment-method" class="sv-input">
-            <option value="Cash on Delivery">Cash on Delivery (COD)</option>
-            <option value="bKash / Nagad">bKash / Nagad Advance</option>
-          </select>
-        </div>
+          <div class="sv-section">
+            <label for="sv-payment-method">4. Payment Method:</label>
+            <select id="sv-payment-method" name="paymentMethod" class="sv-input">
+              <option value="Cash on Delivery">Cash on Delivery (COD)</option>
+              <option value="bKash / Nagad">bKash / Nagad Advance</option>
+            </select>
+          </div>
 
-        <div class="sv-summary-box">
-          <div class="sv-summary-row"><span>Product Price:</span><span id="sv-sub-price">৳ 0</span></div>
-          <div class="sv-summary-row"><span>Delivery Charge:</span><span id="sv-del-price">৳ 80</span></div>
-          <div class="sv-summary-row sv-total-row"><span>Total Payable:</span><span id="sv-total-price" class="sv-gold-text">৳ 0</span></div>
-        </div>
+          <div class="sv-summary-box">
+            <div class="sv-summary-row"><span>Product Price:</span><span id="sv-sub-price">৳ 0</span></div>
+            <div class="sv-summary-row"><span>Delivery Charge:</span><span id="sv-del-price">৳ 80</span></div>
+            <div class="sv-summary-row sv-total-row"><span>Total Payable:</span><span id="sv-total-price" class="sv-gold-text">৳ 0</span></div>
+          </div>
 
-        <button type="button" id="sv-modal-submit-btn" class="sv-confirm-btn" onclick="submitSherenOrder()">CONFIRM & SEND ORDER</button>
+          <button type="submit" id="sv-modal-submit-btn" class="sv-confirm-btn">CONFIRM &amp; SEND ORDER</button>
+        </form>
       </div>
 
       <!-- Receipt View -->
@@ -630,15 +693,16 @@
         <div class="sv-check-icon">✓</div>
         <span class="sv-brand-tag">ORDER CONFIRMED</span>
         <h3 style="margin: 8px 0; color: #fff;">Thank You, <span id="rec-name"></span>!</h3>
-        <p style="color: #aaa; font-size: 13px;">Your order details & custom measurements have been sent to Maison SherenVogue.</p>
-        
+        <p style="color: #aaa; font-size: 13px;">Your order details &amp; custom measurements have been sent to Maison SherenVogue.</p>
+
         <div class="sv-receipt-card">
           <p><strong>Order ID:</strong> <span id="rec-id" class="sv-gold-text"></span></p>
           <p><strong>Item:</strong> <span id="rec-item"></span></p>
-          <p><strong>Color & Size:</strong> <span id="rec-variant" class="sv-gold-text"></span></p>
+          <p><strong>Color &amp; Size:</strong> <span id="rec-variant" class="sv-gold-text"></span></p>
+          <p id="rec-fabric-row" style="display: none;"><strong>Fabric:</strong> <span id="rec-fabric" style="color: #e5e5e5;"></span></p>
           <p id="rec-measure-row" style="display: none;"><strong>Bespoke Measurements:</strong> <span id="rec-measurements" style="color: #e5e5e5;"></span></p>
           <p><strong>Total Amount:</strong> <span id="rec-total"></span></p>
-          <p><strong>Gmail & Phone:</strong> <span id="rec-contact"></span></p>
+          <p><strong>Gmail &amp; Phone:</strong> <span id="rec-contact"></span></p>
           <p><strong>Delivery Address:</strong> <span id="rec-address"></span></p>
         </div>
 
@@ -648,34 +712,303 @@
     </div>
   </div>
 
-  <!-- Modal Custom Styling -->
+  <!-- Modal, Preview Slider & Lightbox Custom Styling -->
   <style>
     .sv-modal-overlay {
       position: fixed; inset: 0; background: rgba(0, 0, 0, 0.88);
       backdrop-filter: blur(6px); z-index: 9999;
-      display: flex; align-items: center; justify-content: center; padding: 15px;
+      display: flex; align-items: center; justify-content: center; padding: 12px;
     }
     .sv-modal-box {
-      background: #0d0d0d; border: 1px solid #d4af37; border-radius: 12px;
-      width: 100%; max-width: 450px; max-height: 90vh; overflow-y: auto;
-      padding: 22px; position: relative; color: #f5f5f5;
-      font-family: 'Georgia', serif; box-shadow: 0 10px 40px rgba(212, 175, 55, 0.25);
+      background: #0d0d0d; border: 1px solid #d4af37; border-radius: 14px;
+      width: 100%; max-width: 500px; max-height: 92vh; overflow-y: auto;
+      padding: 20px; position: relative; color: #f5f5f5;
+      font-family: 'Georgia', serif; box-shadow: 0 12px 45px rgba(212, 175, 55, 0.25);
     }
     .sv-close-btn {
-      position: absolute; top: 12px; right: 15px; background: none; border: none;
-      color: #d4af37; font-size: 26px; cursor: pointer;
+      position: absolute; top: 10px; right: 14px; background: rgba(20,20,20,0.9);
+      border: 1px solid rgba(212,175,55,0.4); border-radius: 50%; width: 32px; height: 32px;
+      line-height: 28px; color: #d4af37; font-size: 22px; cursor: pointer; z-index: 10;
     }
-    .sv-modal-header { display: flex; gap: 14px; align-items: center; border-bottom: 1px solid #222; padding-bottom: 14px; margin-bottom: 15px; }
-    .sv-img-stage {
-      width: 78px; height: 96px; background: #0a0a0a; border-radius: 8px;
-      border: 1px solid #2c2c2c; overflow: hidden; flex-shrink: 0;
-      display: flex; align-items: center; justify-content: center;
+    .sv-modal-top-meta {
+      padding-right: 38px;
+      margin-bottom: 12px;
     }
-    .sv-modal-thumb { width: 100%; height: 100%; object-fit: cover; transition: filter 0.35s ease; }
+    .sv-modal-top-meta h3 {
+      margin: 4px 0 6px; font-size: 19px; color: #fff; line-height: 1.25;
+    }
+    .sv-top-price-row {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+    }
     .sv-brand-tag { font-size: 10px; letter-spacing: 2px; color: #d4af37; text-transform: uppercase; font-family: sans-serif; }
-    .sv-modal-header h3 { margin: 4px 0; font-size: 17px; color: #fff; }
     .sv-gold-text { color: #d4af37; font-weight: bold; }
-    .sv-selected-meta { font-size: 12px; color: #aaa; margin: 4px 0 0; font-family: sans-serif; }
+    .sv-selected-meta { font-size: 12px; color: #bbb; margin: 0; font-family: sans-serif; }
+
+    /* Large Swipeable Preview Slider */
+    .sv-preview-wrapper {
+      margin-bottom: 16px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid #222;
+      font-family: sans-serif;
+    }
+    .sv-preview-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      max-height: 410px;
+      background: #080809;
+      border-radius: 12px;
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      overflow: hidden;
+    }
+    .sv-slide-track {
+      display: flex;
+      width: 100%;
+      height: 100%;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-x pan-y;
+    }
+    .sv-slide-track::-webkit-scrollbar { display: none; }
+    .sv-slide {
+      flex: 0 0 100%;
+      width: 100%;
+      height: 100%;
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+      position: relative;
+      background: #080809;
+      overflow: hidden;
+    }
+    .sv-slide img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+      transition: filter 0.35s ease;
+    }
+    /* Smart fabric-only mask overlay so model face & background stay natural */
+    .sv-slide img.sv-tint-layer {
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.3s ease, filter 0.35s ease;
+      -webkit-mask-image: radial-gradient(ellipse 46% 39% at 50% 59%, rgba(0,0,0,1) 52%, rgba(0,0,0,0) 100%);
+      mask-image: radial-gradient(ellipse 46% 39% at 50% 59%, rgba(0,0,0,1) 52%, rgba(0,0,0,0) 100%);
+    }
+    .sv-slide.sv-has-focus-tint img.sv-tint-layer {
+      opacity: 1;
+    }
+    .sv-slide.sv-has-full-tint img.sv-base-img {
+      filter: var(--sv-active-filter, none);
+    }
+    .sv-preview-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(10, 10, 12, 0.8);
+      backdrop-filter: blur(4px);
+      color: #f3d27a;
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      z-index: 4;
+      pointer-events: none;
+    }
+    .sv-slide-counter {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: rgba(10, 10, 12, 0.78);
+      color: #fff;
+      border-radius: 999px;
+      padding: 4px 9px;
+      font-size: 10px;
+      font-weight: 700;
+      z-index: 4;
+      pointer-events: none;
+    }
+    .sv-slide-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(12, 12, 14, 0.78);
+      color: #f3d27a;
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      cursor: pointer;
+      font-size: 22px;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 5;
+      transition: background 0.2s ease;
+    }
+    .sv-slide-nav:hover { background: #d4af37; color: #000; }
+    .sv-slide-nav.prev { left: 8px; }
+    .sv-slide-nav.next { right: 8px; }
+    .sv-zoom-btn {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      background: rgba(10, 10, 12, 0.85);
+      color: #fff;
+      border: 1px solid rgba(212, 175, 55, 0.5);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      z-index: 5;
+      letter-spacing: 0.4px;
+    }
+    .sv-zoom-btn:hover { background: #d4af37; color: #000; }
+    .sv-tint-mode-btn {
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+      background: rgba(10, 10, 12, 0.85);
+      color: #f3d27a;
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      border-radius: 8px;
+      padding: 5px 9px;
+      font-size: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      z-index: 5;
+    }
+    .sv-slide-dots {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .sv-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #444;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+    .sv-dot.active {
+      width: 20px;
+      background: #d4af37;
+    }
+    .sv-fabric-strip {
+      margin-top: 10px;
+      background: #141416;
+      border: 1px solid #262626;
+      border-radius: 8px;
+      padding: 8px 11px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 11px;
+      color: #d4d4d4;
+    }
+    .sv-fabric-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .sv-fabric-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.4);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+    .sv-fabric-type {
+      color: #e8cf80;
+    }
+    .sv-swipe-hint {
+      text-align: center;
+      font-size: 10px;
+      color: #888;
+      margin: 6px 0 0;
+    }
+
+    /* Fullscreen Lightbox */
+    .sv-lightbox-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 10050;
+      background: rgba(0, 0, 0, 0.96);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      font-family: sans-serif;
+    }
+    .sv-lb-close {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid rgba(212,175,55,0.6);
+      background: rgba(20,20,20,0.9);
+      color: #d4af37;
+      font-size: 26px;
+      line-height: 36px;
+      cursor: pointer;
+      z-index: 20;
+    }
+    .sv-lb-caption {
+      color: #f3d27a;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .sv-lb-stage {
+      position: relative;
+      width: 100%;
+      max-width: 560px;
+      height: 75vh;
+      max-height: 760px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(212,175,55,0.45);
+      background: #050505;
+    }
+    .sv-lb-stage .sv-slide img {
+      object-fit: contain;
+      object-position: center;
+      background: #050505;
+    }
+    .sv-lb-stage .sv-slide img.sv-tint-layer {
+      background: transparent;
+    }
+    .sv-lb-hint {
+      color: #9ca3af;
+      font-size: 11px;
+      margin-top: 8px;
+      text-align: center;
+    }
+
+    /* Existing Modal Elements */
     .sv-color-options { display: flex; gap: 10px; align-items: center; margin-top: 8px; flex-wrap: wrap; }
     .sv-original-pill {
       padding: 6px 13px; border-radius: 20px; background: #161616;
@@ -711,6 +1044,14 @@
     .sv-section label { display: block; font-size: 11px; color: #bbb; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 1px; font-weight: 600; }
     .sv-label-row { display: flex; justify-content: space-between; align-items: center; }
     .sv-size-guide-toggle { font-size: 12px; color: #d4af37; text-decoration: underline; cursor: pointer; }
+    .sv-clear-saved-btn {
+      background: none; border: none; color: #9ca3af; font-size: 10px;
+      text-decoration: underline; cursor: pointer; padding: 0;
+    }
+    .sv-clear-saved-btn:hover { color: #f87171; }
+    .sv-autofill-hint {
+      font-size: 10px; color: #86efac; margin: 0 0 8px;
+    }
     .sv-size-chart-box { background: #161616; border: 1px solid #333; padding: 8px; border-radius: 6px; margin-bottom: 10px; font-size: 11px; }
     .sv-size-chart-box table { width: 100%; text-align: center; border-collapse: collapse; }
     .sv-size-chart-box th { color: #d4af37; border-bottom: 1px solid #333; padding: 4px; }
@@ -744,6 +1085,26 @@
     const WEB3FORMS_ACCESS_KEY = "140b2d00-51ed-40d4-bc25-72bbcf4d92a9";
     let products = [];
     let cart = JSON.parse(localStorage.getItem('sheren_cart') || '[]');
+
+    const DEFAULT_COLOR_PALETTE = [
+      { name: 'Original', hex: '#d4af37', filter: 'none', isOriginal: true },
+      { name: 'Royal Maroon', hex: '#800020', filter: 'hue-rotate(315deg) saturate(1.45)', isOriginal: false },
+      { name: 'Emerald Green', hex: '#0b4635', filter: 'hue-rotate(115deg) saturate(1.35)', isOriginal: false },
+      { name: 'Sapphire Blue', hex: '#102a5c', filter: 'hue-rotate(205deg) saturate(1.4)', isOriginal: false },
+      { name: 'Imperial Gold', hex: '#c59b27', filter: 'sepia(0.65) saturate(1.8) brightness(1.05)', isOriginal: false },
+      { name: 'Obsidian Black', hex: '#18181b', filter: 'grayscale(1) contrast(1.35) brightness(0.65)', isOriginal: false },
+      { name: 'Ruby Rose', hex: '#b91c48', filter: 'hue-rotate(335deg) saturate(1.6) brightness(1.05)', isOriginal: false },
+      { name: 'Ivory Champagne', hex: '#e7d8c1', filter: 'sepia(0.35) brightness(1.18) contrast(0.95)', isOriginal: false }
+    ];
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
 
     function openDirectGmail() {
       const to = "hello@sherenvogue.com";
@@ -789,9 +1150,12 @@
     }
 
     function getDisplayPrice(p) {
-      if (p.price && String(p.price).trim() !== '') return p.price;
+      const raw = p.price ?? p.amount ?? p.bdt ?? '';
+      const str = String(raw).trim();
+      if (str.startsWith('৳') || str.toUpperCase().includes('BDT')) return str;
       const num = getNumericPrice(p);
-      return '৳' + num.toLocaleString();
+      if (num > 0) return '৳' + num.toLocaleString();
+      return str || '৳0';
     }
 
     function findProductById(id) {
@@ -800,9 +1164,10 @@
 
     async function loadProducts() {
       try {
-        const response = await fetch('products.json', { cache: 'default' });
+        const response = await fetch(`products.json?v=${Date.now()}`, { cache: 'no-store' });
         if (!response.ok) throw new Error('products.json file not found');
-        products = await response.json();
+        const data = await response.json();
+        products = Array.isArray(data) ? data : (Array.isArray(data.products) ? data.products : []);
         initUI();
       } catch (error) {
         console.error('Error loading products:', error);
@@ -824,24 +1189,27 @@
       const featuredGrid = document.getElementById('featured-products');
       if (featuredGrid) {
         featuredGrid.innerHTML = products.map((p, idx) => {
-          const safeId = String(p.id ?? idx).replace(/'/g, "\\'");
+          const safeId = escapeHtml(p.id ?? idx);
+          const safeName = escapeHtml(p.name);
+          const safeCat = escapeHtml(p.category || 'Luxury');
+          const safeImg = escapeHtml(p.image || (p.images && p.images[0]) || 'logo1.png');
           return `
             <div class="product-card bg-white rounded-2xl border border-gray-100 p-3 shadow-sm min-w-[200px] md:min-w-[240px] w-[220px] md:w-[260px] flex-shrink-0 snap-start flex flex-col justify-between group">
               <div>
                 <a href="product.html?id=${encodeURIComponent(p.id)}" class="block w-full h-48 rounded-xl overflow-hidden bg-stone-100 mb-3">
-                  <img src="${p.image}" alt="${p.name}" loading="lazy" decoding="async" class="product-thumb w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500" />
+                  <img src="${safeImg}" alt="${safeName}" onerror="this.src='logo1.png'" loading="lazy" decoding="async" class="product-thumb w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500" />
                 </a>
-                <p class="text-[8px] uppercase tracking-[0.2em] text-amber-600 font-bold mb-0.5">${p.category || 'Luxury'}</p>
+                <p class="text-[8px] uppercase tracking-[0.2em] text-amber-600 font-bold mb-0.5">${safeCat}</p>
                 <a href="product.html?id=${encodeURIComponent(p.id)}" class="block">
-                  <h3 class="font-display text-xs font-bold text-neutral-900 truncate hover:text-amber-600 transition-colors">${p.name}</h3>
+                  <h3 class="font-display text-xs font-bold text-neutral-900 truncate hover:text-amber-600 transition-colors">${safeName}</h3>
                 </a>
-                <p class="text-xs font-bold text-gray-800 mt-1">${getDisplayPrice(p)}</p>
+                <p class="text-xs font-bold text-gray-800 mt-1">${escapeHtml(getDisplayPrice(p))}</p>
               </div>
               <div class="mt-3 flex gap-1.5">
-                <button type="button" onclick="openOrderModalById('${safeId}')" class="flex-1 bg-amber-600 text-white py-2 text-[9px] uppercase tracking-widest font-bold rounded-lg hover:bg-neutral-900 transition-all cursor-pointer">
+                <button type="button" data-order-id="${safeId}" onclick="openOrderModalById(this.dataset.orderId)" class="flex-1 bg-amber-600 text-white py-2 text-[9px] uppercase tracking-widest font-bold rounded-lg hover:bg-neutral-900 transition-all cursor-pointer">
                   Order Now
                 </button>
-                <button type="button" onclick="addToCart('${safeId}', this)" class="px-2.5 bg-neutral-900 text-white py-2 text-[9px] uppercase tracking-widest font-bold rounded-lg hover:bg-amber-600 transition-all cursor-pointer" title="Add To Bag">
+                <button type="button" data-cart-id="${safeId}" onclick="addToCart(this.dataset.cartId, this)" class="px-2.5 bg-neutral-900 text-white py-2 text-[9px] uppercase tracking-widest font-bold rounded-lg hover:bg-amber-600 transition-all cursor-pointer" title="Add To Bag">
                   + Bag
                 </button>
               </div>
@@ -861,7 +1229,8 @@
       msg.innerText = productName;
       toast.classList.remove('translate-y-20', 'opacity-0', 'pointer-events-none');
       toast.classList.add('translate-y-0', 'opacity-100');
-      setTimeout(() => {
+      clearTimeout(window.__svToastTimer);
+      window.__svToastTimer = setTimeout(() => {
         toast.classList.remove('translate-y-0', 'opacity-100');
         toast.classList.add('translate-y-20', 'opacity-0', 'pointer-events-none');
       }, 3000);
@@ -888,24 +1257,27 @@
         return;
       }
       shopContainer.innerHTML = items.map((p, idx) => {
-        const safeId = String(p.id ?? idx).replace(/'/g, "\\'");
+        const safeId = escapeHtml(p.id ?? idx);
+        const safeName = escapeHtml(p.name);
+        const safeCat = escapeHtml(p.category || 'Luxury');
+        const safeImg = escapeHtml(p.image || (p.images && p.images[0]) || 'logo1.png');
         return `
           <div class="product-card bg-white rounded-2xl border border-gray-100 p-3 shadow-sm group flex flex-col justify-between">
             <div>
               <a href="product.html?id=${encodeURIComponent(p.id)}" class="block w-full h-48 rounded-xl overflow-hidden bg-stone-100 mb-3">
-                  <img src="${p.image}" alt="${p.name}" loading="lazy" decoding="async" class="product-thumb w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500" />
+                <img src="${safeImg}" alt="${safeName}" onerror="this.src='logo1.png'" loading="lazy" decoding="async" class="product-thumb w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500" />
               </a>
-              <p class="text-[8px] uppercase tracking-[0.2em] text-amber-600 font-bold mb-0.5">${p.category || 'Luxury'}</p>
+              <p class="text-[8px] uppercase tracking-[0.2em] text-amber-600 font-bold mb-0.5">${safeCat}</p>
               <a href="product.html?id=${encodeURIComponent(p.id)}" class="block">
-                <h3 class="font-display text-xs font-bold text-neutral-900 truncate hover:text-amber-600 transition-colors">${p.name}</h3>
+                <h3 class="font-display text-xs font-bold text-neutral-900 truncate hover:text-amber-600 transition-colors">${safeName}</h3>
               </a>
-              <p class="text-xs font-bold text-gray-800 mt-1">${getDisplayPrice(p)}</p>
+              <p class="text-xs font-bold text-gray-800 mt-1">${escapeHtml(getDisplayPrice(p))}</p>
             </div>
             <div class="mt-3 flex gap-1.5">
-              <button type="button" onclick="openOrderModalById('${safeId}')" class="flex-1 bg-amber-600 text-white py-2 text-[9px] uppercase tracking-widest font-bold rounded-lg hover:bg-neutral-900 transition-all cursor-pointer">
+              <button type="button" data-order-id="${safeId}" onclick="openOrderModalById(this.dataset.orderId)" class="flex-1 bg-amber-600 text-white py-2 text-[9px] uppercase tracking-widest font-bold rounded-lg hover:bg-neutral-900 transition-all cursor-pointer">
                 Order Now
               </button>
-              <button type="button" onclick="addToCart('${safeId}', this)" class="px-2.5 bg-neutral-900 text-white py-2 text-[9px] uppercase tracking-widest font-bold rounded-lg hover:bg-amber-600 transition-all cursor-pointer" title="Add To Bag">
+              <button type="button" data-cart-id="${safeId}" onclick="addToCart(this.dataset.cartId, this)" class="px-2.5 bg-neutral-900 text-white py-2 text-[9px] uppercase tracking-widest font-bold rounded-lg hover:bg-amber-600 transition-all cursor-pointer" title="Add To Bag">
                 + Bag
               </button>
             </div>
@@ -916,10 +1288,14 @@
 
     function handleSearch(query) {
       const term = query.toLowerCase().trim();
-      const filtered = products.filter(p => 
-        (p.name && p.name.toLowerCase().includes(term)) || 
-        (p.category && p.category.toLowerCase().includes(term)) || 
-        (p.desc && p.desc.toLowerCase().includes(term))
+      const filtered = products.filter(p =>
+        (p.name && p.name.toLowerCase().includes(term)) ||
+        (p.category && p.category.toLowerCase().includes(term)) ||
+        (p.desc && p.desc.toLowerCase().includes(term)) ||
+        (p.description && p.description.toLowerCase().includes(term)) ||
+        (p.shortDescription && p.shortDescription.toLowerCase().includes(term)) ||
+        (p.history && p.history.toLowerCase().includes(term)) ||
+        (p.fabric && p.fabric.toLowerCase().includes(term))
       );
       renderShopProducts(filtered);
     }
@@ -934,8 +1310,17 @@
         activeBtn.classList.add('border-amber-600', 'text-amber-600');
         activeBtn.classList.remove('border-transparent', 'text-gray-400');
       }
-      if (cat === 'all') renderShopProducts(products);
-      else renderShopProducts(products.filter(p => p.category && p.category.toLowerCase().includes(cat.toLowerCase())));
+      if (cat === 'all') {
+        renderShopProducts(products);
+      } else if (cat === 'womenswear') {
+        renderShopProducts(products.filter(p =>
+          p.category && /(womenswear|dress|gown|couture|maxi|saree|lehenga)/i.test(p.category)
+        ));
+      } else {
+        renderShopProducts(products.filter(p =>
+          p.category && p.category.toLowerCase().includes(cat.toLowerCase())
+        ));
+      }
     }
 
     // SMOOTH FLY-TO-CART SIGNAL ANIMATION
@@ -1009,7 +1394,7 @@
       const p = findProductById(id);
       if (!p) return;
 
-      animateProductFlyToBag(btnElement, p.image, () => {
+      animateProductFlyToBag(btnElement, p.image || 'logo1.png', () => {
         cart = JSON.parse(localStorage.getItem('sheren_cart') || '[]');
         const existing = cart.find(item => String(item.id) === String(p.id) && item.name === p.name);
         if (existing) {
@@ -1061,10 +1446,10 @@
         return `
           <div class="flex items-center justify-between border-b border-gray-100 py-3 gap-3">
             <div class="flex items-center gap-3">
-              <img src="${item.image}" loading="lazy" class="w-12 h-12 rounded-lg object-cover bg-stone-50" alt="${item.name}">
+              <img src="${escapeHtml(item.image || 'logo1.png')}" onerror="this.src='logo1.png'" loading="lazy" class="w-12 h-12 rounded-lg object-cover bg-stone-50" alt="${escapeHtml(item.name)}">
               <div>
-                <h4 class="font-display text-xs font-bold text-neutral-900">${item.name}</h4>
-                <p class="text-[10px] text-gray-500">${getDisplayPrice(item)} × ${qty}</p>
+                <h4 class="font-display text-xs font-bold text-neutral-900">${escapeHtml(item.name)}</h4>
+                <p class="text-[10px] text-gray-500">${escapeHtml(getDisplayPrice(item))} × ${qty}</p>
               </div>
             </div>
             <div class="flex items-center gap-3 shrink-0">
@@ -1093,13 +1478,109 @@
       renderCart();
     }
 
+    // SMART AUTO-FILL HELPERS (localStorage + latest order history fallback)
+    function getSavedCustomerInfo() {
+      const saved = JSON.parse(localStorage.getItem('sheren_user_info') || '{}');
+      const orders = JSON.parse(localStorage.getItem('sheren_orders') || '[]');
+      const latestCustomer = (orders[0] && orders[0].customer) ? orders[0].customer : {};
+      return {
+        email: saved.email || latestCustomer.email || '',
+        name: saved.name || latestCustomer.name || '',
+        phone: saved.phone || latestCustomer.phone || '',
+        city: saved.city || latestCustomer.city || '',
+        address: saved.address || latestCustomer.address || '',
+        deliveryZone: saved.deliveryZone || ''
+      };
+    }
+
+    function saveLiveCustomerField(key, value) {
+      const current = JSON.parse(localStorage.getItem('sheren_user_info') || '{}');
+      current[key] = value;
+      localStorage.setItem('sheren_user_info', JSON.stringify(current));
+    }
+
+    function mergeSavedCustomerInfo(partial) {
+      const current = JSON.parse(localStorage.getItem('sheren_user_info') || '{}');
+      const merged = { ...current };
+      Object.keys(partial).forEach(k => {
+        if (partial[k] !== undefined && partial[k] !== null && String(partial[k]).trim() !== '') {
+          merged[k] = String(partial[k]).trim();
+        }
+      });
+      localStorage.setItem('sheren_user_info', JSON.stringify(merged));
+    }
+
+    function clearSavedCustomerInfo() {
+      localStorage.removeItem('sheren_user_info');
+      ['sv-cust-email', 'sv-cust-name', 'sv-cust-phone', 'sv-cust-city', 'sv-cust-address'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = '';
+      });
+      const hint = document.getElementById('sv-autofill-hint');
+      const clearBtn = document.getElementById('sv-clear-saved-btn');
+      if (hint) hint.style.display = 'none';
+      if (clearBtn) clearBtn.style.display = 'none';
+      showLuxuryToast('Saved address cleared.');
+    }
+
+    function autoSyncDeliveryZoneByCity(cityValue) {
+      if (window.__svManualZone) return;
+      const cityLower = (cityValue || '').toLowerCase().trim();
+      if (!cityLower) return;
+      const zoneEl = document.getElementById('sv-delivery-zone');
+      if (!zoneEl) return;
+      if (cityLower.includes('dhaka') && !cityLower.includes('outside')) {
+        zoneEl.value = '80';
+      } else if (cityLower.length >= 3) {
+        zoneEl.value = '150';
+      }
+      updateTotal();
+    }
+
+    function bindAutofillListeners() {
+      const modalFields = [
+        ['sv-cust-email', 'email'],
+        ['sv-cust-name', 'name'],
+        ['sv-cust-phone', 'phone'],
+        ['sv-cust-city', 'city'],
+        ['sv-cust-address', 'address']
+      ];
+      modalFields.forEach(([elId, key]) => {
+        const el = document.getElementById(elId);
+        if (!el || el.dataset.autofillBound) return;
+        el.dataset.autofillBound = 'true';
+        el.addEventListener('input', () => {
+          saveLiveCustomerField(key, el.value);
+          if (key === 'city') autoSyncDeliveryZoneByCity(el.value);
+        });
+        el.addEventListener('change', () => {
+          saveLiveCustomerField(key, el.value);
+          if (key === 'city') autoSyncDeliveryZoneByCity(el.value);
+        });
+      });
+
+      const checkoutFields = [
+        ['cust-email', 'email'],
+        ['cust-name', 'name'],
+        ['cust-phone', 'phone'],
+        ['cust-address', 'address']
+      ];
+      checkoutFields.forEach(([elId, key]) => {
+        const el = document.getElementById(elId);
+        if (!el || el.dataset.autofillBound) return;
+        el.dataset.autofillBound = 'true';
+        el.addEventListener('input', () => saveLiveCustomerField(key, el.value));
+        el.addEventListener('change', () => saveLiveCustomerField(key, el.value));
+      });
+    }
+
     // CHECKOUT PAGE SYSTEM
     function prepareCheckout() {
       cart = JSON.parse(localStorage.getItem('sheren_cart') || '[]');
       let grandTotal = cart.reduce((sum, item) => sum + (getNumericPrice(item) * (Number(item.qty) || 1)), 0);
       document.getElementById('checkout-total-price').innerText = '৳' + grandTotal.toLocaleString();
 
-      const savedInfo = JSON.parse(localStorage.getItem('sheren_user_info') || '{}');
+      const savedInfo = getSavedCustomerInfo();
       if (savedInfo.email) document.getElementById('cust-email').value = savedInfo.email;
       if (savedInfo.name) document.getElementById('cust-name').value = savedInfo.name;
       if (savedInfo.phone) document.getElementById('cust-phone').value = savedInfo.phone;
@@ -1125,7 +1606,7 @@
       const payment = document.getElementById('cust-payment').value;
 
       const userInfo = { email, name, phone, address };
-      localStorage.setItem('sheren_user_info', JSON.stringify(userInfo));
+      mergeSavedCustomerInfo(userInfo);
 
       const grandTotal = cart.reduce((sum, item) => sum + (getNumericPrice(item) * (Number(item.qty) || 1)), 0);
       const orderId = 'SV-' + Math.floor(100000 + Math.random() * 900000);
@@ -1183,14 +1664,14 @@
           const itemPrice = (getNumericPrice(i) || (orderTotal / itemQty)) * itemQty;
           return `
             <div class="flex justify-between text-xs py-1 border-b border-gray-50 text-gray-600 font-medium">
-              <span>${itemName} × ${itemQty}</span>
+              <span>${escapeHtml(itemName)} × ${itemQty}</span>
               <span>৳${itemPrice.toLocaleString()}</span>
             </div>
           `;
         }).join('');
 
         const isCancelled = order.status === 'Cancelled';
-        const statusBadge = isCancelled 
+        const statusBadge = isCancelled
           ? `<span class="bg-red-50 text-red-600 text-[8px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full border border-red-200">Cancelled</span>`
           : `<span class="bg-green-50 text-green-700 text-[8px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full border border-green-200">Processing</span>`;
 
@@ -1204,8 +1685,8 @@
           <div class="bg-white rounded-2xl border border-gray-100 p-5 shadow-sm space-y-3">
             <div class="flex flex-wrap justify-between items-center gap-2 border-b border-gray-100 pb-2.5">
               <div>
-                <span class="text-[11px] uppercase font-bold text-amber-600 tracking-widest">${orderId}</span>
-                <p class="text-[9px] text-gray-400">${orderDate}</p>
+                <span class="text-[11px] uppercase font-bold text-amber-600 tracking-widest">${escapeHtml(orderId)}</span>
+                <p class="text-[9px] text-gray-400">${escapeHtml(orderDate)}</p>
               </div>
               <div class="flex items-center gap-2">
                 ${statusBadge}
@@ -1217,7 +1698,7 @@
             </div>
             <div>${itemRows}</div>
             <div class="flex justify-between items-center pt-2 border-t border-gray-100">
-              <span class="text-[9px] uppercase font-bold text-gray-400">Payment: ${paymentMethod}</span>
+              <span class="text-[9px] uppercase font-bold text-gray-400">Payment: ${escapeHtml(paymentMethod)}</span>
               <span class="text-sm font-bold text-neutral-900">৳${orderTotal.toLocaleString()}</span>
             </div>
           </div>
@@ -1236,7 +1717,7 @@
         const order = orders[index];
         const orderId = order.orderId || 'SV-Unknown';
         const cust = order.customer || {};
-        const itemsText = Array.isArray(order.items) 
+        const itemsText = Array.isArray(order.items)
           ? order.items.map(i => `- ${i.name} (x${i.qty || 1})`).join('\n')
           : 'N/A';
 
@@ -1273,66 +1754,454 @@
       }
     }
 
-    // ORDER NOW MODAL LOGIC (Couture Color Preview + Full Dress Tailoring Measurements + Zoho Mail)
-    let currentProduct = { name: "", price: 0, baseImage: "" };
+    // ORDER NOW MODAL LOGIC (Big Swipeable Preview + Smart Fabric Color Sync + Auto-Fill + Tailoring)
+    let currentProduct = { name: "", price: 0, baseImage: "", fabric: "Premium Couture Fabric", raw: null };
     let selectedSize = "M";
     let selectedColor = "Original";
+    let selectedColorHex = "#d4af37";
+    let selectedCssFilter = "none";
     let isCustomColor = false;
+    let tintFocusMode = "fabric"; // 'fabric' = smart centered mask overlay | 'full' = full image filter
+    let modalSlides = [];
+    let currentModalSlideIndex = 0;
+    let currentLightboxSlideIndex = 0;
+    window.__svManualZone = false;
+
+    function getColorKeywords(colorName) {
+      const c = (colorName || '').toLowerCase();
+      if (c.includes('maroon') || c.includes('crimson') || c.includes('red') || c.includes('ruby')) {
+        return ['crimson', 'maroon', 'red', 'ruby'];
+      }
+      if (c.includes('emerald') || c.includes('green')) {
+        return ['emerald', 'green'];
+      }
+      if (c.includes('sapphire') || c.includes('navy') || c.includes('midnight') || c.includes('blue')) {
+        return ['sapphire', 'navy', 'midnight', 'blue'];
+      }
+      if (c.includes('ivory') || c.includes('champagne') || c.includes('cream')) {
+        return ['ivory', 'champagne', 'cream'];
+      }
+      if (c.includes('gold')) return ['gold'];
+      if (c.includes('black') || c.includes('obsidian')) return ['black', 'obsidian'];
+      return c.split(/\s+/).filter(w => w.length >= 3);
+    }
+
+    function normalizeSilkGownSeries(name) {
+      const lower = (name || '').toLowerCase();
+      const match = lower.match(/(silk gown\s*\d*|cowl-neck.*|resort cape.*|couture set.*)/);
+      return match ? match[1].trim() : '';
+    }
+
+    // Finds a real studio photo from product.variants OR matching sister dress series
+    function findRealVariantMatch(productObj, colorName) {
+      if (!productObj || !colorName || colorName === 'Original') return null;
+      const keywords = getColorKeywords(colorName);
+
+      // 1. Check explicit variants inside this product
+      if (Array.isArray(productObj.variants)) {
+        const direct = productObj.variants.find(v => {
+          const vc = (v.color || '').toLowerCase();
+          return vc && (vc === colorName.toLowerCase() || keywords.some(k => vc.includes(k)));
+        });
+        if (direct && direct.image) {
+          return { image: direct.image, label: direct.color || colorName, fabric: direct.fabric || productObj.fabric };
+        }
+      }
+
+      // 2. Check sibling products ONLY if they share the exact same dress series (e.g. "silk gown 1")
+      const baseSeries = normalizeSilkGownSeries(productObj.name);
+      if (baseSeries) {
+        const sibling = products.find(p => {
+          if (normalizeSilkGownSeries(p.name) !== baseSeries) return false;
+          const haystack = `${p.name || ''} ${(Array.isArray(p.variants) ? p.variants.map(v => v.color).join(' ') : '')}`.toLowerCase();
+          return keywords.some(k => haystack.includes(k));
+        });
+        if (sibling && sibling.image) {
+          return { image: sibling.image, label: colorName, fabric: sibling.fabric || productObj.fabric };
+        }
+      }
+
+      return null;
+    }
+
+    function buildModalSlides() {
+      const slides = [];
+      const raw = currentProduct.raw;
+      const baseImg = currentProduct.baseImage || 'logo1.png';
+      const realMatch = !isCustomColor ? null : findRealVariantMatch(raw, selectedColor);
+
+      // Slide 1: Active Live Preview (Real photo if found, else Smart Fabric Color Preview)
+      if (!isCustomColor) {
+        slides.push({
+          src: baseImg,
+          label: `Original • ${currentProduct.name}`,
+          filter: 'none',
+          isTinted: false,
+          isRealMatch: true
+        });
+      } else if (realMatch) {
+        slides.push({
+          src: realMatch.image,
+          label: `Real Photo • ${realMatch.label}`,
+          filter: 'none',
+          isTinted: false,
+          isRealMatch: true
+        });
+      } else {
+        slides.push({
+          src: baseImg,
+          label: `Live Fabric Preview • ${selectedColor}`,
+          filter: selectedCssFilter,
+          isTinted: true,
+          isRealMatch: false
+        });
+      }
+
+      // Slide 2: Original Unedited Reference Photo (easy swipe comparison when custom color is active)
+      if (isCustomColor) {
+        slides.push({
+          src: baseImg,
+          label: `Original Reference`,
+          filter: 'none',
+          isTinted: false,
+          isRealMatch: true
+        });
+      }
+
+      // Additional real gallery images from product.images and product.variants (deduplicated)
+      const seen = new Set(slides.map(s => s.src + '|' + s.isTinted));
+      const extras = [];
+      if (raw && Array.isArray(raw.images)) {
+        raw.images.forEach(img => extras.push({ src: img, label: `${currentProduct.name} • Gallery` }));
+      }
+      if (raw && Array.isArray(raw.variants)) {
+        raw.variants.forEach(v => {
+          if (v.image) extras.push({ src: v.image, label: `Real Photo • ${v.color || 'Variant'}` });
+        });
+      }
+
+      // Also include sister dress series color photos so users can swipe real colors big
+      const baseSeries = normalizeSilkGownSeries(currentProduct.name);
+      if (baseSeries) {
+        products.forEach(p => {
+          if (p.image && normalizeSilkGownSeries(p.name) === baseSeries) {
+            extras.push({ src: p.image, label: `${p.name}` });
+          }
+        });
+      }
+
+      extras.forEach(ex => {
+        const key = ex.src + '|false';
+        if (ex.src && !seen.has(key)) {
+          seen.add(key);
+          slides.push({ src: ex.src, label: ex.label, filter: 'none', isTinted: false, isRealMatch: true });
+        }
+      });
+
+      modalSlides = slides;
+      return realMatch;
+    }
+
+    function renderSlidesInto(trackId, dotsId, activeIndex, forLightbox = false) {
+      const track = document.getElementById(trackId);
+      const dots = document.getElementById(dotsId);
+      if (!track) return;
+
+      track.innerHTML = modalSlides.map((s) => {
+        const tintClass = s.isTinted
+          ? (tintFocusMode === 'fabric' ? 'sv-has-focus-tint' : 'sv-has-full-tint')
+          : '';
+        const filterStyle = s.isTinted ? `--sv-active-filter: ${s.filter};` : '';
+        return `
+          <div class="sv-slide ${tintClass}" style="${filterStyle}">
+            <img class="sv-base-img" src="${escapeHtml(s.src)}" alt="${escapeHtml(s.label)}" onerror="this.src='logo1.png'">
+            ${s.isTinted ? `<img class="sv-tint-layer" src="${escapeHtml(s.src)}" alt="" style="filter: ${escapeHtml(s.filter)};" onerror="this.src='logo1.png'">` : ''}
+          </div>
+        `;
+      }).join('');
+
+      if (dots) {
+        if (modalSlides.length <= 1) {
+          dots.innerHTML = '';
+        } else {
+          dots.innerHTML = modalSlides.map((_, idx) => `
+            <button type="button" class="sv-dot ${idx === activeIndex ? 'active' : ''}" onclick="${forLightbox ? 'goToLightboxSlide' : 'goToModalSlide'}(${idx})" aria-label="Slide ${idx + 1}"></button>
+          `).join('');
+        }
+      }
+
+      requestAnimationFrame(() => {
+        track.scrollTo({ left: activeIndex * track.clientWidth, behavior: 'auto' });
+      });
+    }
+
+    function updatePreviewUI(realMatch) {
+      const firstSlide = modalSlides[currentModalSlideIndex] || modalSlides[0];
+      const badge = document.getElementById('sv-preview-badge');
+      const counter = document.getElementById('sv-slide-counter');
+      const prevBtn = document.getElementById('sv-prev-btn');
+      const nextBtn = document.getElementById('sv-next-btn');
+      const tintBtn = document.getElementById('sv-tint-mode-btn');
+      const fabricDot = document.getElementById('sv-fabric-dot');
+      const fabricShadeText = document.getElementById('sv-fabric-shade-text');
+      const fabricNameText = document.getElementById('sv-fabric-name-text');
+      const activeColorNote = document.getElementById('sv-color-note');
+      const legacyImg = document.getElementById('sv-modal-img');
+
+      if (badge && firstSlide) badge.textContent = firstSlide.label;
+      if (counter) counter.textContent = `${currentModalSlideIndex + 1} / ${modalSlides.length}`;
+      if (prevBtn) prevBtn.style.display = modalSlides.length > 1 ? 'flex' : 'none';
+      if (nextBtn) nextBtn.style.display = modalSlides.length > 1 ? 'flex' : 'none';
+
+      const activeIsTinted = firstSlide && firstSlide.isTinted;
+      if (tintBtn) {
+        tintBtn.style.display = activeIsTinted ? 'block' : 'none';
+        tintBtn.textContent = tintFocusMode === 'fabric' ? 'Focus: Fabric' : 'Focus: Full Photo';
+      }
+
+      if (fabricDot) fabricDot.style.background = selectedColorHex;
+      if (fabricShadeText) fabricShadeText.textContent = selectedColor;
+      const fabricDisplay = (realMatch && realMatch.fabric) || currentProduct.fabric || 'Premium Couture Fabric';
+      if (fabricNameText) fabricNameText.textContent = fabricDisplay;
+
+      if (legacyImg && modalSlides[0]) {
+        legacyImg.src = modalSlides[0].src;
+        legacyImg.style.filter = modalSlides[0].isTinted ? modalSlides[0].filter : 'none';
+      }
+
+      if (activeColorNote) {
+        if (!isCustomColor) {
+          activeColorNote.textContent = '* Swipe left/right on the large preview above to explore all angles & real colors.';
+        } else if (realMatch) {
+          activeColorNote.textContent = `✓ Showing real studio fabric photo for ${selectedColor}. Custom measurements opened below.`;
+        } else {
+          activeColorNote.textContent = `* Showing smart live fabric preview for ${selectedColor}. Tap "Focus: Fabric / Full Photo" to adjust.`;
+        }
+      }
+    }
+
+    function refreshModalSlider(snapToFirst = true) {
+      const realMatch = buildModalSlides();
+      if (snapToFirst) currentModalSlideIndex = 0;
+      else currentModalSlideIndex = Math.min(currentModalSlideIndex, modalSlides.length - 1);
+      renderSlidesInto('sv-slide-track', 'sv-slide-dots', currentModalSlideIndex, false);
+      updatePreviewUI(realMatch);
+    }
+
+    function goToModalSlide(index) {
+      const track = document.getElementById('sv-slide-track');
+      if (!track || !modalSlides.length) return;
+      currentModalSlideIndex = Math.max(0, Math.min(index, modalSlides.length - 1));
+      track.scrollTo({ left: currentModalSlideIndex * track.clientWidth, behavior: 'smooth' });
+      syncModalSlideDotsAndMeta();
+    }
+
+    function stepModalSlide(delta) {
+      if (!modalSlides.length) return;
+      const next = (currentModalSlideIndex + delta + modalSlides.length) % modalSlides.length;
+      goToModalSlide(next);
+    }
+
+    function syncModalSlideDotsAndMeta() {
+      document.querySelectorAll('#sv-slide-dots .sv-dot').forEach((dot, idx) => {
+        dot.classList.toggle('active', idx === currentModalSlideIndex);
+      });
+      const slide = modalSlides[currentModalSlideIndex];
+      const badge = document.getElementById('sv-preview-badge');
+      const counter = document.getElementById('sv-slide-counter');
+      const tintBtn = document.getElementById('sv-tint-mode-btn');
+      if (badge && slide) badge.textContent = slide.label;
+      if (counter) counter.textContent = `${currentModalSlideIndex + 1} / ${modalSlides.length}`;
+      if (tintBtn) {
+        tintBtn.style.display = (slide && slide.isTinted) ? 'block' : 'none';
+      }
+    }
+
+    function toggleTintFocusMode() {
+      tintFocusMode = (tintFocusMode === 'fabric') ? 'full' : 'fabric';
+      refreshModalSlider(false);
+    }
+
+    // Fullscreen Lightbox Controls
+    function openLightbox() {
+      const lb = document.getElementById('sv-lightbox');
+      if (!lb || !modalSlides.length) return;
+      currentLightboxSlideIndex = currentModalSlideIndex;
+      renderSlidesInto('sv-lb-track', 'sv-lb-dots', currentLightboxSlideIndex, true);
+      const caption = document.getElementById('sv-lb-caption');
+      if (caption && modalSlides[currentLightboxSlideIndex]) {
+        caption.textContent = modalSlides[currentLightboxSlideIndex].label;
+      }
+      lb.style.display = 'flex';
+    }
+
+    function closeLightbox() {
+      const lb = document.getElementById('sv-lightbox');
+      if (lb) lb.style.display = 'none';
+    }
+
+    function goToLightboxSlide(index) {
+      const track = document.getElementById('sv-lb-track');
+      if (!track || !modalSlides.length) return;
+      currentLightboxSlideIndex = Math.max(0, Math.min(index, modalSlides.length - 1));
+      track.scrollTo({ left: currentLightboxSlideIndex * track.clientWidth, behavior: 'smooth' });
+      syncLightboxDotsAndCaption();
+    }
+
+    function stepLightbox(delta) {
+      if (!modalSlides.length) return;
+      const next = (currentLightboxSlideIndex + delta + modalSlides.length) % modalSlides.length;
+      goToLightboxSlide(next);
+    }
+
+    function syncLightboxDotsAndCaption() {
+      document.querySelectorAll('#sv-lb-dots .sv-dot').forEach((dot, idx) => {
+        dot.classList.toggle('active', idx === currentLightboxSlideIndex);
+      });
+      const caption = document.getElementById('sv-lb-caption');
+      if (caption && modalSlides[currentLightboxSlideIndex]) {
+        caption.textContent = modalSlides[currentLightboxSlideIndex].label;
+      }
+    }
+
+    function bindSliderScrollSync() {
+      const mainTrack = document.getElementById('sv-slide-track');
+      if (mainTrack && !mainTrack.dataset.scrollBound) {
+        mainTrack.dataset.scrollBound = 'true';
+        mainTrack.addEventListener('scroll', () => {
+          if (!mainTrack.clientWidth) return;
+          const idx = Math.round(mainTrack.scrollLeft / mainTrack.clientWidth);
+          if (idx !== currentModalSlideIndex && idx >= 0 && idx < modalSlides.length) {
+            currentModalSlideIndex = idx;
+            syncModalSlideDotsAndMeta();
+          }
+        }, { passive: true });
+      }
+
+      const lbTrack = document.getElementById('sv-lb-track');
+      if (lbTrack && !lbTrack.dataset.scrollBound) {
+        lbTrack.dataset.scrollBound = 'true';
+        lbTrack.addEventListener('scroll', () => {
+          if (!lbTrack.clientWidth) return;
+          const idx = Math.round(lbTrack.scrollLeft / lbTrack.clientWidth);
+          if (idx !== currentLightboxSlideIndex && idx >= 0 && idx < modalSlides.length) {
+            currentLightboxSlideIndex = idx;
+            syncLightboxDotsAndCaption();
+          }
+        }, { passive: true });
+      }
+    }
+
+    function renderDynamicVariantSwatches(productObj) {
+      const container = document.getElementById('sv-color-options-container');
+      if (!container) return;
+
+      // Remove any previously injected dynamic extra swatches
+      container.querySelectorAll('.sv-extra-swatch').forEach(el => el.remove());
+
+      if (productObj && Array.isArray(productObj.variants)) {
+        productObj.variants.forEach(v => {
+          if (!v.color) return;
+          const alreadyExists = DEFAULT_COLOR_PALETTE.some(d => d.name.toLowerCase() === v.color.toLowerCase());
+          if (!alreadyExists) {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'sv-color-swatch sv-extra-swatch';
+            btn.dataset.color = v.color;
+            btn.title = v.color;
+            btn.style.background = v.colorCode || '#d4af37';
+            btn.addEventListener('click', () => {
+              selectProductColor(btn, v.color, 'none', false, v.colorCode || '#d4af37');
+            });
+            container.appendChild(btn);
+          }
+        });
+      }
+    }
 
     function openOrderModalById(id) {
       const p = findProductById(id);
       if (!p) return;
-      openOrderModal(p.name, getNumericPrice(p), p.image);
+      openOrderModal(p.name, getNumericPrice(p), p.image, p);
     }
 
-    function openOrderModal(name, price, image) {
-      currentProduct = { name: name, price: Number(price) || 0, baseImage: image };
+    function openOrderModal(name, price, image, productObj = null) {
+      currentProduct = {
+        name: name,
+        price: Number(price) || 0,
+        baseImage: image || (productObj && productObj.image) || 'logo1.png',
+        fabric: (productObj && productObj.fabric) ? productObj.fabric : 'Premium Couture Fabric',
+        raw: productObj
+      };
       selectedSize = "M";
       selectedColor = "Original";
+      selectedColorHex = "#d4af37";
+      selectedCssFilter = "none";
       isCustomColor = false;
+      tintFocusMode = "fabric";
+      window.__svManualZone = false;
 
       document.getElementById("sv-modal-title").innerText = name;
       document.getElementById("sv-modal-price").innerText = "৳ " + currentProduct.price.toLocaleString();
       document.getElementById("sv-active-color-name").innerText = "Original";
-      
-      const imgEl = document.getElementById("sv-modal-img");
-      imgEl.src = image;
-      imgEl.style.filter = "none";
 
-      document.querySelector(".sv-original-pill").classList.add("active");
+      renderDynamicVariantSwatches(productObj);
+
+      const originalPill = document.querySelector(".sv-original-pill");
+      if (originalPill) originalPill.classList.add("active");
       document.querySelectorAll(".sv-color-swatch").forEach(swatch => swatch.classList.remove("active"));
       document.querySelectorAll(".sv-size-btn").forEach(btn => btn.classList.toggle("active", btn.innerText === "M"));
 
       toggleMeasurementPanel();
 
-      const savedInfo = JSON.parse(localStorage.getItem('sheren_user_info') || '{}');
-      if (savedInfo.email) document.getElementById('sv-cust-email').value = savedInfo.email;
-      if (savedInfo.name) document.getElementById('sv-cust-name').value = savedInfo.name;
-      if (savedInfo.phone) document.getElementById('sv-cust-phone').value = savedInfo.phone;
-      if (savedInfo.city) document.getElementById('sv-cust-city').value = savedInfo.city;
-      if (savedInfo.address) document.getElementById('sv-cust-address').value = savedInfo.address;
+      // Auto-fill client name, Gmail, phone, city, delivery zone & address
+      const savedInfo = getSavedCustomerInfo();
+      let hasAnySaved = false;
+      if (savedInfo.email) { document.getElementById('sv-cust-email').value = savedInfo.email; hasAnySaved = true; }
+      if (savedInfo.name) { document.getElementById('sv-cust-name').value = savedInfo.name; hasAnySaved = true; }
+      if (savedInfo.phone) { document.getElementById('sv-cust-phone').value = savedInfo.phone; hasAnySaved = true; }
+      if (savedInfo.city) { document.getElementById('sv-cust-city').value = savedInfo.city; hasAnySaved = true; }
+      if (savedInfo.address) { document.getElementById('sv-cust-address').value = savedInfo.address; hasAnySaved = true; }
+
+      const zoneEl = document.getElementById('sv-delivery-zone');
+      if (zoneEl) {
+        if (savedInfo.deliveryZone === '80' || savedInfo.deliveryZone === '150') {
+          zoneEl.value = savedInfo.deliveryZone;
+          window.__svManualZone = true;
+        } else if (savedInfo.city) {
+          autoSyncDeliveryZoneByCity(savedInfo.city);
+        }
+      }
+
+      const hint = document.getElementById('sv-autofill-hint');
+      const clearBtn = document.getElementById('sv-clear-saved-btn');
+      if (hint) hint.style.display = hasAnySaved ? 'block' : 'none';
+      if (clearBtn) clearBtn.style.display = hasAnySaved ? 'inline-block' : 'none';
 
       document.getElementById("sv-checkout-form-view").style.display = "block";
       document.getElementById("sv-receipt-view").style.display = "none";
 
       updateTotal();
       document.getElementById("sv-order-modal").style.display = "flex";
+      refreshModalSlider(true);
+      bindSliderScrollSync();
+      bindAutofillListeners();
     }
 
-    function selectProductColor(btnElement, colorName, cssFilter, isOriginal) {
+    function selectProductColor(btnElement, colorName, cssFilter, isOriginal, colorHex = '#d4af37') {
       selectedColor = colorName;
+      selectedCssFilter = cssFilter || 'none';
+      selectedColorHex = colorHex || '#d4af37';
       isCustomColor = !isOriginal;
       document.getElementById("sv-active-color-name").innerText = colorName;
 
-      document.querySelector(".sv-original-pill").classList.remove("active");
+      const origPill = document.querySelector(".sv-original-pill");
+      if (origPill) origPill.classList.remove("active");
       document.querySelectorAll(".sv-color-swatch").forEach(s => s.classList.remove("active"));
-      btnElement.classList.add("active");
-
-      const imgEl = document.getElementById("sv-modal-img");
-      imgEl.src = currentProduct.baseImage;
-      imgEl.style.filter = isOriginal ? "none" : cssFilter;
+      if (btnElement) btnElement.classList.add("active");
 
       toggleMeasurementPanel();
+      refreshModalSlider(true);
     }
 
     function selectSize(btnElement, size) {
@@ -1344,16 +2213,17 @@
 
     function toggleMeasurementPanel() {
       const panel = document.getElementById("sv-body-measurement-panel");
-      panel.style.display = (isCustomColor || selectedSize === "Custom") ? "block" : "none";
+      if (panel) panel.style.display = (isCustomColor || selectedSize === "Custom") ? "block" : "none";
     }
 
     function closeOrderModal() {
       document.getElementById("sv-order-modal").style.display = "none";
+      closeLightbox();
     }
 
     function toggleSizeChart() {
       const chart = document.getElementById("sv-size-chart");
-      chart.style.display = (chart.style.display === "none") ? "block" : "none";
+      if (chart) chart.style.display = (chart.style.display === "none") ? "block" : "none";
     }
 
     function updateTotal() {
@@ -1391,7 +2261,8 @@
       const city = document.getElementById("sv-cust-city").value.trim();
       const customAddress = document.getElementById("sv-cust-address").value.trim();
       const payment = document.getElementById("sv-payment-method").value;
-      const delivery = Number(document.getElementById("sv-delivery-zone").value);
+      const deliveryZone = document.getElementById("sv-delivery-zone").value;
+      const delivery = Number(deliveryZone);
       const total = currentProduct.price + delivery;
 
       if (!email || !name || !phone || !city || !customAddress) {
@@ -1411,11 +2282,12 @@
 
       const fullAddress = `${customAddress}, ${city}`;
       const orderId = "SV-" + Math.floor(100000 + Math.random() * 900000);
-      const itemSummary = measurementDetails 
-        ? `${currentProduct.name} (${selectedColor}, Size: ${selectedSize} | ${measurementDetails})`
-        : `${currentProduct.name} (${selectedColor}, Size: ${selectedSize})`;
+      const activeFabric = (document.getElementById("sv-fabric-name-text") && document.getElementById("sv-fabric-name-text").textContent) || currentProduct.fabric || "Premium Couture Fabric";
+      const itemSummary = measurementDetails
+        ? `${currentProduct.name} (${selectedColor}, Size: ${selectedSize}, Fabric: ${activeFabric} | ${measurementDetails})`
+        : `${currentProduct.name} (${selectedColor}, Size: ${selectedSize}, Fabric: ${activeFabric})`;
 
-      localStorage.setItem('sheren_user_info', JSON.stringify({ email, name, phone, city, address: customAddress }));
+      mergeSavedCustomerInfo({ email, name, phone, city, address: customAddress, deliveryZone });
 
       const newOrder = {
         orderId: orderId,
@@ -1424,7 +2296,7 @@
         total: total,
         paymentMethod: payment,
         status: 'Processing',
-        customer: { email, name, phone, address: fullAddress }
+        customer: { email, name, phone, city, address: fullAddress }
       };
 
       const existingOrders = JSON.parse(localStorage.getItem('sheren_orders') || '[]');
@@ -1432,7 +2304,7 @@
       localStorage.setItem('sheren_orders', JSON.stringify(existingOrders));
 
       const emailBody = `NEW BESPOKE ORDER - SHERENVOGUE\n====================================\n` +
-                        `Order ID: #${orderId}\nProduct: ${currentProduct.name}\nSelected Color / Shade: ${selectedColor}\nStandard Size: ${selectedSize}\n` +
+                        `Order ID: #${orderId}\nProduct: ${currentProduct.name}\nSelected Color / Shade: ${selectedColor}\nFabric: ${activeFabric}\nStandard Size: ${selectedSize}\n` +
                         (measurementDetails ? `Custom Dress Measurements: ${measurementDetails}\n` : ``) +
                         `Product Price: ৳${currentProduct.price.toLocaleString()}\nDelivery Charge: ৳${delivery}\nTotal Payable: ৳${total.toLocaleString()}\nPayment Method: ${payment}\n\n` +
                         `CLIENT CONTACT & CUSTOM ADDRESS:\n------------------------------------\n` +
@@ -1444,7 +2316,13 @@
       document.getElementById("rec-id").innerText = "#" + orderId;
       document.getElementById("rec-item").innerText = currentProduct.name;
       document.getElementById("rec-variant").innerText = `${selectedColor} | Size: ${selectedSize}`;
-      
+
+      const fabricRow = document.getElementById("rec-fabric-row");
+      if (fabricRow) {
+        document.getElementById("rec-fabric").innerText = activeFabric;
+        fabricRow.style.display = "block";
+      }
+
       const measureRow = document.getElementById("rec-measure-row");
       if (measurementDetails) {
         document.getElementById("rec-measurements").innerText = measurementDetails;
@@ -1463,9 +2341,18 @@
       document.getElementById("sv-receipt-view").style.display = "block";
     }
 
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        const lb = document.getElementById('sv-lightbox');
+        if (lb && lb.style.display === 'flex') closeLightbox();
+        else closeOrderModal();
+      }
+    });
+
     document.addEventListener('DOMContentLoaded', function() {
       loadProducts();
       updateCartBadge();
+      bindAutofillListeners();
 
       const params = new URLSearchParams(window.location.search);
       const openTab = params.get('open');
