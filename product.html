@@ -171,6 +171,23 @@
       }
     }
 
+    function selectGalleryImage(src, activeBtn) {
+      const mainImg = document.getElementById('main-product-image');
+      if (mainImg && src) {
+        mainImg.src = src;
+      }
+
+      document.querySelectorAll('.sv-thumb-btn').forEach(btn => {
+        btn.classList.remove('border-amber-500', 'ring-2', 'ring-amber-500/30', 'opacity-100');
+        btn.classList.add('border-gray-200', 'opacity-75');
+      });
+
+      if (activeBtn) {
+        activeBtn.classList.remove('border-gray-200', 'opacity-75');
+        activeBtn.classList.add('border-amber-500', 'ring-2', 'ring-amber-500/30', 'opacity-100');
+      }
+    }
+
     function selectVariant(index) {
       if (!activeProduct || !Array.isArray(activeProduct.variants)) return;
       const v = activeProduct.variants[index];
@@ -180,6 +197,16 @@
       const mainImg = document.getElementById('main-product-image');
       if (mainImg && v.image) {
         mainImg.src = v.image;
+        // Highlight matching thumbnail if present
+        document.querySelectorAll('.sv-thumb-btn').forEach(btn => {
+          if (btn.dataset.src === v.image) {
+            btn.classList.remove('border-gray-200', 'opacity-75');
+            btn.classList.add('border-amber-500', 'ring-2', 'ring-amber-500/30', 'opacity-100');
+          } else {
+            btn.classList.remove('border-amber-500', 'ring-2', 'ring-amber-500/30', 'opacity-100');
+            btn.classList.add('border-gray-200', 'opacity-75');
+          }
+        });
       }
 
       const priceEl = document.getElementById('product-price-display');
@@ -204,6 +231,12 @@
       detailBox.dataset.bound = 'true';
 
       detailBox.addEventListener('click', (event) => {
+        const thumbBtn = event.target.closest('.sv-thumb-btn');
+        if (thumbBtn) {
+          selectGalleryImage(thumbBtn.dataset.src, thumbBtn);
+          return;
+        }
+
         const qtyBtn = event.target.closest('.sv-qty-btn');
         if (qtyBtn) {
           changeQty(Number(qtyBtn.dataset.delta || 0));
@@ -251,10 +284,36 @@
 
         document.title = `${product.name} | SherenVogue`;
 
-        const initialImage = (selectedVariant && selectedVariant.image) || product.image || (product.images && product.images[0]) || 'logo1.png';
+        // Build unique gallery image list (supports product.images array + product.image)
+        const gallerySet = [];
+        if (Array.isArray(product.images)) {
+          product.images.forEach(img => {
+            if (img && !gallerySet.includes(img)) gallerySet.push(img);
+          });
+        }
+        if (product.image && !gallerySet.includes(product.image)) {
+          gallerySet.unshift(product.image);
+        }
+        if (selectedVariant && selectedVariant.image && !gallerySet.includes(selectedVariant.image)) {
+          gallerySet.unshift(selectedVariant.image);
+        }
+
+        const initialImage = (selectedVariant && selectedVariant.image) || gallerySet[0] || 'logo1.png';
         const displayPrice = formatPrice((selectedVariant && selectedVariant.price) || product.price, product.currency);
         const storyText = product.history || product.description || product.desc || 'Masterfully handcrafted in the SherenVogue atelier using bespoke materials and timeless haute couture techniques.';
         const extraDesc = (product.history && product.description) ? product.description : '';
+
+        const galleryThumbsHtml = gallerySet.length > 1
+          ? `
+            <div class="flex flex-wrap gap-2.5 mt-3">
+              ${gallerySet.map((imgSrc, idx) => `
+                <button type="button" data-src="${imgSrc}" class="sv-thumb-btn w-16 h-20 md:w-20 md:h-24 rounded-xl overflow-hidden border-2 transition-all cursor-pointer ${imgSrc === initialImage ? 'border-amber-500 ring-2 ring-amber-500/30 opacity-100' : 'border-gray-200 opacity-75 hover:opacity-100'}">
+                  <img src="${imgSrc}" alt="${product.name} view ${idx + 1}" class="w-full h-full object-cover object-center">
+                </button>
+              `).join('')}
+            </div>
+          `
+          : '';
 
         const variantsHtml = (Array.isArray(product.variants) && product.variants.length > 0)
           ? `
@@ -282,9 +341,12 @@
 
         detailBox.innerHTML = `
           <div class="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 items-start">
-            <!-- Product Image -->
-            <div class="w-full aspect-square rounded-2xl overflow-hidden bg-stone-100 border border-gray-100">
-              <img id="main-product-image" src="${initialImage}" alt="${product.name}" class="w-full h-full object-cover object-center">
+            <!-- Product Image & Multi-Photo Gallery -->
+            <div class="w-full">
+              <div class="w-full aspect-square rounded-2xl overflow-hidden bg-stone-100 border border-gray-100">
+                <img id="main-product-image" src="${initialImage}" alt="${product.name}" class="w-full h-full object-cover object-center transition-all duration-300">
+              </div>
+              ${galleryThumbsHtml}
             </div>
 
             <!-- Product Info & Story -->
