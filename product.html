@@ -59,7 +59,7 @@
 
   <!-- Main Product Details Content -->
   <main class="flex-grow max-w-6xl mx-auto px-4 md:px-8 py-8 md:py-12 w-full">
-    
+
     <!-- Single Product Container -->
     <div id="product-detail-box" class="bg-white rounded-3xl border border-gray-100 p-5 md:p-10 shadow-sm mb-14">
       <p class="text-center text-gray-400 text-xs py-16 uppercase tracking-widest">Loading Masterpiece Details...</p>
@@ -93,9 +93,22 @@
     let products = [];
     let cart = JSON.parse(localStorage.getItem('sheren_cart') || '[]');
     let quantity = 1;
+    let activeProduct = null;
+    let selectedVariant = null;
+
+    function formatPrice(price, currency = 'BDT') {
+      if (price === undefined || price === null || price === '') return '';
+      const str = String(price).trim();
+      if (str.startsWith('৳') || str.toUpperCase().includes('BDT')) return str;
+      const num = Number(str.replace(/[^0-9.]/g, ''));
+      if (!Number.isNaN(num) && num > 0) {
+        return `৳${num.toLocaleString('en-US')}`;
+      }
+      return currency === 'BDT' ? `৳${str}` : str;
+    }
 
     function updateCartBadge() {
-      const totalQty = cart.reduce((sum, item) => sum + (item.qty || 1), 0);
+      const totalQty = cart.reduce((sum, item) => sum + (Number(item.qty) || 1), 0);
       const badge = document.getElementById('cart-count');
       if (badge) badge.innerText = totalQty;
     }
@@ -109,7 +122,8 @@
       toast.classList.remove('translate-y-20', 'opacity-0', 'pointer-events-none');
       toast.classList.add('translate-y-0', 'opacity-100');
 
-      setTimeout(() => {
+      clearTimeout(window.__svToastTimer);
+      window.__svToastTimer = setTimeout(() => {
         toast.classList.remove('translate-y-0', 'opacity-100');
         toast.classList.add('translate-y-20', 'opacity-0', 'pointer-events-none');
       }, 3000);
@@ -122,14 +136,29 @@
     }
 
     function addCurrentProductToCart(productId, redirectAfter = false) {
-      const p = products.find(item => item.id == productId);
-      if (!p) return;
+      const p = products.find(item => String(item.id) === String(productId)) || activeProduct;
+      if (!p) {
+        showLuxuryToast('Product not found in catalog.');
+        return;
+      }
 
-      const existing = cart.find(item => item.id == productId);
+      const activeImg = (selectedVariant && selectedVariant.image) || p.image || (p.images && p.images[0]) || '';
+      const activeColor = selectedVariant ? selectedVariant.color : null;
+      const activePrice = (selectedVariant && selectedVariant.price) || p.price;
+      const cartKey = activeColor ? `${p.id}__${activeColor}` : String(p.id);
+
+      const existing = cart.find(item => (item.cartKey || String(item.id)) === cartKey);
       if (existing) {
-        existing.qty += quantity;
+        existing.qty = (Number(existing.qty) || 1) + quantity;
       } else {
-        cart.push({ ...p, qty: quantity });
+        cart.push({
+          ...p,
+          cartKey,
+          image: activeImg,
+          price: activePrice,
+          selectedColor: activeColor,
+          qty: quantity
+        });
       }
 
       localStorage.setItem('sheren_cart', JSON.stringify(cart));
@@ -142,19 +171,78 @@
       }
     }
 
+    function selectVariant(index) {
+      if (!activeProduct || !Array.isArray(activeProduct.variants)) return;
+      const v = activeProduct.variants[index];
+      if (!v) return;
+
+      selectedVariant = v;
+      const mainImg = document.getElementById('main-product-image');
+      if (mainImg && v.image) {
+        mainImg.src = v.image;
+      }
+
+      const priceEl = document.getElementById('product-price-display');
+      if (priceEl && (v.price || activeProduct.price)) {
+        priceEl.innerText = formatPrice(v.price || activeProduct.price, activeProduct.currency);
+      }
+
+      document.querySelectorAll('.sv-variant-btn').forEach((btn, idx) => {
+        if (idx === index) {
+          btn.classList.add('border-neutral-900', 'ring-2', 'ring-amber-500/40');
+          btn.classList.remove('border-gray-200');
+        } else {
+          btn.classList.remove('border-neutral-900', 'ring-2', 'ring-amber-500/40');
+          btn.classList.add('border-gray-200');
+        }
+      });
+    }
+
+    function bindDetailBoxEvents() {
+      const detailBox = document.getElementById('product-detail-box');
+      if (!detailBox || detailBox.dataset.bound === 'true') return;
+      detailBox.dataset.bound = 'true';
+
+      detailBox.addEventListener('click', (event) => {
+        const qtyBtn = event.target.closest('.sv-qty-btn');
+        if (qtyBtn) {
+          changeQty(Number(qtyBtn.dataset.delta || 0));
+          return;
+        }
+
+        const variantBtn = event.target.closest('.sv-variant-btn');
+        if (variantBtn) {
+          selectVariant(Number(variantBtn.dataset.variantIndex || 0));
+          return;
+        }
+
+        const cartBtn = event.target.closest('.sv-cart-btn');
+        if (cartBtn) {
+          const pid = cartBtn.dataset.productId;
+          const redirectAfter = cartBtn.dataset.redirect === 'true';
+          addCurrentProductToCart(pid, redirectAfter);
+        }
+      });
+    }
+
     async function loadProductPage() {
       updateCartBadge();
+      bindDetailBoxEvents();
 
       const urlParams = new URLSearchParams(window.location.search);
       const productId = urlParams.get('id');
+      const detailBox = document.getElementById('product-detail-box');
 
       try {
-        const response = await fetch('products.json');
+        const response = await fetch(`products.json?v=${Date.now()}`, { cache: 'no-store' });
         if (!response.ok) throw new Error('products.json not found');
-        products = await response.json();
+        const data = await response.json();
+        products = Array.isArray(data) ? data : (data.products || []);
 
-        const product = products.find(p => p.id == productId) || products[0];
-        const detailBox = document.getElementById('product-detail-box');
+        const product = (productId ? products.find(p => String(p.id) === String(productId)) : null) || products[0];
+        activeProduct = product || null;
+        selectedVariant = (product && Array.isArray(product.variants) && product.variants.length > 0) ? product.variants[0] : null;
+        quantity = 1;
 
         if (!product) {
           detailBox.innerHTML = `<p class="text-center text-red-500 py-10 text-sm">Product not found!</p>`;
@@ -163,12 +251,40 @@
 
         document.title = `${product.name} | SherenVogue`;
 
-        // Render Main Product Details
+        const initialImage = (selectedVariant && selectedVariant.image) || product.image || (product.images && product.images[0]) || 'logo1.png';
+        const displayPrice = formatPrice((selectedVariant && selectedVariant.price) || product.price, product.currency);
+        const storyText = product.history || product.description || product.desc || 'Masterfully handcrafted in the SherenVogue atelier using bespoke materials and timeless haute couture techniques.';
+        const extraDesc = (product.history && product.description) ? product.description : '';
+
+        const variantsHtml = (Array.isArray(product.variants) && product.variants.length > 0)
+          ? `
+            <div class="mb-5">
+              <p class="text-[10px] uppercase tracking-widest font-bold text-gray-500 mb-2">Color Variants:</p>
+              <div class="flex flex-wrap gap-2">
+                ${product.variants.map((v, idx) => `
+                  <button type="button" data-variant-index="${idx}" class="sv-variant-btn inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border text-xs font-medium transition-all ${idx === 0 ? 'border-neutral-900 ring-2 ring-amber-500/40' : 'border-gray-200'}">
+                    <span class="w-3.5 h-3.5 rounded-full border border-black/15" style="background:${v.colorCode || '#d4af37'}"></span>
+                    <span>${v.color || `Variant ${idx + 1}`}</span>
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+          `
+          : '';
+
+        const metaRows = [
+          product.fabric ? `<p><span class="font-semibold text-neutral-800">Fabric:</span> ${product.fabric}</p>` : '',
+          product.work ? `<p><span class="font-semibold text-neutral-800">Craftwork:</span> ${product.work}</p>` : '',
+          Array.isArray(product.sizes) && product.sizes.length ? `<p><span class="font-semibold text-neutral-800">Sizes:</span> ${product.sizes.join(', ')}</p>` : '',
+          product.care ? `<p><span class="font-semibold text-neutral-800">Care:</span> ${product.care}</p>` : '',
+          product.delivery ? `<p><span class="font-semibold text-neutral-800">Delivery:</span> ${product.delivery}</p>` : ''
+        ].filter(Boolean).join('');
+
         detailBox.innerHTML = `
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 items-center">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 items-start">
             <!-- Product Image -->
             <div class="w-full aspect-square rounded-2xl overflow-hidden bg-stone-100 border border-gray-100">
-              <img src="${product.image}" alt="${product.name}" class="w-full h-full object-cover object-center">
+              <img id="main-product-image" src="${initialImage}" alt="${product.name}" class="w-full h-full object-cover object-center">
             </div>
 
             <!-- Product Info & Story -->
@@ -180,32 +296,36 @@
                 <h1 class="font-display text-2xl md:text-4xl font-bold text-neutral-900 leading-snug mb-3">
                   ${product.name}
                 </h1>
-                <p class="text-2xl md:text-3xl font-bold text-amber-600 mb-5">${product.price}</p>
+                <p id="product-price-display" class="text-2xl md:text-3xl font-bold text-amber-600 mb-5">${displayPrice}</p>
 
                 <div class="border-t border-b border-gray-100 py-4 my-4">
                   <p class="text-[10px] uppercase tracking-widest font-bold text-neutral-900 mb-2">Craftsmanship &amp; Story</p>
-                  <p class="text-gray-500 text-xs md:text-sm leading-relaxed">
-                    ${product.desc || 'Masterfully handcrafted in the SherenVogue atelier using bespoke materials and timeless haute couture techniques.'}
+                  <p class="text-gray-700 text-xs md:text-sm leading-relaxed">
+                    ${storyText}
                   </p>
+                  ${extraDesc ? `<p class="text-gray-500 text-xs md:text-sm leading-relaxed mt-3">${extraDesc}</p>` : ''}
                 </div>
+
+                ${metaRows ? `<div class="space-y-1.5 text-xs text-gray-600 mb-5">${metaRows}</div>` : ''}
+                ${variantsHtml}
 
                 <!-- Quantity Selector -->
                 <div class="flex items-center gap-4 my-6">
                   <span class="text-[10px] uppercase tracking-widest font-bold text-gray-500">Quantity:</span>
                   <div class="flex items-center border border-gray-200 rounded-xl overflow-hidden">
-                    <button type="button" onclick="changeQty(-1)" class="px-3.5 py-2 text-sm font-bold text-neutral-700 hover:bg-stone-100">-</button>
+                    <button type="button" data-delta="-1" class="sv-qty-btn px-3.5 py-2 text-sm font-bold text-neutral-700 hover:bg-stone-100">-</button>
                     <span id="qty-value" class="px-4 py-2 text-xs font-bold text-neutral-900">1</span>
-                    <button type="button" onclick="changeQty(1)" class="px-3.5 py-2 text-sm font-bold text-neutral-700 hover:bg-stone-100">+</button>
+                    <button type="button" data-delta="1" class="sv-qty-btn px-3.5 py-2 text-sm font-bold text-neutral-700 hover:bg-stone-100">+</button>
                   </div>
                 </div>
               </div>
 
               <!-- Action Buttons -->
               <div class="flex flex-col sm:flex-row gap-3 mt-2">
-                <button type="button" onclick="addCurrentProductToCart(${product.id}, false)" class="flex-1 bg-neutral-900 text-white py-4 px-6 rounded-xl text-[10px] md:text-xs uppercase tracking-widest font-bold hover:bg-amber-600 transition-all shadow-sm">
+                <button type="button" data-product-id="${product.id}" data-redirect="false" class="sv-cart-btn flex-1 bg-neutral-900 text-white py-4 px-6 rounded-xl text-[10px] md:text-xs uppercase tracking-widest font-bold hover:bg-amber-600 transition-all shadow-sm">
                   Add To Atelier Bag
                 </button>
-                <button type="button" onclick="addCurrentProductToCart(${product.id}, true)" class="flex-1 border border-neutral-900 text-neutral-900 py-4 px-6 rounded-xl text-[10px] md:text-xs uppercase tracking-widest font-bold hover:bg-neutral-900 hover:text-white transition-all">
+                <button type="button" data-product-id="${product.id}" data-redirect="true" class="sv-cart-btn flex-1 border border-neutral-900 text-neutral-900 py-4 px-6 rounded-xl text-[10px] md:text-xs uppercase tracking-widest font-bold hover:bg-neutral-900 hover:text-white transition-all">
                   Go To Store &amp; Checkout
                 </button>
               </div>
@@ -215,28 +335,32 @@
 
         // Render Other Products Below
         const relatedContainer = document.getElementById('related-products');
-        const otherProducts = products.filter(p => p.id != product.id);
+        const otherProducts = products.filter(p => String(p.id) !== String(product.id));
 
         if (otherProducts.length === 0) {
           relatedContainer.innerHTML = `<p class="col-span-full text-gray-400 text-xs">More exclusive pieces coming soon.</p>`;
         } else {
-          relatedContainer.innerHTML = otherProducts.map(rp => `
-            <a href="product.html?id=${rp.id}" class="bg-white rounded-2xl border border-gray-100 p-3 shadow-sm group flex flex-col justify-between hover:border-amber-400/50 transition-all">
-              <div>
-                <div class="w-full h-44 rounded-xl overflow-hidden bg-stone-100 mb-3">
-                  <img src="${rp.image}" alt="${rp.name}" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
+          relatedContainer.innerHTML = otherProducts.map(rp => {
+            const rpImg = rp.image || (rp.images && rp.images[0]) || 'logo1.png';
+            const rpPrice = formatPrice(rp.price, rp.currency);
+            return `
+              <a href="product.html?id=${encodeURIComponent(rp.id)}" class="bg-white rounded-2xl border border-gray-100 p-3 shadow-sm group flex flex-col justify-between hover:border-amber-400/50 transition-all">
+                <div>
+                  <div class="w-full h-44 rounded-xl overflow-hidden bg-stone-100 mb-3">
+                    <img src="${rpImg}" alt="${rp.name}" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
+                  </div>
+                  <p class="text-[8px] uppercase tracking-[0.2em] text-amber-600 font-bold mb-0.5">${rp.category || 'Luxury'}</p>
+                  <h3 class="font-display text-xs font-bold text-neutral-900 truncate group-hover:text-amber-600 transition-colors">${rp.name}</h3>
+                  <p class="text-xs font-bold text-gray-800 mt-1">${rpPrice}</p>
                 </div>
-                <p class="text-[8px] uppercase tracking-[0.2em] text-amber-600 font-bold mb-0.5">${rp.category || 'Luxury'}</p>
-                <h3 class="font-display text-xs font-bold text-neutral-900 truncate group-hover:text-amber-600 transition-colors">${rp.name}</h3>
-                <p class="text-xs font-bold text-gray-800 mt-1">${rp.price}</p>
-              </div>
-            </a>
-          `).join('');
+              </a>
+            `;
+          }).join('');
         }
 
       } catch (error) {
         console.error('Error:', error);
-        document.getElementById('product-detail-box').innerHTML = `<p class="text-center text-red-500 py-10 text-xs">Failed to load product details. Please check products.json.</p>`;
+        detailBox.innerHTML = `<p class="text-center text-red-500 py-10 text-xs">Failed to load product details. Please check products.json.</p>`;
       }
 
       if (window.lucide) lucide.createIcons();
