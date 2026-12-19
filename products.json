@@ -388,5 +388,39 @@
         "image": "products/1797715964760.jpg"
       }
     ]
+ 
+
+
+  {
+    "id": "sv-206",
+    "name": "Emerald & Ivory Floral Batik Two-Piece Set",
+    "category": "Womenswear",
+    "collection": "SherenVogue Heritage Collection",
+    "price": 5850,
+    "currency": "BDT",
+    "inStock": true,
+    "badge": "New Arrival",
+    "image": "products/1797718005503.jpg",
+    "images": [
+      "products/1797718005503.jpg",
+      "products/1797718000056.jpg"
+    ],
+    "description": "হ্যান্ডক্রাফটেড ডিপ এমারেল্ড গ্রিন সিল্ক-ব্লেন্ড টপ—ম্যান্ডারিন কলার, ডায়াগোনাল ক্রিম টগল ক্লোজার এবং অ্যাসিমেট্রিক্যাল পয়েন্টেড হেমসহ, যার সাথে থাকছে শ্যাম্পেইন-আইভরি ফ্লোরাল বাটিক ড্র্যাপড শোল্ডার শাল ও ম্যাচিং র‍্যাপ স্কার্ট।",
+    "history": "বাংলার ঐতিহ্যবাহী বাটিক শিল্প ও আধুনিক টেইলরিংয়ের মেলবন্ধনে তৈরি এই এমারেল্ড গ্রিন ও আইভরি টু-পিস সেটটি অভিজাত লুক ও আরামদায়ক অনুভূতি দেয়।",
+    "fabric": "Premium Deep Emerald Silk-Blend Top & Champagne-Ivory Floral Batik Wrap Skirt & Shawl",
+    "work": "Diagonal Cream Toggle Closures, Contrasting Hem Trim & Handcrafted Floral Batik Motifs",
+    "sizes": ["XS", "S", "M", "L", "XL", "XXL"],
+    "fit": "Tailored Elegant Fit",
+    "care": "Dry clean recommended. Keep covered in garment bag.",
+    "delivery": "Dhaka: ৳80 (24–48 hrs) | Nationwide: ৳150 (3–5 days)",
+    "variants": [
+      {
+        "color": "Emerald Green & Ivory",
+        "colorCode": "#0B5345",
+        "image": "products/1797718005503.jpg",
+        "price": 5850,
+        "inStock": true
+      }
+    ]
   }
 ]
