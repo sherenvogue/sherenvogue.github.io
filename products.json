@@ -87,4 +87,142 @@
     "image": "products/IMG_20260625_001327.png",
     "description": "Exclusive emerald green velvet handbag accented with pearl charms and gold crest hardware, paired with a matching gold-tone green-dial timepiece."
   }
+
+
+,
+  {
+    "id": "sv-dress-01",
+    "name": "Golden Grace Maxi 1",
+    "category": "Womenswear",
+    "collection": "SherenVogue Spring Summer '25",
+    "price": 4900,
+    "originalPrice": 5600,
+    "currency": "BDT",
+    "inStock": true,
+    "badge": "New Arrival",
+    "shortDescription": "শ্যাম্পেন-আইভরি সিল্ক-অর্গানজা ম্যাক্সি গাউন—কাউল নেক, ফ্লাটার স্লিভ ও গোল্ডেন ফ্লোরাল এমব্রয়ডারিতে।",
+    "description": "সকালের স্নিগ্ধ রোদ আর প্রকৃতির কোমল সৌন্দর্য থেকে অনুপ্রাণিত হয়ে তৈরি করা হয়েছে 'Golden Grace Maxi 1'। এতে রয়েছে প্রিমিয়াম শ্যাম্পেন-আইভরি সিল্ক-সাটিন লাইনিং ও শিয়ার অর্গানজা ওভারলে, যা আপনাকে দেবে হালকা, আরামদায়ক এবং রাজকীয় একটি লুক। ড্রেসটির দুই পাশে ও নিচের অংশে করা হয়েছে সূক্ষ্ম অ্যান্টিক গোল্ড ও ব্রাউন ফ্লোরাল এমব্রয়ডারি।",
+    "history": "সোনালী সকালের স্নিগ্ধতা আর ভিন্টেজ বাগানের আভিজাত্যকে আধুনিক ফ্যাশনে রূপ দিতেই এই ড্রেসটির জন্ম। SherenVogue-এর কারিগরদের নিপুণ হাতের ছোঁয়ায় প্রতিটি ফুল ও পাতা সাজানো হয়েছে, যাতে এটি পরলে আপনি যেকোনো রিসোর্ট পার্টি বা দিনের অনুষ্ঠানে হয়ে ওঠেন সবার আকর্ষণের কেন্দ্রবিন্দু।",
+    "fabric": "Silk-Satin Lining with Sheer Silk-Organza Overlay",
+    "work": "Antique Gold & Espresso Botanical Floral Embroidery",
+    "sizes": ["S", "M", "L", "XL", "Custom Fit"],
+    "fit": "Relaxed Flowing Fit",
+    "care": "Dry clean only. Keep covered in garment bag.",
+    "delivery": "Inside Dhaka/Bogura: 2–3 days | Outside: 4–5 days",
+    "image": "products/1797686281756.jpg",
+    "images": [
+      "products/1797686281756.jpg"
+    ],
+    "variants": [
+      {
+        "color": "Champagne Ivory",
+        "colorCode": "#e6dcc8",
+        "image": "products/1797686281756.jpg",
+        "price": 4900,
+        "inStock": true
+      }
+    ]
+  },
+  {
+    "id": "sv-dress-02",
+    "name": "Midnight Royal Silk Gown 1",
+    "category": "Womenswear",
+    "collection": "SherenVogue Evening Couture",
+    "price": 4800,
+    "originalPrice": 5500,
+    "currency": "BDT",
+    "inStock": true,
+    "badge": "Trending",
+    "shortDescription": "মিডনাইট নেভি ব্লু সিল্ক-সাটিন হাই-স্লিট গাউন, অ্যান্টিক গোল্ড ও শ্যাম্পেন ফ্লোরাল এমব্রয়ডারিতে।",
+    "description": "রাতের আভিজাত্য ও আধুনিক স্টাইলের অনন্য মেলবন্ধন 'Midnight Royal Silk Gown 1'। প্রিমিয়াম হেভি সিল্ক-সাটিনে তৈরি এই ফিগার-হাগিং গাউনটিতে রয়েছে ক্লাসিক ম্যান্ডারিন কলার, সূক্ষ্ম সোনালী ফ্লোরাল এমব্রয়ডারি এবং বোল্ড সাইড স্লিট—যা ইভিনিং পার্টি, রিসেপশন বা ককটেল নাইটের জন্য একদম পারফেক্ট।",
+    "history": "রাতের আকাশের গভীর নীল আর তারার ঝিলমিল থেকে অনুপ্রেরণা নিয়ে SherenVogue এই এলিগ্যান্ট গাউনটি ডিজাইন করেছে। ঐতিহ্যবাহী চিওংসাম কাটের সাথে আধুনিক হাই-স্লিট ও সোনালী লতাপাতার নকশা মিলিয়ে এটি তৈরি করা হয়েছে সেইসব আত্মবিশ্বাসী নারীদের জন্য, যারা ভিড়ের মাঝে আলাদা হয়ে উঠতে ভালোবাসেন।",
+    "fabric": "Premium Heavy Silk-Satin",
+    "work": "Metallic Antique Gold & Champagne Floral Embroidery",
+    "sizes": ["S", "M", "L", "XL", "Custom Fit"],
+    "fit": "Slim Sculpted Fit",
+    "care": "Dry clean only. Do not wring or bleach.",
+    "delivery": "Inside Dhaka/Bogura: 2–3 days | Outside: 4–5 days",
+    "image": "products/1797686260942.jpg",
+    "images": [
+      "products/1797686260942.jpg"
+    ],
+    "variants": [
+      {
+        "color": "Midnight Navy",
+        "colorCode": "#162238",
+        "image": "products/1797686260942.jpg",
+        "price": 4800,
+        "inStock": true
+      }
+    ]
+  },
+  {
+    "id": "sv-dress-03",
+    "name": "Emerald Queen Silk Gown 1",
+    "category": "Womenswear",
+    "collection": "SherenVogue Evening Couture",
+    "price": 4800,
+    "originalPrice": 5500,
+    "currency": "BDT",
+    "inStock": true,
+    "badge": "Best Seller",
+    "shortDescription": "ডিপ এমারেল্ড গ্রিন সিল্ক-সাটিন হাই-স্লিট গাউন—গোল্ডেন ফ্লোরাল এমব্রয়ডারির সাথে রাজকীয় লুক।",
+    "description": "পান্না সবুজের স্নিগ্ধ ও রাজকীয় ছোঁয়ায় তৈরি 'Emerald Queen Silk Gown 1'। এর মসৃণ সিল্ক-সাটিন কাপড়ে ফুটিয়ে তোলা হয়েছে শ্যাম্পেন ও অ্যান্টিক গোল্ডেন রঙের নিখুঁত ফ্লোরাল কাজ। ডে-পার্টি, রিসোর্ট ডিনার কিংবা বিশেষ যেকোনো অনুষ্ঠানে এটি আপনাকে দেবে অনন্য আত্মবিশ্বাস ও গ্ল্যামার।",
+    "history": "প্রাচীন রাজপরিবারের পান্না পাথরের আভিজাত্য আর মেডিটেরিয়ান সমুদ্রতীরের স্নিগ্ধ সবুজ প্রকৃতিকে মাথায় রেখে তৈরি হয়েছে এই গাউনটি। প্রতিটি সূক্ষ্ম এমব্রয়ডারি আর পারফেক্ট ফিটিং SherenVogue-এর প্রিমিয়াম ক্রাফটসম্যানশিপের পরিচয় বহন করে।",
+    "fabric": "Premium Heavy Silk-Satin",
+    "work": "Metallic Antique Gold & Champagne Floral Embroidery",
+    "sizes": ["S", "M", "L", "XL", "Custom Fit"],
+    "fit": "Slim Sculpted Fit",
+    "care": "Dry clean only. Do not wring or bleach.",
+    "delivery": "Inside Dhaka/Bogura: 2–3 days | Outside: 4–5 days",
+    "image": "products/1797686274180.jpg",
+    "images": [
+      "products/1797686274180.jpg"
+    ],
+    "variants": [
+      {
+        "color": "Emerald Green",
+        "colorCode": "#0f4c3a",
+        "image": "products/1797686274180.jpg",
+        "price": 4800,
+        "inStock": true
+      }
+    ]
+  },
+
+
+  
+  {
+    "id": "sv-dress-04",
+    "name": "Crimson Rose Silk Gown 1",
+    "category": "Womenswear",
+    "collection": "SherenVogue Evening Couture",
+    "price": 4800,
+    "originalPrice": 5500,
+    "currency": "BDT",
+    "inStock": true,
+    "badge": "Limited Edition",
+    "shortDescription": "ডিপ ক্রিমসন রেড সিল্ক-সাটিন হাই-স্লিট গাউন—সোনালী ফ্লোরাল ওয়ার্ক ও আধুনিক কাটে।",
+    "description": "ভালোবাসা ও আভিজাত্যের প্রতীক 'Crimson Rose Silk Gown 1'। গাঢ় লাল সিল্ক-সাটিনের ওপর অ্যান্টিক গোল্ডেন ফুলের নিপুণ কাজ এই ড্রেসটিকে করে তুলেছে অসাধারণ। সাইড স্লিট ও ম্যান্ডারিন কলারের দারুণ কম্বিনেশন যেকোনো ফেস্টিভ বা পার্টি লুকে আপনাকে রাখবে সবার সেরা।",
+    "history": "লাল গোলাপের চিরন্তন সৌন্দর্য আর রাজকীয় ঐতিহ্যের মিশেলে তৈরি করা হয়েছে এই সিগনেচার পিসটি। SherenVogue-এর প্রতিটি সেলাইয়ে জড়িয়ে আছে ভালোবাসা আর নিখুঁত ডিজাইনের গল্প—যা বিশেষ কোনো সন্ধ্যাকে করে তুলবে চিরস্মরণীয়।",
+    "fabric": "Premium Heavy Silk-Satin",
+    "work": "Metallic Antique Gold & Champagne Floral Embroidery",
+    "sizes": ["S", "M", "L", "XL", "Custom Fit"],
+    "fit": "Slim Sculpted Fit",
+    "care": "Dry clean only. Do not wring or bleach.",
+    "delivery": "Inside Dhaka/Bogura: 2–3 days | Outside: 4–5 days",
+    "image": "products/1797686294513.jpg",
+    "images": [
+      "products/1797686294513.jpg"
+    ],
+    "variants": [
+      {
+        "color": "Crimson Red",
+        "colorCode": "#7a141d",
+        "image": "products/1797686294513.jpg",
+        "price": 4800,
+        "inStock": true
+      }
+    ]
+  }
 ]
