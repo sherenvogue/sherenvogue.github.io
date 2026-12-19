@@ -86,10 +86,7 @@
     "price": 15500,
     "image": "products/IMG_20260625_001327.png",
     "description": "Exclusive emerald green velvet handbag accented with pearl charms and gold crest hardware, paired with a matching gold-tone green-dial timepiece."
-  }
-
-
-,
+  },
   {
     "id": "sv-dress-01",
     "name": "Golden Grace Maxi 1",
@@ -189,9 +186,6 @@
       }
     ]
   },
-
-
-  
   {
     "id": "sv-dress-04",
     "name": "Crimson Rose Silk Gown 1",
@@ -223,10 +217,8 @@
         "price": 4800,
         "inStock": true
       }
-    ],
-
-
-[
+    ]
+  },
   {
     "id": "sv-201",
     "name": "Elegant Champagne Gold Tissue Saree",
@@ -234,9 +226,9 @@
     "price": 5900,
     "stock": 10,
     "featured": true,
-    "image": "images/sv-201-champagne-gold-tissue.jpg",
+    "image": "products/sv-201-champagne-gold-tissue.jpg",
     "images": [
-      "images/sv-201-champagne-gold-tissue.jpg"
+      "products/sv-201-champagne-gold-tissue.jpg"
     ],
     "description": "হালকা সোনালি আভায় মোড়ানো আভিজাত্যের এক অনন্য নাম—এই শ্যাম্পেইন গোল্ড টিস্যু অরগাঞ্জা শাড়ি। এর স্বচ্ছ, নমনীয় বুনন এবং নিখুঁত স্ক্যালপড জরি বর্ডার আলোতে ছড়িয়ে দেয় সফট লিকুইড শিমার, যা যেকোনো রিসেপশন, এনগেজমেন্ট বা সন্ধ্যার পার্টিতে দেবে মার্জিত ও রাজকীয় লুক। আলোর তারতম্য ও স্ক্রিন সেটিংসের কারণে বাস্তব শাড়ির রঙ ছবির তুলনায় সামান্য ভিন্ন হতে পারে।",
     "history": "আধুনিক ফ্যাশন ও ক্লাসিক ঐতিহ্যের মেলবন্ধনে তৈরি SherenVogue-এর এই টিস্যু অরগাঞ্জা শাড়ি ওজনে অত্যন্ত হালকা হওয়ায় দীর্ঘসময় পরে থাকলেও থাকে সম্পূর্ণ স্বস্তিদায়ক।",
@@ -257,7 +249,7 @@
         "price": 5900,
         "fabric": "Premium Shimmer Silk-Tissue Organza Blend",
         "description": "শ্যাম্পেইন গোল্ড টিস্যু অরগাঞ্জা শাড়ি, সূক্ষ্ম ফ্লোরাল জরি বুটি ও অ্যান্টিক গোল্ড স্ক্যালপড বর্ডারসহ।",
-        "image": "images/sv-201-champagne-gold-tissue.jpg"
+        "image": "products/sv-201-champagne-gold-tissue.jpg"
       }
     ]
   },
@@ -268,9 +260,9 @@
     "price": 4200,
     "stock": 10,
     "featured": true,
-    "image": "images/sv-202-wine-burgundy-satin.jpg",
+    "image": "products/sv-202-wine-burgundy-satin.jpg",
     "images": [
-      "images/sv-202-wine-burgundy-satin.jpg"
+      "products/sv-202-wine-burgundy-satin.jpg"
     ],
     "description": "গোধূলির মায়াবী আলোয় রাজকীয় উপস্থিতির জন্য তৈরি রয়্যাল ওয়াইন বারগান্ডি সাটিন সিল্ক। মসৃণ ও ঝলমলে সাটিন সিল্কের ওপর অ্যান্টিক গোল্ড স্ক্যালপড ফ্লোরাল লেস বর্ডার এই শাড়িটিকে করে তুলেছে অতুলনীয় এলিগ্যান্ট। যাঁরা ভারী কাজের বদলে ক্লিন, স্লিক ও বোল্ড লুক পছন্দ করেন, তাঁদের জন্য এটি নিখুঁত পছন্দ। আলোর তারতম্য ও স্ক্রিন সেটিংসের কারণে বাস্তব শাড়ির রঙ ছবির তুলনায় সামান্য ভিন্ন হতে পারে।",
     "history": "ব্লাউজের হাই-নেক কলার ও হাতায় থাকা নিখুঁত গোল্ডেন কারুকাজের ভাবনা থেকে SherenVogue-এর এই আধুনিক সংস্করণটি সাজানো হয়েছে নাইট রিসেপশন ও ফরমাল ডিনারের জন্য।",
@@ -291,7 +283,7 @@
         "price": 4200,
         "fabric": "Premium Satin Silk Blend with Lace Border",
         "description": "ডিপ ওয়াইন বারগান্ডি সাটিন সিল্ক শাড়ি, অ্যান্টিক গোল্ড স্ক্যালপড ফ্লোরাল লেস বর্ডারসহ।",
-        "image": "images/sv-202-wine-burgundy-satin.jpg"
+        "image": "products/sv-202-wine-burgundy-satin.jpg"
       }
     ]
   },
@@ -302,9 +294,9 @@
     "price": 9500,
     "stock": 6,
     "featured": true,
-    "image": "images/sv-203-plum-blush-dualtone.jpg",
+    "image": "products/sv-203-plum-blush-dualtone.jpg",
     "images": [
-      "images/sv-203-plum-blush-dualtone.jpg"
+      "products/sv-203-plum-blush-dualtone.jpg"
     ],
     "description": "দুটি রাজকীয় রঙের অসাধারণ সমন্বয়ে তৈরি এই ডুয়াল-টোন হাফ-অ্যান্ড-হাফ ডিজাইনার শাড়ি। ওপরের অংশ ও আঁচলে গভীর রয়্যাল প্লাম পার্পলের ওপর ডায়মন্ড জাল ও সোনালি জরির নিখুঁত কাজ, আর কুচির অংশে নরম ব্লাশ পিচ ও রোজ-গোল্ডের ব্রোকেড বুনন—প্রতিটি ধাপে দেবে ইউনিক ও গর্জিয়াস উপস্থিতি। আলোর তারতম্য ও স্ক্রিন সেটিংসের কারণে বাস্তব শাড়ির রঙ ছবির তুলনায় সামান্য ভিন্ন হতে পারে।",
     "history": "ব্রাইডাল রিসেপশন ও বড় উৎসবের আসরে সবার নজর কাড়ার মতো ব্যতিক্রমী রঙ ও বুননের সমন্বয়ে SherenVogue-এর এই এক্সক্লুসিভ ডিজাইনার কালেকশনটি তৈরি।",
@@ -325,7 +317,7 @@
         "price": 9500,
         "fabric": "Silk-Georgette Blend & Brocade Jacquard",
         "description": "ডিপ প্লাম পার্পল ডায়মন্ড জাল আঁচল ও ব্লাশ পিচ ব্রোকেড কুচির হাফ-অ্যান্ড-হাফ ডিজাইনার শাড়ি।",
-        "image": "images/sv-203-plum-blush-dualtone.jpg"
+        "image": "products/sv-203-plum-blush-dualtone.jpg"
       }
     ]
   },
@@ -336,9 +328,9 @@
     "price": 7500,
     "stock": 8,
     "featured": true,
-    "image": "images/sv-204-ivory-pearl-muslin.jpg",
+    "image": "products/sv-204-ivory-pearl-muslin.jpg",
     "images": [
-      "images/sv-204-ivory-pearl-muslin.jpg"
+      "products/sv-204-ivory-pearl-muslin.jpg"
     ],
     "description": "ভোরের স্নিগ্ধতা আর বাংলার চিরায়ত মসলিন ঐতিহ্যের অপূর্ব প্রকাশ এই আইভরি পার্ল হেরিটেজ মসলিন। পালকের মতো হালকা অফ-হোয়াইট স্বচ্ছ জমিনে সূক্ষ্ম অ্যান্টিক গোল্ড ফ্লোরাল বুটি এবং চিকন জরির পাড় এনে দিয়েছে এক অনাবিল প্রশান্তি ও অভিজাত সৌন্দর্য। আলোর তারতম্য ও স্ক্রিন সেটিংসের কারণে বাস্তব শাড়ির রঙ ছবির তুলনায় সামান্য ভিন্ন হতে পারে।",
     "history": "বাংলার হেরিটেজ মসলিনের সূক্ষ্মতা ধরে রেখে দিনের যেকোনো অনুষ্ঠান, ঈদের সকাল, আকদ কিংবা সামার গ্যাদারিংয়ের জন্য SherenVogue এনেছে এই ক্ল্যাসিক অফ-হোয়াইট সংস্করণ।",
@@ -359,7 +351,7 @@
         "price": 7500,
         "fabric": "Premium Half-Silk / Cotton-Silk Muslin",
         "description": "আইভরি পার্ল / অফ-হোয়াইট কটন-সিল্ক মসলিন, সূক্ষ্ম সোনালি জরি বুটি ও হাতে বাঁধা টাসেলসহ।",
-        "image": "images/sv-204-ivory-pearl-muslin.jpg"
+        "image": "products/sv-204-ivory-pearl-muslin.jpg"
       }
     ]
   },
@@ -370,9 +362,9 @@
     "price": 11500,
     "stock": 8,
     "featured": true,
-    "image": "images/sv-205-black-gold-jamdani.jpg",
+    "image": "products/sv-205-black-gold-jamdani.jpg",
     "images": [
-      "images/sv-205-black-gold-jamdani.jpg"
+      "products/sv-205-black-gold-jamdani.jpg"
     ],
     "description": "SherenVogue-এর সিগনেচার ব্ল্যাক-অ্যান্ড-গোল্ড আভিজাত্যের প্রতীক এই অবসিডিয়ান ব্ল্যাক অ্যান্ড গোল্ড ঢাকাই জামদানি। গভীর কালো জমিনে অ্যান্টিক গোল্ড জরির নিখুঁত জ্যামিতিক ডায়মন্ড নকশা ও রাজকীয় চওড়া পাড় বাংলার শতাব্দীপ্রাচীন জামদানি বুননশিল্পকে তুলে ধরেছে আধুনিক রূপে। আলোর তারতম্য ও স্ক্রিন সেটিংসের কারণে বাস্তব শাড়ির রঙ ছবির তুলনায় সামান্য ভিন্ন হতে পারে।",
     "history": "বাংলার ঐতিহ্যবাহী জামদানি বুননের সাথে SherenVogue-এর সিগনেচার ব্ল্যাক-অ্যান্ড-গোল্ড ভিজ্যুয়াল আইডেন্টিটির মেলবন্ধনে তৈরি এই শাড়ি ইভনিং রিসেপশন, ঈদ ও কর্পোরেট কালচারাল আয়োজনের জন্য বিশেষভাবে ডিজাইন করা হয়েছে।",
@@ -393,11 +385,8 @@
         "price": 11500,
         "fabric": "80-Count Half-Silk / Cotton-Silk Jamdani",
         "description": "গভীর কালো জমিনে অ্যান্টিক গোল্ড জ্যামিতিক ডায়মন্ড মোটিফ ও পদ্ম-ডিজাইনের চওড়া পাড়সহ ঢাকাই জামদানি।",
-        "image": "images/sv-205-black-gold-jamdani.jpg"
+        "image": "products/sv-205-black-gold-jamdani.jpg"
       }
     ]
-  }
-]
-
   }
 ]
