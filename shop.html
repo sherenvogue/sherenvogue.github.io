@@ -147,10 +147,10 @@
     </p>
   </div>
 
-  <!-- Main Clean Header / Navigation -->
-  <nav class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-gray-100 px-4 md:px-12 py-3">
-    <div class="max-w-7xl mx-auto flex items-center justify-between gap-4">
-      <div class="hidden md:flex gap-7 items-center">
+  <!-- Main Clean Header / Navigation (Mobile Overlap Fixed) -->
+  <nav class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-gray-100 px-3 sm:px-4 md:px-12 py-3">
+    <div class="max-w-7xl mx-auto flex items-center justify-between gap-2 md:gap-4">
+      <div class="hidden md:flex gap-7 items-center shrink-0">
         <a href="javascript:void(0)" onclick="showPage('shop'); filterCategory('all');" class="text-[11px] uppercase tracking-widest font-medium hover:text-amber-600 transition-colors">Collections</a>
         <a href="javascript:void(0)" onclick="showPage('shop'); filterCategory('womenswear');" class="text-[11px] uppercase tracking-widest font-medium hover:text-amber-600 transition-colors">Dresses</a>
         <a href="javascript:void(0)" onclick="showPage('shop'); filterCategory('bags');" class="text-[11px] uppercase tracking-widest font-medium hover:text-amber-600 transition-colors">Luxury Bags</a>
@@ -159,25 +159,24 @@
         </a>
       </div>
 
-      <a href="javascript:void(0)" onclick="showPage('home')" class="flex items-center gap-2.5 group">
-        <img src="logo1.png" alt="SherenVogue Logo" width="36" height="36" class="w-8 h-8 md:w-9 md:h-9 object-contain rounded-full border border-amber-500/30" onerror="this.style.display='none'">
-        <div class="flex flex-col items-start md:items-center text-left md:text-center">
-          <span class="font-display text-lg md:text-2xl font-bold tracking-tight leading-none text-neutral-900">
+      <a href="javascript:void(0)" onclick="showPage('home')" class="flex items-center gap-2 sm:gap-2.5 min-w-0 group">
+        <img src="logo1.png" alt="SherenVogue Logo" width="36" height="36" class="w-7 h-7 sm:w-8 sm:h-8 md:w-9 md:h-9 shrink-0 object-contain rounded-full border border-amber-500/30" onerror="this.style.display='none'">
+        <div class="flex flex-col items-start md:items-center text-left md:text-center min-w-0">
+          <span class="font-display text-sm sm:text-lg md:text-2xl font-bold tracking-tight leading-none text-neutral-900 whitespace-nowrap">
             SHEREN<span class="italic font-light text-amber-600">Vogue</span>
           </span>
-          <span class="text-[6px] md:text-[7px] tracking-[0.6em] uppercase text-gray-400 mt-1 block font-medium">Haute Couture</span>
+          <span class="text-[6px] md:text-[7px] tracking-[0.45em] md:tracking-[0.6em] uppercase text-gray-400 mt-1 block font-medium whitespace-nowrap">Haute Couture</span>
         </div>
       </a>
 
       <!-- Right Action Icons -->
-      <div class="flex items-center gap-2.5 md:gap-4">
+      <div class="flex items-center gap-1.5 sm:gap-2.5 md:gap-4 shrink-0">
         <button type="button" onclick="showPage('shop')" class="p-1.5 text-gray-700 hover:text-amber-600 transition-colors" title="Search">
           <i data-lucide="search" class="w-4 h-4 md:w-5 md:h-5 stroke-[1.5]"></i>
         </button>
-        <button type="button" onclick="showPage('history')" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-stone-100 hover:bg-neutral-900 text-neutral-800 hover:text-amber-300 border border-gray-200 transition-all text-[9px] md:text-[10px] uppercase tracking-wider font-bold" title="Order History">
+        <button type="button" onclick="showPage('history')" class="inline-flex items-center gap-1.5 px-2 sm:px-2.5 py-1.5 rounded-full bg-stone-100 hover:bg-neutral-900 text-neutral-800 hover:text-amber-300 border border-gray-200 transition-all text-[9px] md:text-[10px] uppercase tracking-wider font-bold" title="Order History">
           <i data-lucide="clock" class="w-3.5 h-3.5 stroke-[2]"></i>
           <span class="hidden sm:inline">Order History</span>
-          <span class="sm:hidden">Orders</span>
         </button>
         <button type="button" id="desktop-cart-btn" onclick="showPage('cart')" class="relative p-1.5 text-gray-800 hover:text-amber-600 transition-colors" title="Your Atelier Bag">
           <i data-lucide="shopping-bag" class="w-5 h-5 md:w-6 md:h-6 stroke-[1.75]"></i>
@@ -205,7 +204,7 @@
   <main id="pages-container" class="flex-grow">
     <!-- HOME PAGE -->
     <div id="page-home" class="page-view">
-      <div class="max-w-5xl mx-auto px-4 pt-4 md:pt-6">
+      <div class="max-w-5xl mx-auto px-4 pt-4 md:pt-6 pb-8">
         <div class="relative rounded-3xl overflow-hidden shadow-md bg-neutral-900 aspect-[16/10] md:aspect-[21/9] flex items-center border border-amber-500/20">
           <div class="absolute inset-0 z-0">
             <video id="hero-video" class="w-full h-full object-cover object-center" autoplay muted loop playsinline preload="metadata" poster="logo1.png">
@@ -268,12 +267,49 @@
           </div>
         </section>
 
-        <section class="my-10 md:my-12">
-          <div class="flex justify-between items-center mb-5">
+        <!-- LINE 1: Featured & Latest Arrivals -->
+        <section class="my-8 md:my-10">
+          <div class="flex justify-between items-center mb-4">
             <h2 class="text-[10px] md:text-xs uppercase tracking-[0.3em] font-bold text-neutral-900">Featured &amp; Latest Arrivals (Swipe)</h2>
-            <button type="button" onclick="showPage('shop')" class="text-[9px] md:text-[10px] uppercase tracking-widest font-bold text-amber-600 border-b border-amber-600 pb-0.5">See All</button>
+            <button type="button" onclick="showPage('shop'); filterCategory('all');" class="text-[9px] md:text-[10px] uppercase tracking-widest font-bold text-amber-600 border-b border-amber-600 pb-0.5 shrink-0 ml-2">See All</button>
           </div>
           <div id="featured-products" class="flex gap-4 overflow-x-auto no-scrollbar pb-4 snap-x"></div>
+        </section>
+
+        <!-- LINE 2: Dresses, Couture & Combo Packs -->
+        <section id="home-section-couture" class="my-8 md:my-10 hidden">
+          <div class="flex justify-between items-center mb-4">
+            <h2 class="text-[10px] md:text-xs uppercase tracking-[0.3em] font-bold text-neutral-900">Dresses, Couture &amp; Combos (Swipe)</h2>
+            <button type="button" onclick="showPage('shop'); filterCategory('womenswear');" class="text-[9px] md:text-[10px] uppercase tracking-widest font-bold text-amber-600 border-b border-amber-600 pb-0.5 shrink-0 ml-2">See All</button>
+          </div>
+          <div id="home-row-couture" class="flex gap-4 overflow-x-auto no-scrollbar pb-4 snap-x"></div>
+        </section>
+
+        <!-- LINE 3: Luxury Bags & Handbags -->
+        <section id="home-section-bags" class="my-8 md:my-10 hidden">
+          <div class="flex justify-between items-center mb-4">
+            <h2 class="text-[10px] md:text-xs uppercase tracking-[0.3em] font-bold text-neutral-900">Luxury Bags &amp; Handbags (Swipe)</h2>
+            <button type="button" onclick="showPage('shop'); filterCategory('bags');" class="text-[9px] md:text-[10px] uppercase tracking-widest font-bold text-amber-600 border-b border-amber-600 pb-0.5 shrink-0 ml-2">See All</button>
+          </div>
+          <div id="home-row-bags" class="flex gap-4 overflow-x-auto no-scrollbar pb-4 snap-x"></div>
+        </section>
+
+        <!-- LINE 4: Timepieces & Accessories -->
+        <section id="home-section-watches" class="my-8 md:my-10 hidden">
+          <div class="flex justify-between items-center mb-4">
+            <h2 class="text-[10px] md:text-xs uppercase tracking-[0.3em] font-bold text-neutral-900">Timepieces &amp; Accessories (Swipe)</h2>
+            <button type="button" onclick="showPage('shop'); filterCategory('watches');" class="text-[9px] md:text-[10px] uppercase tracking-widest font-bold text-amber-600 border-b border-amber-600 pb-0.5 shrink-0 ml-2">See All</button>
+          </div>
+          <div id="home-row-watches" class="flex gap-4 overflow-x-auto no-scrollbar pb-4 snap-x"></div>
+        </section>
+
+        <!-- Auto Fallback Grid (if fewer than 2 extra category lines have items) -->
+        <section id="home-section-more-grid" class="my-8 md:my-10 hidden">
+          <div class="flex justify-between items-center mb-4">
+            <h2 class="text-[10px] md:text-xs uppercase tracking-[0.3em] font-bold text-neutral-900">Explore All Masterpieces</h2>
+            <button type="button" onclick="showPage('shop'); filterCategory('all');" class="text-[9px] md:text-[10px] uppercase tracking-widest font-bold text-amber-600 border-b border-amber-600 pb-0.5 shrink-0 ml-2">See All</button>
+          </div>
+          <div id="home-more-grid" class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4"></div>
         </section>
       </div>
     </div>
@@ -626,7 +662,7 @@
           <p><strong>Gmail &amp; Phone:</strong> <span id="rec-contact"></span></p>
           <p><strong>Delivery Address:</strong> <span id="rec-address"></span></p>
         </div>
-        <button type="button" class="sv-confirm-btn" style="margin-bottom: 10px;" onclick="closeOrderModal(); showPage('history');">VIEW ORDER HISTORY</button>
+        <button type="button" class="sv-confirm-btn" style="margin-bottom: 10px;" onclick="goFromReceiptToHistory()">VIEW ORDER HISTORY</button>
         <button type="button" class="sv-close-text-btn" onclick="closeOrderModal()">Continue Shopping</button>
       </div>
     </div>
@@ -721,6 +757,8 @@
     const WEB3FORMS_ACCESS_KEY = "140b2d00-51ed-40d4-bc25-72bbcf4d92a9";
     let products = [];
     let cart = JSON.parse(localStorage.getItem('sheren_cart') || '[]');
+    let currentPage = 'home';
+    let currentFilterCat = 'all';
 
     const DEFAULT_COLOR_PALETTE = [
       { name: 'Original', hex: '#d4af37', filter: 'none', isOriginal: true },
@@ -748,11 +786,9 @@
       const name = (productObj && productObj.name ? String(productObj.name) : String(fallbackName)).toLowerCase();
       const combined = `${cat} ${name}`;
 
-      // Non-garment keywords (bags, watches, perfumes, accessories) -> NEVER show custom measurements
       const nonGarmentRegex = /\b(bag|bags|handbag|handbags|purse|tote|clutch|wallet|belt|watch|watches|timepiece|timepieces|horology|perfume|fragrance|scent|attar|sunglass|sunglasses|eyewear|jewelry|jewellery|ring|necklace|bracelet|earring|shoe|shoes|heel|heels|sandal|accessories|accessory)\b/i;
       if (nonGarmentRegex.test(cat)) return false;
 
-      // Garment keywords (lehenga, saree, dress, kurti, jama, gown, etc.) -> SHOW custom measurements
       const garmentRegex = /\b(dress|dresses|gown|gowns|lehenga|lahenga|saree|sari|shari|kurti|kurta|jama|kameez|salwar|shalwar|anarkali|kaftan|abaya|bridal|couture|womenswear|menswear|apparel|clothing|suit|blazer|jacket|cape|maxi|panjabi|punjabi|sherwani|frock|top|tops|skirt|co-ord|set)\b/i;
       if (garmentRegex.test(combined)) return true;
 
@@ -814,6 +850,113 @@
       return products.find(item => String(item.id) === String(id));
     }
 
+    function buildProductCard(p, idx, isSwipe = true) {
+      const safeId = escapeHtml(p.id ?? idx);
+      const safeName = escapeHtml(p.name);
+      const safeCat = escapeHtml(p.category || 'Luxury');
+      const safeImg = escapeHtml(p.image || (p.images && p.images[0]) || 'logo1.png');
+      const swipeClasses = isSwipe
+        ? 'min-w-[200px] md:min-w-[240px] w-[220px] md:w-[260px] flex-shrink-0 snap-start'
+        : '';
+      return `
+      <div class="product-card bg-white rounded-2xl border border-gray-100 p-3 shadow-sm ${swipeClasses} flex flex-col justify-between group">
+        <div>
+          <a href="product.html?id=${encodeURIComponent(p.id)}" onclick="rememberReturnPage()" class="block w-full h-48 rounded-xl overflow-hidden bg-stone-100 mb-3">
+            <img src="${safeImg}" alt="${safeName}" onerror="this.src='logo1.png'" loading="lazy" decoding="async" class="product-thumb w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500" />
+          </a>
+          <p class="text-[8px] uppercase tracking-[0.2em] text-amber-600 font-bold mb-0.5">${safeCat}</p>
+          <a href="product.html?id=${encodeURIComponent(p.id)}" onclick="rememberReturnPage()" class="block">
+            <h3 class="font-display text-xs font-bold text-neutral-900 truncate hover:text-amber-600 transition-colors">${safeName}</h3>
+          </a>
+          <p class="text-xs font-bold text-gray-800 mt-1">${escapeHtml(getDisplayPrice(p))}</p>
+        </div>
+        <div class="mt-3 flex gap-1.5">
+          <button type="button" data-order-id="${safeId}" onclick="openOrderModalById(this.dataset.orderId)" class="flex-1 bg-amber-600 text-white py-2 text-[9px] uppercase tracking-widest font-bold rounded-lg hover:bg-neutral-900 transition-all cursor-pointer">Order Now</button>
+          <button type="button" data-cart-id="${safeId}" onclick="addToCart(this.dataset.cartId, this)" class="px-2.5 bg-neutral-900 text-white py-2 text-[9px] uppercase tracking-widest font-bold rounded-lg hover:bg-amber-600 transition-all cursor-pointer" title="Add To Bag">+ Bag</button>
+        </div>
+      </div>`;
+    }
+
+    function rememberReturnPage() {
+      try {
+        sessionStorage.setItem('sv_last_page', currentPage);
+        sessionStorage.setItem('sv_last_cat', currentFilterCat);
+      } catch (_) {}
+    }
+
+    function hideAllOverlaysDOM() {
+      const lb = document.getElementById('sv-lightbox');
+      const modal = document.getElementById('sv-order-modal');
+      if (lb) lb.style.display = 'none';
+      if (modal) modal.style.display = 'none';
+    }
+
+    function restoreRouteFromHash(isInitial = false) {
+      const rawHash = (window.location.hash || '').replace(/^#/, '').trim();
+      const params = new URLSearchParams(window.location.search);
+      const openTab = params.get('open');
+
+      let targetPage = 'home';
+      let targetCat = 'all';
+
+      if (rawHash.startsWith('shop:')) {
+        targetPage = 'shop';
+        targetCat = rawHash.split(':')[1] || 'all';
+      } else if (['home', 'shop', 'cart', 'history', 'checkout', 'success'].includes(rawHash)) {
+        targetPage = rawHash;
+      } else if (isInitial && (openTab === 'cart' || openTab === 'checkout')) {
+        targetPage = openTab;
+      }
+
+      currentFilterCat = targetCat;
+      hideAllOverlaysDOM();
+      showPage(targetPage, { pushHistory: false });
+      if (targetPage === 'shop') {
+        filterCategory(targetCat, false);
+      }
+      if (isInitial) {
+        const canonicalHash = (targetPage === 'shop' && targetCat && targetCat !== 'all')
+          ? `#shop:${targetCat}`
+          : `#${targetPage}`;
+        history.replaceState({ page: targetPage, cat: targetCat, overlay: null }, '', canonicalHash);
+      }
+    }
+
+    window.addEventListener('popstate', function(event) {
+      const state = event.state;
+      if (!state) {
+        restoreRouteFromHash(false);
+        return;
+      }
+
+      if (state.page && state.page !== currentPage) {
+        showPage(state.page, { pushHistory: false });
+        if (state.page === 'shop' && state.cat) {
+          filterCategory(state.cat, false);
+        }
+      } else if (state.page === 'shop' && state.cat && state.cat !== currentFilterCat) {
+        filterCategory(state.cat, false);
+      }
+
+      const lb = document.getElementById('sv-lightbox');
+      const modal = document.getElementById('sv-order-modal');
+      if (state.overlay === 'lightbox') {
+        if (modal) modal.style.display = 'flex';
+        if (lb) lb.style.display = 'flex';
+      } else if (state.overlay === 'modal') {
+        if (lb) lb.style.display = 'none';
+        if (modal) modal.style.display = 'flex';
+      } else {
+        hideAllOverlaysDOM();
+      }
+    });
+
+    window.addEventListener('pageshow', function(e) {
+      if (e.persisted) {
+        restoreRouteFromHash(false);
+      }
+    });
+
     async function loadProducts() {
       try {
         const response = await fetch(`products.json?v=${Date.now()}`, { cache: 'no-store' });
@@ -823,6 +966,72 @@
         initUI();
       } catch (error) {
         console.error('Error loading products:', error);
+      }
+    }
+
+    function renderHomeProductRows() {
+      const featuredGrid = document.getElementById('featured-products');
+      if (featuredGrid) {
+        featuredGrid.innerHTML = products.map((p, idx) => buildProductCard(p, idx, true)).join('');
+      }
+
+      const coutureList = products.filter(p =>
+        /(womenswear|dress|gown|couture|maxi|saree|sari|lehenga|lahenga|kurti|kurta|jama|kameez|bridal|combo|set|anarkali|kaftan|abaya|panjabi|sherwani)/i.test(`${p.category || ''} ${p.name || ''}`)
+      );
+      const bagsList = products.filter(p =>
+        /(bag|handbag|purse|tote|clutch|wallet)/i.test(`${p.category || ''}`)
+      );
+      const watchesList = products.filter(p =>
+        /(watch|timepiece|horology|accessor|perfume|fragrance|sunglass|eyewear|jewelry|jewellery|shoe|heel)/i.test(`${p.category || ''}`)
+      );
+
+      let visibleExtraRows = 0;
+
+      const secCouture = document.getElementById('home-section-couture');
+      const rowCouture = document.getElementById('home-row-couture');
+      if (secCouture && rowCouture) {
+        if (coutureList.length > 0) {
+          rowCouture.innerHTML = coutureList.map((p, idx) => buildProductCard(p, idx, true)).join('');
+          secCouture.classList.remove('hidden');
+          visibleExtraRows++;
+        } else {
+          secCouture.classList.add('hidden');
+        }
+      }
+
+      const secBags = document.getElementById('home-section-bags');
+      const rowBags = document.getElementById('home-row-bags');
+      if (secBags && rowBags) {
+        if (bagsList.length > 0) {
+          rowBags.innerHTML = bagsList.map((p, idx) => buildProductCard(p, idx, true)).join('');
+          secBags.classList.remove('hidden');
+          visibleExtraRows++;
+        } else {
+          secBags.classList.add('hidden');
+        }
+      }
+
+      const secWatches = document.getElementById('home-section-watches');
+      const rowWatches = document.getElementById('home-row-watches');
+      if (secWatches && rowWatches) {
+        if (watchesList.length > 0) {
+          rowWatches.innerHTML = watchesList.map((p, idx) => buildProductCard(p, idx, true)).join('');
+          secWatches.classList.remove('hidden');
+          visibleExtraRows++;
+        } else {
+          secWatches.classList.add('hidden');
+        }
+      }
+
+      const secMore = document.getElementById('home-section-more-grid');
+      const gridMore = document.getElementById('home-more-grid');
+      if (secMore && gridMore) {
+        if (visibleExtraRows < 2 && products.length > 0) {
+          gridMore.innerHTML = products.map((p, idx) => buildProductCard(p, idx, false)).join('');
+          secMore.classList.remove('hidden');
+        } else {
+          secMore.classList.add('hidden');
+        }
       }
     }
 
@@ -837,33 +1046,8 @@
       if (watchItem && document.getElementById('cat-img-watches')) document.getElementById('cat-img-watches').src = watchItem.image;
       if (accItem && document.getElementById('cat-img-accessories')) document.getElementById('cat-img-accessories').src = accItem.image;
 
-      const featuredGrid = document.getElementById('featured-products');
-      if (featuredGrid) {
-        featuredGrid.innerHTML = products.map((p, idx) => {
-          const safeId = escapeHtml(p.id ?? idx);
-          const safeName = escapeHtml(p.name);
-          const safeCat = escapeHtml(p.category || 'Luxury');
-          const safeImg = escapeHtml(p.image || (p.images && p.images[0]) || 'logo1.png');
-          return `
-          <div class="product-card bg-white rounded-2xl border border-gray-100 p-3 shadow-sm min-w-[200px] md:min-w-[240px] w-[220px] md:w-[260px] flex-shrink-0 snap-start flex flex-col justify-between group">
-            <div>
-              <a href="product.html?id=${encodeURIComponent(p.id)}" class="block w-full h-48 rounded-xl overflow-hidden bg-stone-100 mb-3">
-                <img src="${safeImg}" alt="${safeName}" onerror="this.src='logo1.png'" loading="lazy" decoding="async" class="product-thumb w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500" />
-              </a>
-              <p class="text-[8px] uppercase tracking-[0.2em] text-amber-600 font-bold mb-0.5">${safeCat}</p>
-              <a href="product.html?id=${encodeURIComponent(p.id)}" class="block">
-                <h3 class="font-display text-xs font-bold text-neutral-900 truncate hover:text-amber-600 transition-colors">${safeName}</h3>
-              </a>
-              <p class="text-xs font-bold text-gray-800 mt-1">${escapeHtml(getDisplayPrice(p))}</p>
-            </div>
-            <div class="mt-3 flex gap-1.5">
-              <button type="button" data-order-id="${safeId}" onclick="openOrderModalById(this.dataset.orderId)" class="flex-1 bg-amber-600 text-white py-2 text-[9px] uppercase tracking-widest font-bold rounded-lg hover:bg-neutral-900 transition-all cursor-pointer">Order Now</button>
-              <button type="button" data-cart-id="${safeId}" onclick="addToCart(this.dataset.cartId, this)" class="px-2.5 bg-neutral-900 text-white py-2 text-[9px] uppercase tracking-widest font-bold rounded-lg hover:bg-amber-600 transition-all cursor-pointer" title="Add To Bag">+ Bag</button>
-            </div>
-          </div>`;
-        }).join('');
-      }
-      renderShopProducts(products);
+      renderHomeProductRows();
+      filterCategory(currentFilterCat || 'all', false);
       if (window.lucide) lucide.createIcons();
     }
 
@@ -881,12 +1065,23 @@
       }, 3000);
     }
 
-    function showPage(pageId) {
+    function showPage(pageId, options = {}) {
+      const pushHistory = options.pushHistory !== false;
       document.querySelectorAll('.page-view').forEach(p => p.classList.add('hidden'));
       const targetPage = document.getElementById('page-' + pageId);
       if (targetPage) {
         targetPage.classList.remove('hidden');
         window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+      currentPage = pageId;
+      if (pushHistory) {
+        const hash = (pageId === 'shop' && currentFilterCat && currentFilterCat !== 'all')
+          ? `#shop:${currentFilterCat}`
+          : `#${pageId}`;
+        const curState = history.state;
+        if (!curState || curState.page !== pageId || curState.overlay !== null) {
+          history.pushState({ page: pageId, cat: currentFilterCat, overlay: null }, '', hash);
+        }
       }
       if (pageId === 'cart') renderCart();
       if (pageId === 'history') renderHistory();
@@ -901,29 +1096,7 @@
         shopContainer.innerHTML = `<p class="col-span-full text-center text-gray-400 py-10 text-xs">No products match your search query.</p>`;
         return;
       }
-      shopContainer.innerHTML = items.map((p, idx) => {
-        const safeId = escapeHtml(p.id ?? idx);
-        const safeName = escapeHtml(p.name);
-        const safeCat = escapeHtml(p.category || 'Luxury');
-        const safeImg = escapeHtml(p.image || (p.images && p.images[0]) || 'logo1.png');
-        return `
-        <div class="product-card bg-white rounded-2xl border border-gray-100 p-3 shadow-sm group flex flex-col justify-between">
-          <div>
-            <a href="product.html?id=${encodeURIComponent(p.id)}" class="block w-full h-48 rounded-xl overflow-hidden bg-stone-100 mb-3">
-              <img src="${safeImg}" alt="${safeName}" onerror="this.src='logo1.png'" loading="lazy" decoding="async" class="product-thumb w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500" />
-            </a>
-            <p class="text-[8px] uppercase tracking-[0.2em] text-amber-600 font-bold mb-0.5">${safeCat}</p>
-            <a href="product.html?id=${encodeURIComponent(p.id)}" class="block">
-              <h3 class="font-display text-xs font-bold text-neutral-900 truncate hover:text-amber-600 transition-colors">${safeName}</h3>
-            </a>
-            <p class="text-xs font-bold text-gray-800 mt-1">${escapeHtml(getDisplayPrice(p))}</p>
-          </div>
-          <div class="mt-3 flex gap-1.5">
-            <button type="button" data-order-id="${safeId}" onclick="openOrderModalById(this.dataset.orderId)" class="flex-1 bg-amber-600 text-white py-2 text-[9px] uppercase tracking-widest font-bold rounded-lg hover:bg-neutral-900 transition-all cursor-pointer">Order Now</button>
-            <button type="button" data-cart-id="${safeId}" onclick="addToCart(this.dataset.cartId, this)" class="px-2.5 bg-neutral-900 text-white py-2 text-[9px] uppercase tracking-widest font-bold rounded-lg hover:bg-amber-600 transition-all cursor-pointer" title="Add To Bag">+ Bag</button>
-          </div>
-        </div>`;
-      }).join('');
+      shopContainer.innerHTML = items.map((p, idx) => buildProductCard(p, idx, false)).join('');
     }
 
     function handleSearch(query) {
@@ -940,26 +1113,31 @@
       renderShopProducts(filtered);
     }
 
-    function filterCategory(cat) {
+    function filterCategory(cat, updateHistory = true) {
+      currentFilterCat = cat || 'all';
       document.querySelectorAll('#category-filters button').forEach(b => {
         b.classList.remove('border-amber-600', 'text-amber-600');
         b.classList.add('border-transparent', 'text-gray-400');
       });
-      const activeBtn = document.getElementById('filter-' + cat);
+      const activeBtn = document.getElementById('filter-' + currentFilterCat);
       if (activeBtn) {
         activeBtn.classList.add('border-amber-600', 'text-amber-600');
         activeBtn.classList.remove('border-transparent', 'text-gray-400');
       }
-      if (cat === 'all') {
+      if (currentFilterCat === 'all') {
         renderShopProducts(products);
-      } else if (cat === 'womenswear') {
+      } else if (currentFilterCat === 'womenswear') {
         renderShopProducts(products.filter(p =>
-          p.category && /(womenswear|dress|gown|couture|maxi|saree|lehenga|kurti|jama)/i.test(p.category)
+          /(womenswear|dress|gown|couture|maxi|saree|sari|lehenga|lahenga|kurti|kurta|jama|combo)/i.test(`${p.category || ''} ${p.name || ''}`)
         ));
       } else {
         renderShopProducts(products.filter(p =>
-          p.category && p.category.toLowerCase().includes(cat.toLowerCase())
+          p.category && p.category.toLowerCase().includes(currentFilterCat.toLowerCase())
         ));
+      }
+      if (updateHistory && currentPage === 'shop') {
+        const hash = currentFilterCat === 'all' ? '#shop' : `#shop:${currentFilterCat}`;
+        history.replaceState({ page: 'shop', cat: currentFilterCat, overlay: null }, '', hash);
       }
     }
 
@@ -1472,11 +1650,18 @@
       const caption = document.getElementById('sv-lb-caption');
       if (caption && modalSlides[currentLightboxSlideIndex]) caption.textContent = modalSlides[currentLightboxSlideIndex].label;
       lb.style.display = 'flex';
+      if (!(history.state && history.state.overlay === 'lightbox')) {
+        history.pushState({ page: currentPage, cat: currentFilterCat, overlay: 'lightbox' }, '', '#preview-zoom');
+      }
     }
 
     function closeLightbox() {
-      const lb = document.getElementById('sv-lightbox');
-      if (lb) lb.style.display = 'none';
+      if (history.state && history.state.overlay === 'lightbox') {
+        history.back();
+      } else {
+        const lb = document.getElementById('sv-lightbox');
+        if (lb) lb.style.display = 'none';
+      }
     }
 
     function goToLightboxSlide(index) {
@@ -1572,7 +1757,6 @@
       tintFocusMode = "fabric";
       window.__svManualZone = false;
 
-      // Auto-show/hide Size & Custom Measurement sections & update step numbers
       const sizeSection = document.getElementById("sv-size-section");
       const contactLabel = document.getElementById("sv-contact-step-label");
       const paymentLabel = document.getElementById("sv-payment-step-label");
@@ -1617,6 +1801,9 @@
       document.getElementById("sv-receipt-view").style.display = "none";
       updateTotal();
       document.getElementById("sv-order-modal").style.display = "flex";
+      if (!(history.state && history.state.overlay === 'modal')) {
+        history.pushState({ page: currentPage, cat: currentFilterCat, overlay: 'modal' }, '', '#order-modal');
+      }
       refreshModalSlider(true);
       bindSliderScrollSync();
       bindAutofillListeners();
@@ -1643,7 +1830,6 @@
       toggleMeasurementPanel();
     }
 
-    // ONLY SHOW MEASUREMENTS IF IT'S A GARMENT (DRESS/LEHENGA/SAREE/KURTI/JAMA)
     function toggleMeasurementPanel() {
       const panel = document.getElementById("sv-body-measurement-panel");
       if (!panel) return;
@@ -1655,8 +1841,19 @@
     }
 
     function closeOrderModal() {
-      document.getElementById("sv-order-modal").style.display = "none";
-      closeLightbox();
+      if (history.state && history.state.overlay === 'lightbox') {
+        history.go(-2);
+      } else if (history.state && history.state.overlay === 'modal') {
+        history.back();
+      } else {
+        hideAllOverlaysDOM();
+      }
+    }
+
+    function goFromReceiptToHistory() {
+      hideAllOverlaysDOM();
+      history.replaceState({ page: 'history', cat: currentFilterCat, overlay: null }, '', '#history');
+      showPage('history', { pushHistory: false });
     }
 
     function toggleSizeChart() {
@@ -1798,13 +1995,10 @@
     });
 
     document.addEventListener('DOMContentLoaded', function() {
+      restoreRouteFromHash(true);
       loadProducts();
       updateCartBadge();
       bindAutofillListeners();
-      const params = new URLSearchParams(window.location.search);
-      const openTab = params.get('open');
-      if (openTab === 'cart') showPage('cart');
-      else if (openTab === 'checkout') showPage('checkout');
       const heroVideo = document.getElementById('hero-video');
       if (heroVideo) {
         heroVideo.muted = true;
